@@ -35,7 +35,7 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | Claude Builder Club look | `src/styles/claude-club.css` (mascot: `public/images/claude-mascot.svg`) |
 | Resources and Contact page layouts | `src/styles/resources.css`, `src/styles/contact.css` |
 | Page text and layout | `src/pages/*.astro` (one file per page) |
-| Logo | Drawn by `scripts/make-logo.mjs` (run `node scripts/make-logo.mjs` after editing). Versions in `public/images/`: `logo.svg` (header), `logo-full.svg` (UNLV + name), `logo-white.svg` (dark backgrounds), `logo-circle.svg` (badges, partner tiles), `favicon.svg`, plus PNG copies. Letters use Archivo Black, the name uses Bebas Neue |
+| Logo | Drawn by `scripts/make-logo.mjs` (run `node scripts/make-logo.mjs` after editing). Versions in `public/images/`: `logo.svg` (header), `logo-full.svg` (UNLV + name), `logo-white.svg` (dark backgrounds), `logo-circle.svg` (navy badge), `logo-circle-dark-bg.svg` (white badge for dark backgrounds) (badges, partner tiles), `favicon.svg`, plus PNG copies. Letters use Archivo Black, the name uses Bebas Neue |
 | Header, footer, page `<head>` (SEO) | `src/components/Header.astro`, `Footer.astro`, `src/layouts/Base.astro` |
 
 Every file starts with a comment that explains it. Content files are checked when the site builds (`src/content.config.ts`). A typo such as a bad date stops the build with a clear message, and the live site keeps working.

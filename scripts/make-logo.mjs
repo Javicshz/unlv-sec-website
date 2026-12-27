@@ -49,8 +49,8 @@ const LIGHT = { top: ["#9ccaf4", "#4f8fd8"], bottom: ["#2d4a9a", "#151d55"] };
 const DARK = { top: ["#9ccaf4", "#4f8fd8"], bottom: ["#4f8fd8", "#2d4a9a"] };
 
 // The two blocks: x is their left edge, cap the letter height.
-function blocks(id, x, base, cap, width, gap) {
-  const mid = base - cap * 0.52, cut = cap * 0.16;
+function blocks(id, x, base, cap, width, gap, cut = cap * 0.16) {
+  const mid = base - cap * 0.52;
   return `<path d="M${x + cut},${base - cap}H${x + width}V${mid - gap}H${x}V${base - cap + cut}Z" fill="url(#${id}t)"/>` +
     `<path d="M${x},${mid + gap}H${x + width}V${base}H${x}Z" fill="url(#${id}b)"/>`;
 }
@@ -59,13 +59,13 @@ const knockout = (d, fill, outline, width) =>
   `<path d="${d}" fill="none" stroke="${outline}" stroke-width="${width}" stroke-linejoin="round"/><path d="${d}" fill="${fill}"/>`;
 
 // The SEC lockup. x is the blocks' left edge.
-function lockup(x, base, size, { id, letters, outline, colours }) {
+function lockup(x, base, size, { id, letters, outline, colours, cut }) {
   const cap = (SEC_FONT.charToGlyph("E").getBoundingBox().y2 * size) / SEC_FONT.unitsPerEm;
   const sWidth = (SEC_FONT.charToGlyph("S").advanceWidth * size) / SEC_FONT.unitsPerEm;
   const lx = x + cap * 0.62; // letters start here
   const t = text(SEC_FONT, "SEC", lx, base, size, size * 0.02);
   const svg = grads(id, colours.top, colours.bottom) +
-    blocks(id, x, base, cap, cap * 0.62 + sWidth * 0.45, size * 0.013) +
+    blocks(id, x, base, cap, cap * 0.62 + sWidth * 0.45, size * 0.013, cut) +
     knockout(t.d, letters, outline, size * 0.09);
   return { svg, w: lx + t.w - x, cap };
 }
@@ -91,15 +91,52 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
   const L = lockup(8, 118, 150, { id, ...opts });
   writeFileSync(OUT + file, svg(L.w + 22, 190, L.svg + tagline(8, 178, L.w, 50, tagFill)));
 }
-// 4. Circle badge: the full logo centred on a white disc with a navy ring.
+// 4. Circle badges: a disc with the site's two cut corners, two offset
+// layers behind it and a ribbon on the top-left cut, with the full logo inside.
+//   logo-circle.svg          navy disc, light-blue layers and ribbon (main)
+//   logo-circle-dark-bg.svg  white disc for dark backgrounds
 {
-  const c = 160, size = 70;
-  const x = c - lockup(0, 0, size, { id: "p", ...ON_LIGHT }).w / 2, base = c + 10;
-  const L = lockup(x, base, size, { id: "c", ...ON_LIGHT });
-  writeFileSync(OUT + "logo-circle.svg", svg(320, 320,
-    `<circle cx="${c}" cy="${c}" r="154" fill="${K.white}" stroke="${K.navy}" stroke-width="10"/>` +
-    `<circle cx="${c}" cy="${c}" r="138" fill="none" stroke="${K.blue}" stroke-width="3"/>` +
-    L.svg + tagline(x, base + 36, L.w, 24, K.navy)));
+  const c = 160, R = 150, CUT = 114; // CUT: distance from the centre to each cut edge
+  const M = 10;                      // margin between the logo and the disc edges
+  const P = (pts) => pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join("L");
+  const s = CUT * Math.SQRT2;        // a cut edge is the line x + y = 2c -/+ s
+  const shape = `<path d="M${P([[2 * c - s, 0], [330, 0], [330, s], [s, 330], [0, 330], [0, 2 * c - s]])}Z"/>`;
+  const disc = (id, fill, d = 0, stroke = "") =>
+    `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})" transform="translate(${d} ${d})">` +
+    `<circle cx="${c}" cy="${c}" r="${stroke ? R - 1.5 : R}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="3"` : ""}/></g>`;
+  // Ribbon: a band just outside the top-left cut, trimmed to the disc's curve.
+  const ribbon = (id, fill) => {
+    const o = (a) => a / Math.SQRT2;
+    return `<clipPath id="${id}"><circle cx="${c}" cy="${c}" r="${R}"/></clipPath>` +
+      `<path clip-path="url(#${id})" d="M${P([[2 * c - s - o(4) * 2, -10], [-10, 2 * c - s - o(4) * 2], [-10, 2 * c - s - o(15) * 2], [2 * c - s - o(15) * 2, -10]])}Z" fill="${fill}"/>`;
+  };
+  // Largest logo that keeps every corner M inside the circle and both cuts.
+  // The blocks' own corner cut is set to run parallel to the disc's cut.
+  function fit(opts, id) {
+    const ts = 0.27; // club name size, as a share of the SEC size
+    for (let size = 110; size > 40; size -= 1) {
+      const L0 = lockup(0, 0, size, { id, ...opts });
+      const tagH = size * ts + size * 0.09, h = L0.cap + tagH;
+      const x = c - L0.w / 2, top = c - h / 2, base = top + L0.cap, bottom = top + h;
+      const inCircle = (px, py) => Math.hypot(px - c, py - c) <= R - M;
+      const limit = s - M * Math.SQRT2; // |(x - c) + (y - c)| must stay under this
+      const blockCut = (2 * c - limit) - (x + top); // chamfer that lands on the inner cut line
+      if (blockCut > L0.cap * 0.7) continue;
+      if (![[x, bottom], [x + L0.w, top], [x + L0.w, bottom], [x, top + Math.max(blockCut, 0)]].every(([px, py]) => inCircle(px, py))) continue;
+      if ((x + L0.w - c) + (bottom - c) > limit) continue;
+      const cut = Math.max(blockCut, L0.cap * 0.16);
+      const L = lockup(x, base, size, { id, ...opts, cut });
+      return L.svg + tagline(x, bottom - size * 0.04, L.w, size * ts, opts.tag);
+    }
+    throw new Error("logo does not fit the badge");
+  }
+  const face = `<defs><linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25327d"/><stop offset="1" stop-color="#18205c"/></linearGradient></defs>`;
+  writeFileSync(OUT + "logo-circle.svg", svg(330, 330, face +
+    disc("m1", K.blue, 12) + disc("m2", "#9ccaf4", 6) + disc("m3", "url(#nv)") + ribbon("m4", K.blue) +
+    fit({ letters: K.white, outline: "#1f2b72", colours: DARK, tag: K.white }, "mc")));
+  writeFileSync(OUT + "logo-circle-dark-bg.svg", svg(330, 330,
+    disc("w1", K.blue, 12) + disc("w2", "#9ccaf4", 6) + disc("w3", K.white, 0, K.navy) + ribbon("w4", K.blue) +
+    fit({ ...ON_LIGHT, tag: K.navy }, "wc")));
 }
 // 5. Favicon: the S over its blocks.
 {

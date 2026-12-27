@@ -25,3 +25,5 @@ export const getResourceGroups = async () => {
 export const getPosts = async () => (await getCollection("posts")).sort((a, b) => b.data.date.localeCompare(a.data.date));
 /** Member spotlights, newest first: [0] is the current one */
 export const getSpotlights = async () => flat(await getCollection("spotlights")).sort((a, b) => b.date.localeCompare(a.date));
+/** Approved guestbook entries, newest first */
+export const getGuestbook = async () => flat(await getCollection("guestbook")).sort((a, b) => b.date.localeCompare(a.date));

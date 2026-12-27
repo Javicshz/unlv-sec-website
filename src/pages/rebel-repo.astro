@@ -6,85 +6,170 @@
    - tells search engines not to index it (noindex)
    Anyone with the link can open it. Share the link directly.
    The program is in its pilot stage; wording follows the SEC and SBDC
-   partnership proposal (Nov 2026) and the draft staff structure. */
+   partnership proposal (Nov 2026) and the draft staff structure.
+   Has its own look (red, logo in public/images/rebel-repo*.svg, made by
+   scripts/make-logo.mjs). Styles: src/styles/rebel-repo.css.
+   The form posts to /api/contact with topic "rebelrepo" and
+   audience "student" or "client". */
 import Base from "../layouts/Base.astro";
 import Turnstile from "../components/Turnstile.astro";
+import "../styles/rebel-repo.css";
+
+const studentPerks = [
+  { t: "Real client work", d: "Build software a Las Vegas business actually uses, from first meeting to launch." },
+  { t: "How teams really work", d: "Git and GitHub, pull requests, code review, Scrum and sprint demos: the workflow employers ask about." },
+  { t: "Mentorship", d: "Tech leads review your code and help you grow. Seniors lead, newer students learn on the job." },
+  { t: "Something to show", d: "A shipped project for your resume, portfolio and interviews, with a story you can tell from start to finish." },
+];
+const clientGets = [
+  { t: "A working application", d: "Websites, web apps and internal tools built by a student team with a project manager and tech lead." },
+  { t: "You own it", d: "You keep the code and the intellectual property, with a full handoff and documentation at the end." },
+  { t: "You see progress", d: "Regular check-ins and demos, with one main contact who keeps you up to date." },
+  { t: "Screened projects", d: "Businesses are referred by the UNLV Small Business Development Center (SBDC) or screened by SEC." },
+];
+const roles = [
+  { t: "Project manager", d: "The client’s main contact. Runs Scrum, keeps the board current and reports progress." },
+  { t: "Tech lead", d: "Owns the architecture, reviews all code and mentors developers." },
+  { t: "Developers", d: "Three to four students build features, fix bugs, write docs and help with UI design." },
+  { t: "QA", d: "A rotating duty: developers test each release before it ships." },
+];
+const steps = {
+  student: ["Apply with the form below", "Share your GitHub or portfolio", "Short technical interview", "Join a team or the talent pool"],
+  client: ["Tell us about your business", "A short call to scope the project", "Team matched to your project", "Demos until handoff"],
+};
+const faqs = [
+  { who: "Students", q: "Who can apply?", a: "Students in Computer Science, Information Systems, Cybersecurity, Graphic Design, Computer Engineering and other tech majors. CS 302 (data structures and algorithms) is the baseline, and you can apply while taking it." },
+  { who: "Students", q: "How much time does it take?", a: "Plan for a few hours a week, like a serious class project. Teams meet for check-ins and sprint demos, and the schedule follows the semester." },
+  { who: "Students", q: "What if there is no project for me yet?", a: "Accepted students join the talent pool, train with the team and are matched by skill and interest when a new client signs." },
+  { who: "Students", q: "Does my year matter?", a: "Roles go by experience, not grade level. A strong sophomore can lead; a senior new to web development can learn on a team." },
+  { who: "Businesses", q: "Who owns the finished software?", a: "You do. You keep the code and the intellectual property, and the team hands off everything with documentation." },
+  { who: "Businesses", q: "What should we expect from a student team?", a: "Real progress with regular demos. The developers are students, so work can slow during midterms and finals, and the timeline is planned around the semester." },
+  { who: "Businesses", q: "What kinds of projects fit?", a: "Websites, web applications, internal tools and small apps with a clear scope. We will tell you honestly if a project is too large for a student team." },
+];
 ---
-<Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for small businesses." noindex>
-  <div class="wrap">
-    <section class="page-head">
-      <div class="box head-main">
-        <h1 class="t-h1">Rebel REPO</h1>
-        <p class="t-lead"><b>Real Experience, Projects &amp; Opportunities.</b> SEC student teams build real software for small businesses in partnership with the UNLV Small Business Development Center (SBDC).</p>
-        <p>Students get the team experience employers ask for: Git and GitHub, Scrum, code review and working with a real client. Businesses get a working application they fully own.</p>
-        <div class="head-actions">
-          <a class="btn clip" href="#interest">I’m interested</a>
+<Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for Las Vegas small businesses with the UNLV SBDC." noindex bodyClass="repo-page">
+  <div class="wrap repo">
+    <section class="repo-hero" aria-labelledby="repo-title">
+      <div>
+        <img class="repo-logo" src="/images/rebel-repo.svg" alt="" width="560" height="100" />
+        <h1 id="repo-title" class="sr-only">Rebel REPO</h1>
+        <p class="repo-kicker"><span class="repo-dot" aria-hidden="true"></span> Pilot program · SEC × UNLV SBDC</p>
+        <p class="repo-headline">Build real software for real clients, before you graduate.</p>
+        <p class="repo-lead">Rebel REPO puts SEC student teams on projects for Las Vegas small businesses. Students get the team experience employers look for. Businesses get a working application they fully own.</p>
+        <div class="repo-ctas">
+          <a class="repo-btn" href="#contact" data-pick="student">I’m a student</a>
+          <a class="repo-btn ghost" href="#contact" data-pick="client">I’m a business</a>
         </div>
       </div>
-      <div class="box head-side red">
-        <h2>Pilot stage</h2>
-        <p>We are starting with one pilot client, then expanding. Details may change as the program grows.</p>
-      </div>
-    </section>
-
-    <section class="section grid-2">
-      <div class="box panel">
-        <i class="rb rb-br rb-blue"></i>
-        <h2 class="t-h2">For students</h2>
-        <ul class="ask" style="--fill: transparent; padding: 16px 0 0">
-          <li>Open to CS, Information Systems, Cybersecurity, Graphic Design, Computer Engineering and other tech majors</li>
-          <li>CS 302 (data structures and algorithms) is the baseline; you may apply while taking it</li>
-          <li>Apply with an application, a portfolio or GitHub review and a short technical interview</li>
-          <li>Roles go by experience, not grade level: seniors lead, juniors learn on the job</li>
-          <li>List the project on your résumé and portfolio</li>
-        </ul>
-      </div>
-      <div class="box panel navy">
-        <i class="rb rb-br rb-red"></i>
-        <h2 class="t-h2" style="color:#fff">For businesses</h2>
-        <ul class="ask" style="--fill: transparent; padding: 16px 0 0">
-          <li>Referred and screened by the UNLV SBDC, or found and screened by SEC</li>
-          <li>Software, apps and web applications built by student teams</li>
-          <li>You own the code and IP, with a full handoff at the end</li>
-          <li>Regular check-ins and demos so you see progress as it happens</li>
-          <li>Developers are students, so work may slow during midterms and finals</li>
+      <div class="repo-card" aria-label="Program at a glance">
+        <pre class="repo-term" aria-hidden="true"><span class="g">$</span> git checkout -b your-first-client
+<span class="m">Switched to a new branch 'your-first-client'</span>
+<span class="g">$</span> git commit -m "ship it"
+<span class="m">[your-first-client 1a2b3c] ship it</span></pre>
+        <ul class="repo-facts">
+          <li><b>Who</b><span>UNLV students in tech majors</span></li>
+          <li><b>What</b><span>Software for small businesses</span></li>
+          <li><b>With</b><span>UNLV Small Business Development Center</span></li>
+          <li><b>Status</b><span>Pilot with one client, then growing</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="teams">
-      <div class="section-title"><h2 id="teams">How a team works</h2></div>
-      <div class="pillars">
-        <article class="box col c-navy"><i class="rb rb-br rb-red"></i><h2>Project manager</h2><div class="body"><p>The client’s main contact. Runs Scrum, keeps the board current and reports progress.</p></div></article>
-        <article class="box col"><i class="rb rb-br rb-blue"></i><h2>Tech lead</h2><div class="body"><p>Owns the architecture, reviews all code and mentors junior developers.</p></div></article>
-        <article class="box col c-orange"><i class="rb rb-br rb-blue"></i><h2>Developers</h2><div class="body"><p>Three to four juniors build features, fix bugs, write docs and handle UI design when needed.</p></div></article>
-        <article class="box col c-navy"><i class="rb rb-br rb-red"></i><h2>QA</h2><div class="body"><p>A rotating duty: developers test each release before it ships.</p></div></article>
+    <section class="repo-section" aria-labelledby="for-students">
+      <div class="repo-head">
+        <h2 id="for-students">For students</h2>
+        <p>The experience internships ask for, on a project you can talk about in every interview.</p>
       </div>
-      <p class="muted" style="margin-top:16px">Accepted students who are not on a project yet join the talent pool, train and are matched by skill and interest when a new client signs.</p>
+      <div class="repo-grid">
+        {studentPerks.map((p) => <article class="repo-tile"><h3>{p.t}</h3><p>{p.d}</p></article>)}
+      </div>
+      <div class="repo-steps" aria-label="How students join">
+        {steps.student.map((s) => <span>{s}</span>)}
+      </div>
     </section>
 
-    <section class="section" id="interest">
-      <div class="box newsletter">
-        <i class="rb rb-tr rb-red"></i>
-        <h2>Tell us you’re interested</h2>
-        <p>Students and businesses: leave your details and the Rebel REPO team will reach out when applications open.</p>
-        <form class="contact-form" data-api-form="contact" style="margin-top:20px">
-          <input type="hidden" name="topic" value="rebelrepo" />
-          <div class="row">
-            <label class="field"><span class="lbl">Name *</span><span class="input clip"><input name="name" required maxlength="80" autocomplete="name" /></span><span class="err" aria-live="polite"></span></label>
-            <label class="field"><span class="lbl">Email *</span><span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" /></span><span class="err" aria-live="polite"></span></label>
+    <section class="repo-section" aria-labelledby="for-business">
+      <div class="repo-head">
+        <h2 id="for-business">For businesses</h2>
+        <p>A motivated student team, organised like a small software studio.</p>
+      </div>
+      <div class="repo-grid">
+        {clientGets.map((p) => <article class="repo-tile dark"><h3>{p.t}</h3><p>{p.d}</p></article>)}
+      </div>
+      <div class="repo-steps" aria-label="How a business project works">
+        {steps.client.map((s) => <span>{s}</span>)}
+      </div>
+    </section>
+
+    <section class="repo-section" aria-labelledby="teams">
+      <div class="repo-head">
+        <h2 id="teams">How a team works</h2>
+        <p>Every project gets the same small, focused team.</p>
+      </div>
+      <div class="repo-roles">
+        {roles.map((r) => <article><h3>{r.t}</h3><p>{r.d}</p></article>)}
+      </div>
+    </section>
+
+    <section class="repo-section" aria-labelledby="repo-faq">
+      <div class="repo-head"><h2 id="repo-faq">Questions</h2></div>
+      <div class="repo-faq">
+        {["Students", "Businesses"].map((who) => (
+          <div class="faq">
+            <h3>{who}</h3>
+            {faqs.filter((f) => f.who === who).map((f) => (
+              <details><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
           </div>
-          <label class="field"><span class="lbl">Business or major (optional)</span><span class="input clip"><input name="organization" maxlength="120" /></span><span class="err" aria-live="polite"></span></label>
-          <label class="field"><span class="lbl">Message *</span><span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" placeholder="I'm a student / I run a business and…"></textarea></span><span class="err" aria-live="polite"></span></label>
-          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
-          <Turnstile />
-          <div><button class="btn clip" type="submit">Send</button></div>
-          <p class="form-note" role="status" aria-live="polite"></p>
-        </form>
+        ))}
       </div>
+    </section>
+
+    <section class="repo-contact" id="contact" aria-labelledby="contact-title">
+      <div class="repo-contact-intro">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Pick who you are and tell us a little about yourself. The Rebel REPO team replies by email, usually within a week.</p>
+        <ul>
+          <li><b>Students:</b> we will reach out when applications open and invite you to the next info session.</li>
+          <li><b>Businesses:</b> we will set up a short call to talk about your project and whether it fits.</li>
+        </ul>
+      </div>
+      <form class="contact-form repo-form" data-api-form="contact" data-repo-form>
+        <input type="hidden" name="topic" value="rebelrepo" />
+        <fieldset class="repo-who">
+          <legend>I am a…</legend>
+          <label><input type="radio" name="audience" value="student" checked /><span><b>Student</b>interested in joining a team</span></label>
+          <label><input type="radio" name="audience" value="client" /><span><b>Business</b>with a project in mind</span></label>
+        </fieldset>
+        <div class="row">
+          <label class="field"><span class="lbl">Name *</span><span class="input clip"><input name="name" required maxlength="80" autocomplete="name" /></span><span class="err" aria-live="polite"></span></label>
+          <label class="field"><span class="lbl">Email *</span><span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" /></span><span class="err" aria-live="polite"></span></label>
+        </div>
+        <div class="row">
+          <label class="field"><span class="lbl" data-for-student>Major and year *</span><span class="lbl" data-for-client hidden>Business name *</span><span class="input clip"><input name="organization" required maxlength="120" /></span><span class="err" aria-live="polite"></span></label>
+          <label class="field">
+            <span class="lbl" data-for-student>Role you are interested in</span><span class="lbl" data-for-client hidden>Type of project</span>
+            <span class="input clip">
+              <select name="role" data-role>
+                <option value="">Not sure yet</option>
+                <optgroup label="Student roles" data-for-student><option>Developer</option><option>UI or UX design</option><option>Project manager</option><option>Tech lead</option><option>QA and testing</option></optgroup>
+                <optgroup label="Project types" data-for-client disabled hidden><option>Website</option><option>Web application</option><option>Mobile app</option><option>Internal tool</option></optgroup>
+              </select>
+            </span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+        </div>
+        <label class="field"><span class="lbl" data-for-student>GitHub or portfolio link</span><span class="lbl" data-for-client hidden>Business website</span><span class="input clip"><input name="link" type="url" maxlength="500" placeholder="https://" /></span><span class="err" aria-live="polite"></span></label>
+        <label class="field"><span class="lbl">Message *</span><span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" rows="6" data-msg placeholder="What would you like to build or learn? Any experience you want to mention?"></textarea></span><span class="err" aria-live="polite"></span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        <Turnstile />
+        <div><button class="repo-btn" type="submit">Send</button></div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </div>
 </Base>
 <script>
   import "../scripts/forms.js";
+  import "../scripts/rebel-repo.js";
 </script>

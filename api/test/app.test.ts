@@ -120,3 +120,31 @@ test("limiter window resets", () => {
   assert.equal(allow("k", 10), false);
   assert.equal(allow("k", 1001), true);
 });
+
+// ---------- Rebel REPO fields and guestbook ----------
+// A real 1x1 PNG, and a fake "PNG" that is really text.
+const PNG_1PX = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+const FAKE_PNG = "data:image/png;base64," + Buffer.from("<script>alert(1)</script> not really a picture").toString("base64");
+
+test("Rebel REPO audience and link are checked", async () => {
+  const app = makeApp();
+  const repo = { ...goodContact, topic: "rebelrepo", audience: "student", link: "https://github.com/ada" };
+  assert.equal((await post(app, "contact", repo)).status, 200);
+  assert.equal((await post(app, "contact", { ...repo, audience: "admin" })).status, 400);
+  assert.equal((await post(app, "contact", { ...repo, link: "javascript:alert(1)" })).status, 400);
+});
+
+test("guestbook accepts text and a real small picture", async () => {
+  const app = makeApp();
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi SEC!" })).status, 200);
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi SEC!", image: PNG_1PX })).status, 200);
+});
+
+test("guestbook rejects fake, wrong-type and oversized pictures", async () => {
+  const app = makeApp();
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi", image: FAKE_PNG })).status, 400);
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi", image: "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" })).status, 400);
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "x".repeat(501) })).status, 400);
+  const huge = "data:image/png;base64," + "A".repeat(2_300_000);
+  assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi", image: huge })).status, 413);
+});

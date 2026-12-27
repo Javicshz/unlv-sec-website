@@ -17,22 +17,36 @@ function setNote(form, text, bad = false) {
 
 // Show the browser's own validation message beside each field.
 function showErrors(form) {
-  let ok = true;
+  let firstInvalid = null;
   for (const el of form.querySelectorAll("input, textarea, select")) {
     const err = el.closest(".field")?.querySelector(".err");
     if (!el.checkValidity()) {
-      ok = false;
+      firstInvalid ||= el;
       el.setAttribute("aria-invalid", "true");
-      if (err) err.textContent = el.validationMessage;
+      if (err) err.textContent = form.dataset.apiForm === "newsletter" && el.name === "consent"
+        ? "Agree to receive SEC emails before subscribing." : el.validationMessage;
     } else {
       el.removeAttribute("aria-invalid");
       if (err) err.textContent = "";
     }
   }
-  return ok;
+  firstInvalid?.focus();
+  return !firstInvalid;
 }
 
+let errorId = 0;
 for (const form of document.querySelectorAll("form[data-api-form]")) {
+  for (const el of form.querySelectorAll("input, textarea, select")) {
+    const err = el.closest(".field")?.querySelector(".err");
+    if (!err) continue;
+    if (!err.id) {
+      do { err.id = `form-error-${++errorId}`; }
+      while (document.getElementById(err.id) !== err);
+    }
+    const describedBy = new Set((el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean));
+    describedBy.add(err.id);
+    el.setAttribute("aria-describedby", [...describedBy].join(" "));
+  }
   form.noValidate = true; // we show our own messages
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

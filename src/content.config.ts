@@ -7,6 +7,7 @@
 //   src/content/news/<id>.yaml       one "what's new" item on the home page
 //   src/content/posts/<id>.md        one blog post (event recap with photos)
 //   src/content/spotlights/<id>.yaml one member spotlight (newest is shown)
+//   src/content/guestbook/<id>.yaml  one approved guestbook entry
 // The file name (without .yaml) becomes the id used in links.
 //
 // The schemas below check every entry at build time. If someone saves a
@@ -111,6 +112,17 @@ export const collections = {
       photo: image,
       bio: z.string().min(1),
       reason: z.string().min(1),
+    }),
+  }),
+  guestbook: defineCollection({
+    // Approved guestbook entries. Visitors' entries are emailed to the
+    // board first; a manager adds the ones that pass review here.
+    loader: yaml("guestbook"),
+    schema: z.object({
+      name: z.string().min(1).max(40),
+      date: day,
+      message: z.string().min(1).max(500),
+      image: image,
     }),
   }),
 };

@@ -8,7 +8,7 @@
 import Base from "../layouts/Base.astro";
 import "../styles/claude-club.css";
 import "../styles/ai-club.css";
-import { links } from "../data/site.js";
+import { links, clubFaqs } from "../data/site.js";
 import { getBoard } from "../lib/content.js";
 const board = await getBoard();
 
@@ -20,7 +20,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
     <section class="page-head">
       <div class="box head-main">
         <h1 class="t-h1">The SEC family</h1>
-        <p class="t-lead">SEC is home to two more student communities at UNLV, and together we run RebelHacks. Each has its own meetings and projects, and members are welcome in all three.</p>
+        <p class="t-lead">SEC is home to two more student communities at UNLV, and together we run RebelHacks. The Claude Builder Club is part of SEC but runs as its own group. The AI and Data Science club is its own club that SEC looks after. Members are welcome in all three.</p>
       </div>
       <div class="box head-side">
         <h2>One Discord, three clubs</h2>
@@ -44,7 +44,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
       <div class="aids-hero">
         <div>
           <h2 id="aids-title">Innovating AI and Data Science at <span>UNLV</span></h2>
-          <p class="aids-lead">Part of the SEC family. Hands-on workshops, talks and projects in machine learning and data science, with Python, TensorFlow and PyTorch. Students of every background and skill level are welcome.</p>
+          <p class="aids-lead">Its own club, looked after by SEC. Hands-on workshops, talks and projects in machine learning and data science, with Python, TensorFlow and PyTorch. Students of every background and skill level are welcome.</p>
           <div class="aids-actions">
             <a class="aids-btn" href={links.aiDataScience} rel="noopener" target="_blank">Join our community</a>
             <a class="aids-btn ghost" href="/resources/?topic=AI%20and%20data">AI resources</a>
@@ -63,7 +63,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
           <a class="aids-more" href="https://github.com/AIUNLV" rel="noopener" target="_blank">See projects on GitHub</a>
         </div>
       </div>
-      <p class="aids-lead-by">Club President: <a href={`/board/${andrew.id}/`}>{andrew.name}</a>, who also serves on the SEC board. The club also focuses on responsible AI, competitions and networking.</p>
+      <p class="aids-lead-by">The club was founded by Teddy, who handed it to SEC when he graduated. Today it runs on its own, led by Club President <a href={`/board/${andrew.id}/`}>{andrew.name}</a>, who also serves on the SEC board. It also focuses on responsible AI, competitions and networking.</p>
     </section>
 
     <!-- Claude Builder Club (Claude-style look) -->
@@ -71,7 +71,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
       <div class="top">
         <div>
           <h2 id="cbc-title">Claude Builder Club</h2>
-          <p class="lead">A community at UNLV for students who want to build real things with Claude. Bring an idea, a class project or just curiosity, and leave with something that works.</p>
+          <p class="lead">Part of SEC, run as its own group, and supported by Anthropic. A community at UNLV for students who want to build real things with Claude. Bring an idea, a class project or just curiosity, and leave with something that works.</p>
         </div>
         <div class="mark"><img src="/images/claude-mascot.svg" alt="Claude mascot" width="220" height="150" /></div>
       </div>
@@ -100,7 +100,20 @@ const ignacio = board.find((b) => b.id === "ignacio");
         <img src={ignacio.photo || "/images/placeholders/person.svg"} alt="" width="56" height="56" />
         <p>Run by <b><a href={`/board/${ignacio.id}/`}>{ignacio.name}</a></b>, SEC Treasurer. The club is a co-presenter of RebelHacks.</p>
       </div>
-      <p class="note">The Claude Builder Club at UNLV is a student-run club. Claude is made by Anthropic.</p>
+      <p class="note">The Claude Builder Club is part of SEC and is not a separate UNLV registered student organization. It is supported by Anthropic, the maker of Claude.</p>
+    </section>
+
+    <!-- Questions about the two clubs (edit clubFaqs in src/data/site.js) -->
+    <section class="section" aria-labelledby="club-faq">
+      <div class="faq faq-wide">
+        <h2 class="t-h2" id="club-faq" style="margin-bottom:12px">Questions about the clubs</h2>
+        {clubFaqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </section>
 
     <!-- RebelHacks: the hackathon the clubs run together -->

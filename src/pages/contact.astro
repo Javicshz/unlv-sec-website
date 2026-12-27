@@ -57,28 +57,28 @@ const topics = [
         <input type="hidden" name="to" value="" data-to />
 
         <div class="row">
-          <label class="field">
-            <span class="lbl">Name *</span>
-            <span class="input clip"><input name="name" placeholder="Your name" required maxlength="80" autocomplete="name" /></span>
-            <span class="err" aria-live="polite"></span>
-          </label>
-          <label class="field">
-            <span class="lbl">Email *</span>
-            <span class="input clip"><input name="email" type="email" placeholder="name@example.com" required maxlength="254" autocomplete="email" /></span>
-            <span class="err" aria-live="polite"></span>
-          </label>
+          <div class="field">
+            <label class="lbl" for="contact-name">Name *</label>
+            <span class="input clip"><input id="contact-name" aria-describedby="contact-name-error" name="name" placeholder="Your name" required maxlength="80" autocomplete="name" /></span>
+            <span id="contact-name-error" class="err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="contact-email">Email *</label>
+            <span class="input clip"><input id="contact-email" aria-describedby="contact-email-error" name="email" type="email" placeholder="name@example.com" required maxlength="254" autocomplete="email" /></span>
+            <span id="contact-email-error" class="err" aria-live="polite"></span>
+          </div>
         </div>
-        <label class="field">
-          <span class="lbl">Organization (optional)</span>
-          <span class="input clip"><input name="organization" maxlength="120" autocomplete="organization" /></span>
-          <span class="err" aria-live="polite"></span>
-        </label>
-        <label class="field">
-          <span class="lbl">Message *</span>
-          <span class="input clip"><textarea name="message" placeholder="What can we help with?" required minlength="10" maxlength="4000" data-count></textarea></span>
+        <div class="field">
+          <label class="lbl" for="contact-organization">Organization (optional)</label>
+          <span class="input clip"><input id="contact-organization" aria-describedby="contact-organization-error" name="organization" maxlength="120" autocomplete="organization" /></span>
+          <span id="contact-organization-error" class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label class="lbl" for="contact-message">Message *</label>
+          <span class="input clip"><textarea id="contact-message" aria-describedby="contact-message-error" name="message" placeholder="What can we help with?" required minlength="10" maxlength="4000" data-count></textarea></span>
           <span class="count" aria-live="polite"><span data-count-out>0</span> / 4000</span>
-          <span class="err" aria-live="polite"></span>
-        </label>
+          <span id="contact-message-error" class="err" aria-live="polite"></span>
+        </div>
         <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
         <Turnstile />
         <div><button class="btn clip" type="submit">Send message</button></div>

@@ -49,8 +49,8 @@ const isExternal = (url) => /^https?:\/\//i.test(url);
             </div>
             <div class="fc-foot">
               <button type="button" class="blink light" data-details aria-haspopup="dialog" aria-controls="project-details" aria-label={`Details: ${p.name}`}>Details</button>
-              {p.demo && <a class="blink light" href={p.demo} target={isExternal(p.demo) ? "_blank" : undefined} rel={isExternal(p.demo) ? "noopener" : undefined}>Demo</a>}
-              {p.repo && <a class="blink light" href={p.repo} target={isExternal(p.repo) ? "_blank" : undefined} rel={isExternal(p.repo) ? "noopener" : undefined}>Repo</a>}
+              {p.demo && <a class="blink light" href={p.demo} target={isExternal(p.demo) ? "_blank" : undefined} rel={isExternal(p.demo) ? "noopener" : undefined}>Demo<span class="sr-only"> for {p.name}</span></a>}
+              {p.repo && <a class="blink light" href={p.repo} target={isExternal(p.repo) ? "_blank" : undefined} rel={isExternal(p.repo) ? "noopener" : undefined}>Repo<span class="sr-only"> for {p.name}</span></a>}
             </div>
           </article>
         ))}

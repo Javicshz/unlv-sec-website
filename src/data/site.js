@@ -69,5 +69,32 @@ export const faqs = [
   { q: "Can I join if I am not a computer science major?", a: "Yes. Members come from every major. If you want to build software, you belong here." },
   { q: "How do I officially join?", a: "Join SEC on the UNLV Involvement Center and say hi on Discord. That’s it." },
   { q: "How much time does it take?", a: "Come when you can. Most members spend two to four hours a week between meetings and project work." },
-  { q: "Are the AI and Data Science club and the Claude Builder Club separate?", a: "They are their own clubs with their own meetings, and both are part of the SEC family. Join one, two or all three." },
+  { q: "Are the AI and Data Science club and the Claude Builder Club separate?", a: "Sort of. The Claude Builder Club is part of SEC but runs as its own group. The AI and Data Science club is its own club that SEC looks after and that runs on its own. You can join any or all of them." },
+  { q: "What happens after a meeting?", a: "Most people stay. Hang out, ask about a class, find someone to build with or just talk. That is half the point of the club." },
+];
+
+// Questions on the Clubs page about the AI and Data Science club and the
+// Claude Builder Club.
+export const clubFaqs = [
+  { q: "Is the Claude Builder Club part of SEC?", a: "Yes. The Claude Builder Club is part of SEC, but it runs as its own group with its own events. It is not an official UNLV registered student organization (RSO) on its own; it is supported by Anthropic, the company that makes Claude." },
+  { q: "Do I need to pay for Claude to join the Claude Builder Club?", a: "No. Come to a build night with a laptop. The club shares free ways to try Claude and Claude Code, and Anthropic offers free courses." },
+  { q: "Is the AI and Data Science club part of SEC?", a: "It is its own club. Its founder, Teddy, handed it to SEC when he graduated, and today it runs on its own with its own officers, events and Discord. SEC supports it, and members are welcome in both." },
+  { q: "Do I need to know machine learning to join AI and Data Science?", a: "No. Workshops start with Python basics, and project teams pair new members with people who have done it before." },
+  { q: "Can I join more than one club?", a: "Yes. Many members are in two or all three. Events are posted in each club's Discord and on the SEC calendar." },
+  { q: "How do I get involved in either club?", a: "Join the SEC Discord and say hi in the club's channel, or come to any meeting. For the AI and Data Science club, you can also join its own Discord from the section above." },
+];
+
+// "About our members" on the About page: things members are into outside
+// of code. Edit freely; keep each note to one short line.
+export const memberInterests = [
+  { label: "Hiking", note: "Red Rock and Mount Charleston trips" },
+  { label: "Anime", note: "Watch parties and seasonal picks" },
+  { label: "Movies", note: "Everything from Marvel to A24" },
+  { label: "Art and design", note: "Drawing, UI design and 3D" },
+  { label: "Gaming", note: "Game nights, speedruns and game jams" },
+  { label: "Music", note: "Playing, producing and playlists" },
+  { label: "Photography", note: "Event photos and Vegas at night" },
+  { label: "Food", note: "Finding the best spots near campus" },
+  { label: "Sports and fitness", note: "Pickup games and the gym" },
+  { label: "Reading", note: "Sci-fi, manga and tech books" },
 ];

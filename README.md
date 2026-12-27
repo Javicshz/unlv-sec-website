@@ -3,8 +3,26 @@
 The SEC website: an Astro static site (plain HTML/CSS/JS output) plus a small Hono API for the forms. The design is the Figma file "SEC Web Design", Look D ("Folded"), in the style of Sony.com around 2002.
 
 - **Site**: builds to plain files in `dist/`. Any host can serve them: Cloudflare Pages, AWS S3 + CloudFront, Netlify, GitHub Pages or nginx.
-- **API**: one codebase for the contact, newsletter and resource-suggestion forms. It runs on Cloudflare Workers, AWS Lambda or a Node server.
-- **CMS**: managers edit events, the board, projects, resources and news at `/admin/` without touching code.
+- **API**: one codebase for the contact, newsletter, resource-suggestion and guestbook forms. It runs on Cloudflare Workers, AWS Lambda or a Node server.
+- **CMS**: managers edit events, the board, projects, resources, news, blog posts, spotlights and guestbook entries at `/admin/` without touching code.
+
+## How the website works
+
+```
+ Content files (YAML / Markdown)  ──►  Astro build  ──►  dist/ (plain HTML, CSS, JS)  ──►  any static host
+        ▲                                                         │
+        │ the CMS commits edits to GitHub                         │ forms POST JSON
+        │ (host rebuilds in a minute or two)                      ▼
+   /admin/ (Sveltia CMS)                                  /api/* (Hono API) ──► email (Resend) + Discord ping
+```
+
+1. **Content** lives in `src/content/` as small YAML or Markdown files: one file per event, board member, project, post and so on. `src/content.config.ts` describes each kind and checks every file at build time.
+2. **Pages** in `src/pages/` read that content through `src/lib/content.js` and turn it into HTML. Shared parts (header, footer, cards, forms) are in `src/components/`, and every page uses `src/layouts/Base.astro` for the `<head>`, SEO tags and analytics.
+3. **Styles** are plain CSS layered from general to specific: `tokens.css` (colours, fonts), `kit.css` (cut-corner boxes, buttons, header, footer), `components.css` (cards and sections), then one file per page that needs its own look (`rebel-repo.css`, `rebelhacks.css`, `claude-club.css`, `resources.css`, `contact.css`).
+4. **Scripts** in `src/scripts/` are small and optional: the site works without them. They add search, the phone menu, the events calendar, form sending (`forms.js`), animations and the guestbook picture tools. A strict security policy blocks inline scripts, so every script is its own file.
+5. **Editing**: a manager signs in at `/admin/`, changes an entry and presses Save. The CMS commits the file to GitHub, the host rebuilds, and the site updates. No database and no server to look after.
+6. **Forms** send JSON to the API (`api/src/`). The API checks the request, then emails the right inbox and can post a short alert to Discord. It stores nothing.
+7. **Checks**: `npm run check` builds the site, runs the API tests and opens every page in Chrome at desktop and phone sizes to look for errors.
 
 ## Quick start
 
@@ -29,10 +47,15 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | "What's new" on the home page | `src/content/news/*.yaml` or the CMS |
 | Blog posts (event recaps with photos) | `src/content/posts/*.md` or the CMS "Blog" section; photos upload to `public/images/blog/` |
 | Member spotlights (newest shows on the home page, older ones on /spotlight/) | `src/content/spotlights/*.yaml` or the CMS |
+| Guestbook entries shown on the About page (approved ones only) | `src/content/guestbook/*.yaml` or the CMS ("Guestbook") |
+| "About our members" interests on the About page | `memberInterests` in `src/data/site.js` |
 | Home page photos (stock placeholders from Unsplash, free to use) | `public/images/stock/`: replace with real club photos, same file names |
 | Scroll and hover animations | `src/scripts/motion.js` and the "Motion" block at the end of `src/styles/components.css` |
 | Links (Discord, Instagram…), menu, FAQs, SEO keywords | `src/data/site.js` |
-| RebelHacks facts, tracks, partners, fall hackathon | `src/data/rebelhacks.js` |
+| RebelHacks facts, partners, fall hackathon | `src/data/rebelhacks.js` |
+| RebelHacks page look (honeycomb hero, asterisk title animation) | `src/styles/rebelhacks.css`, `src/scripts/rh-wordmark.js`; logo in `public/images/rebelhacks-logo.webp` |
+| Rebel REPO page look and its Student/Business form | `src/styles/rebel-repo.css`, `src/scripts/rebel-repo.js`; logos `public/images/rebel-repo*.svg` (made by `scripts/make-logo.mjs`) |
+| Guestbook (VS Code style editor) | `src/components/Guestbook.astro`, `src/scripts/guestbook.js`, the "Guestbook" block in `src/styles/components.css` |
 | Colours, fonts, page width | `src/styles/tokens.css` |
 | Cut-corner boxes, buttons, header, footer | `src/styles/kit.css` |
 | Cards, panels, page sections | `src/styles/components.css` |
@@ -46,9 +69,11 @@ Every file starts with a comment that explains it. Content files are checked whe
 
 ### Pages
 
-`/`, `/about/`, `/board/` plus one bio page per person (`/board/<id>/`), `/events/` (list, calendar and `.ics` downloads), `/projects/`, `/resources/`, `/clubs/` (AI and Data Science, Claude Builder Club), `/rebelhacks/`, `/contact/`, `/404`.
+`/`, `/about/` (with "About our members" and the guestbook), `/board/` plus one bio page per person (`/board/<id>/`), `/events/` (list, calendar and `.ics` downloads), `/projects/`, `/blog/` plus one page per post, `/spotlight/`, `/resources/`, `/clubs/` (AI and Data Science, Claude Builder Club, with FAQs), `/rebelhacks/`, `/contact/`, `/search.json` (search index), `/404`.
 
-**Hidden:** `/rebel-repo/` is not in the menu, the sitemap or search results, and it carries `noindex`. Share the link directly. Anyone who has the link can open it.
+**Guestbook moderation:** visitors sign the guestbook on the About page. Nothing is published automatically. Each entry is emailed to `MAIL_TO_GUESTBOOK` (or the default inbox) with any picture attached, and Discord gets a ping. To approve one, open the CMS, add a "Guestbook" entry, copy the name and message, and upload the attached picture. Ignore the email to reject it. Pictures are shrunk in the browser to 1200 px and the API refuses anything that is not a real JPEG, PNG or WebP under 1.5 MB.
+
+**Hidden:** `/rebel-repo/` is not in the menu, the sitemap or search results, and it carries `noindex`. Share the link directly. Anyone who has the link can open it. Its form asks whether the visitor is a student or a business, and the email to `MAIL_TO_REBELREPO` says which.
 
 ### Cut-corner boxes in 30 seconds
 
@@ -65,7 +90,7 @@ You can reshape any box inline: `style="--fill: var(--red); --tl: 60px; --br: 60
 ## Managing content (CMS)
 
 1. Open `https://<your-site>/admin/` and sign in with GitHub. The person needs write access to the repo: add them under GitHub, Settings, Collaborators.
-2. Pick Events, Board, Projects, Resources or "What's new". Add, edit or delete an entry, then press Save.
+2. Pick a section (Events, Board, Projects, Resources, "What's new", Blog, Member spotlights or Guestbook). Add, edit or delete an entry, then press Save.
 3. The CMS commits the change to GitHub. The host rebuilds and the site updates in a minute or two.
 
 **One-time setup for GitHub sign-in:** deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth), a free Cloudflare Worker, and set `base_url` in `public/admin/config.yml`. Until then, managers can use "Sign in with token" with a GitHub personal access token.
@@ -74,9 +99,9 @@ You can reshape any box inline: `style="--fill: var(--red); --tl: 60px; --br: 60
 
 ## Forms and email (API)
 
-The forms post to `/api/contact`, `/api/newsletter` and `/api/suggest`. The API checks each submission in this order:
+The forms post to `/api/contact`, `/api/newsletter`, `/api/suggest` and `/api/guestbook`. The API checks each submission in this order:
 
-1. Size limit
+1. Size limit (16 KB; 2 MB for the guestbook, which can carry one picture)
 2. Allowed origin
 3. Rate limit per IP
 4. Honeypot
@@ -86,10 +111,10 @@ The forms post to `/api/contact`, `/api/newsletter` and `/api/suggest`. The API 
 It then emails the inbox set for that topic and can post a short alert to a private Discord channel. All settings are environment variables; see `.env.example`.
 
 - **Email**: set `MAIL_PROVIDER=resend` and `RESEND_API_KEY` ([resend.com](https://resend.com), free tier). Verify the sending domain in Resend. To use Amazon SES instead, add a branch in `api/src/mail.ts`.
-- **Routing**: `MAIL_TO_DEFAULT`, `MAIL_TO_SPONSOR`, `MAIL_TO_REBELHACKS`, `MAIL_TO_RESOURCES`, `MAIL_TO_NEWSLETTER`, `MAIL_TO_REBELREPO`.
+- **Routing**: `MAIL_TO_DEFAULT`, `MAIL_TO_SPONSOR`, `MAIL_TO_REBELHACKS`, `MAIL_TO_RESOURCES`, `MAIL_TO_NEWSLETTER`, `MAIL_TO_REBELREPO`, `MAIL_TO_GUESTBOOK`.
 - **Spam check**: create a Turnstile widget in Cloudflare (free, works on any host). Set `PUBLIC_TURNSTILE_SITE_KEY` for the site build and `TURNSTILE_SECRET_KEY` for the API.
 - **Newsletter**: sign-ups are forwarded to an inbox for now. Move them to a mailing list service (Resend Audiences, Buttondown) when the list grows.
-- Run `npm run api:test` to check the security rules (16 tests).
+- Run `npm run api:test` to check the security rules (19 tests).
 
 ## Deploying
 
@@ -146,6 +171,7 @@ Screenshots of every page go to `qa/out/`. Add `-- --external` to also check out
 
 ## Placeholders to replace
 
+- **Sample content:** the three member spotlights (Alex, Priya, Marcus) and the two blog posts are made up. Replace them in the CMS.
 - **Photos:** home group photo (`.stage-photo` in `src/pages/index.astro`) and board headshots (`photo:` in each board file).
 - **Bios:** each officer should rewrite their own. Titles for Andrew and Lauren are "Board Officer" until confirmed.
 - **Events:** dates and rooms other than RebelHacks (Feb 20 to 21, 2027).

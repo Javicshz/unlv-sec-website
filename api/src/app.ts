@@ -6,9 +6,13 @@
 //   POST /api/contact      contact form and Rebel REPO interest form
 //   POST /api/newsletter   newsletter sign-up
 //   POST /api/suggest      resource suggestion
+//   POST /api/guestbook    guestbook entry (sent to the board for review;
+//                          nothing is published until a manager adds it
+//                          in the CMS)
 //
 // Every POST goes through the same checks, in order:
-//   1. size limit (16 KB)        4. honeypot (bots get a fake success)
+//   1. size limit (16 KB;        4. honeypot (bots get a fake success)
+//      2 MB for the guestbook)
 //   2. allowed Origin (blocks    5. Turnstile, when a secret is set
 //      cross-site posts)         6. schema validation (validate.ts)
 //   3. rate limit per IP
@@ -19,7 +23,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import type { z } from "zod";
-import { contactSchema, newsletterSchema, suggestSchema, type Contact, type Newsletter, type Suggest } from "./validate.ts";
+import { contactSchema, newsletterSchema, suggestSchema, guestbookSchema, readImage, type Contact, type Newsletter, type Suggest, type Guestbook } from "./validate.ts";
 import { readConfig, inboxFor, type Config } from "./config.ts";
 import { sendMail, notifyDiscord } from "./mail.ts";
 import { createLimiter } from "./rate-limit.ts";
@@ -42,7 +46,11 @@ export function createApp({ clientIp = () => undefined }: Options = {}) {
   app.use("*", secureHeaders({ contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } }));
   // CORS only matters when the API lives on a different domain than the site.
   app.use("*", (c, next) => cors({ origin: cfgOf(c).allowedOrigins, allowMethods: ["GET", "POST"], allowHeaders: ["Content-Type"], maxAge: 600 })(c, next));
-  app.use("*", bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json({ error: "That message is too long." }, 413) }));
+  // Guestbook posts may carry a small picture; every other form is text only.
+  const tooBig = (c: Context<Env>) => c.json({ error: "That message is too long." }, 413);
+  const smallBody = bodyLimit({ maxSize: 16 * 1024, onError: tooBig });
+  const pictureBody = bodyLimit({ maxSize: 2 * 1024 * 1024, onError: (c) => c.json({ error: "That picture is too large. Use one under 1.5 MB." }, 413) });
+  app.use("*", (c, next) => (c.req.path.endsWith("/guestbook") ? pictureBody : smallBody)(c, next));
 
   app.get("/health", (c) => c.json({ ok: true }));
 
@@ -102,9 +110,9 @@ export function createApp({ clientIp = () => undefined }: Options = {}) {
         to: inboxFor(cfg, d.topic),
         subject: `[SEC website] ${d.topic}: ${d.name}`,
         replyTo: d.email,
-        text: `${toLine}Topic: ${d.topic}\nName: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.organization || "-"}\n\n${d.message}\n`,
+        text: `${toLine}Topic: ${d.topic}\n${d.audience ? `Writing as: ${d.audience}\n` : ""}Name: ${d.name}\nEmail: ${d.email}\nOrganization or major: ${d.organization || "-"}\n${d.role ? `Role or project type: ${d.role}\n` : ""}${d.link ? `Link: ${d.link}\n` : ""}\n${d.message}\n`,
       });
-      await notifyDiscord(cfg, `New website message (${d.topic}) from ${d.name}. Check the board inbox.`);
+      await notifyDiscord(cfg, `New website message (${d.topic}${d.audience ? `, ${d.audience}` : ""}) from ${d.name}. Check the board inbox.`);
     }, "Thanks! Your message is on its way to the board."),
   );
 
@@ -114,6 +122,20 @@ export function createApp({ clientIp = () => undefined }: Options = {}) {
       // service (Resend Audiences, Buttondown, Mailchimp) when the list grows.
       await sendMail(cfg, { to: cfg.to.newsletter, subject: "[SEC website] Newsletter sign-up", text: `New subscriber: ${d.email}\nConsent: yes\nDate: ${new Date().toISOString()}\n` });
     }, "You’re on the list. Watch your inbox."),
+  );
+
+  app.post("/guestbook", (c) =>
+    handle(c, "guestbook", guestbookSchema, async (cfg, d: Guestbook) => {
+      const img = d.image ? readImage(d.image) : null;
+      const ext = img ? img.type.split("/")[1].replace("jpeg", "jpg") : "";
+      await sendMail(cfg, {
+        to: inboxFor(cfg, "guestbook"),
+        subject: `[SEC website] Guestbook entry from ${d.name}`,
+        text: `New guestbook entry. Nothing is published yet.\nTo approve it, add it in the CMS under "Guestbook" (copy the name and message, upload the picture if there is one).\n\nName: ${d.name}\nPicture: ${img ? `attached (${Math.round(img.bytes / 1024)} KB)` : "none"}\n\n${d.message}\n`,
+        attachments: img ? [{ filename: `guestbook-${Date.now()}.${ext}`, content: img.base64 }] : undefined,
+      });
+      await notifyDiscord(cfg, `New guestbook entry from ${d.name} is waiting for review.`);
+    }, "Thanks for signing! The club will review your entry before it appears."),
   );
 
   app.post("/suggest", (c) =>

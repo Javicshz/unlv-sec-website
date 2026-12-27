@@ -15,9 +15,14 @@ tabs.forEach((tab) => tab.addEventListener("click", () => filterProjects(tab.dat
 document.querySelector("[data-recruiting]")?.addEventListener("click", () => filterProjects("Recruiting"));
 
 if (dialog) {
-  function setLink(selector, url) {
+  function setLink(selector, url, name, label) {
     const link = dialog.querySelector(selector);
     link.hidden = !url;
+    link.textContent = label;
+    const context = document.createElement("span");
+    context.className = "sr-only";
+    context.textContent = ` for ${name}`;
+    link.append(context);
     link.removeAttribute("href");
     link.removeAttribute("target");
     link.removeAttribute("rel");
@@ -26,6 +31,7 @@ if (dialog) {
     if (/^https?:\/\//i.test(url)) {
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener");
+      context.append(" (opens in a new tab)");
     }
   }
 
@@ -42,8 +48,8 @@ if (dialog) {
     dialog.querySelector("[data-detail-stack]").textContent = project.stack.join(", ");
     dialog.querySelector("[data-detail-text]").textContent = project.text;
     dialog.querySelector("[data-detail-needs]").textContent = project.needs;
-    setLink("[data-detail-demo]", project.demo);
-    setLink("[data-detail-repo]", project.repo);
+    setLink("[data-detail-demo]", project.demo, project.name, "Demo");
+    setLink("[data-detail-repo]", project.repo, project.name, "Repo");
     dialog.showModal();
   }
 

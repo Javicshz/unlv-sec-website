@@ -147,6 +147,35 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
     knockout(s.d, K.navy, K.white, 4.5), "SEC"));
 }
 
+// 6. Rebel REPO (Real Experience, Projects & Opportunities): its own mark.
+// A red cut-corner tile with a white git branch (work branches off and
+// merges back, like a client project), then REBEL REPO in Archivo Black.
+{
+  const RED = "#c8202f";
+  const icon = (x, y, s) => {
+    const u = s / 100, P = (px, py) => `${(x + px * u).toFixed(2)},${(y + py * u).toFixed(2)}`;
+    return `<path d="M${P(22, 0)}L${P(100, 0)}L${P(100, 100)}L${P(0, 100)}L${P(0, 22)}Z" fill="${RED}"/>` +
+      `<g fill="none" stroke="#fff" stroke-width="${8 * u}" stroke-linecap="round">` +
+      `<path d="M${P(36, 26)}L${P(36, 76)}"/>` +
+      `<path d="M${P(68, 34)}C${P(68, 58)} ${P(36, 50)} ${P(36, 68)}"/></g>` +
+      `<g fill="#fff"><circle cx="${x + 36 * u}" cy="${y + 26 * u}" r="${9 * u}"/><circle cx="${x + 68 * u}" cy="${y + 30 * u}" r="${9 * u}"/><circle cx="${x + 36 * u}" cy="${y + 76 * u}" r="${9 * u}"/></g>`;
+  };
+  const size = 64, cap = (SEC_FONT.charToGlyph("E").getBoundingBox().y2 * size) / SEC_FONT.unitsPerEm;
+  const tx = 112, base = 14 + cap;
+  const rebel = text(SEC_FONT, "REBEL", tx, base, size, 1);
+  const repo = text(SEC_FONT, "REPO", tx + rebel.w + 18, base, size, 1);
+  const W = tx + rebel.w + 18 + repo.w;
+  const tag = "REAL EXPERIENCE · PROJECTS · OPPORTUNITIES", tagSize = 22;
+  const tagBare = text(TAG_FONT, tag, 0, 0, tagSize).w;
+  const tagD = text(TAG_FONT, tag, tx, base + 34, tagSize, (W - tx - tagBare) / (tag.length - 1)).d;
+  for (const [file, ink, tagFill] of [["rebel-repo.svg", K.navy, K.navy], ["rebel-repo-white.svg", K.white, "#f6c9cd"]]) {
+    writeFileSync(OUT + file, svg(W + 6, 100, icon(0, 0, 100) +
+      `<path d="${rebel.d}" fill="${ink}"/><path d="${repo.d}" fill="${file.includes("white") ? K.white : RED}"/>` +
+      `<path d="${tagD}" fill="${tagFill}"/>`, "Rebel REPO"));
+  }
+  writeFileSync(OUT + "rebel-repo-icon.svg", svg(100, 100, icon(0, 0, 100), "Rebel REPO"));
+}
+
 // PNG copies for places that need a bitmap (search engines, social cards, CMS).
 const { chromium } = await import("playwright-core");
 const uri = (f) => "data:image/svg+xml;base64," + readFileSync(OUT + f).toString("base64");

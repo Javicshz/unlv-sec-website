@@ -2,7 +2,8 @@
 /* Spotlight.astro: one member spotlight card.
    Usage: <Spotlight person={spotlight} /> (big card), or add compact for the archive grid. */
 import { monthYear } from "../lib/dates.js";
-const { person, compact = false } = Astro.props;
+const { person, compact = false, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel === "h2" ? "h2" : "h3";
 const month = monthYear(person.date);
 ---
 <article class:list={["box spotlight", { compact }]} id={person.id}>
@@ -10,7 +11,7 @@ const month = monthYear(person.date);
   <img class="spot-photo clip" src={person.photo || "/images/placeholders/person.svg"} alt={person.photo ? `Photo of ${person.name}` : ""} width="320" height="320" loading="lazy" />
   <div class="spot-body">
     <p class="spot-when">{compact ? month : `Member spotlight · ${month}`}</p>
-    <h3>{person.name}</h3>
+    <Heading>{person.name}</Heading>
     <p class="spot-meta">{person.major} · {person.year}</p>
     <p>{person.bio}</p>
     <div class="spot-why">

@@ -19,7 +19,7 @@ const resourceGroups = await getResourceGroups();
       <div class="box head-side">
         <h2>Stuck on something?</h2>
         <p>Post in #help on Discord with what you tried and the error you got. Someone usually answers the same day.</p>
-        <a class="blink" href={links.discord} rel="noopener" target="_blank">Ask on Discord</a>
+        <a class="blink" href={links.discord} rel="noopener" target="_blank">Ask on Discord<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </section>
 
@@ -58,7 +58,7 @@ const resourceGroups = await getResourceGroups();
                         {item.by && <small class="resource-by">by {item.by}</small>}
                       </span>
                       <span class="resource-arrow" aria-hidden="true"></span>
-                    </a>
+                    <span class="sr-only"> (opens in a new tab)</span></a>
                   </li>
                 ))}
               </ul>
@@ -83,7 +83,7 @@ const resourceGroups = await getResourceGroups();
         <p>Future Rebels start here. Five steps for College of Southern Nevada students headed to UNLV.</p>
         <ul class="csn-steps">
           <li><b>Save your spot for RebelHacks.</b> <a href="/rebelhacks/">UNLV’s 24-hour hackathon</a> is open to CSN students, all majors.</li>
-          <li><b>Connect with SEC.</b> Follow us on <a href={links.instagram} rel="noopener" target="_blank">Instagram</a> and <a href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a>, and say hi on <a href={links.discord} rel="noopener" target="_blank">Discord</a>.</li>
+          <li><b>Connect with SEC.</b> Follow us on <a href={links.instagram} rel="noopener" target="_blank">Instagram<span class="sr-only"> (opens in a new tab)</span></a> and <a href={links.linkedin} rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>, and say hi on <a href={links.discord} rel="noopener" target="_blank">Discord<span class="sr-only"> (opens in a new tab)</span></a>.</li>
           <li><b>Learn the fundamentals.</b> Start with The Odin Project, W3Schools and the React tutorial under Courses and Guides above.</li>
           <li><b>Build real projects.</b> Pick one from the project-idea repos under GitHub repos, then add your own twist.</li>
           <li><b>Prep for your career.</b> Practice with NeetCode and use UNLV Career Services and Handshake for internships.</li>

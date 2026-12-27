@@ -11,7 +11,7 @@
 
 import type { Config } from "./config.ts";
 
-export type Mail = { to: string[]; subject: string; text: string; replyTo?: string };
+export type Mail = { to: string[]; subject: string; text: string; replyTo?: string; attachments?: { filename: string; content: string }[] }; // content: base64
 
 // Strip new lines from anything that goes into an email header, so a
 // visitor can never add extra headers (header injection).
@@ -20,14 +20,14 @@ export const headerSafe = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 200
 export async function sendMail(cfg: Config, mail: Mail): Promise<void> {
   const msg = { ...mail, subject: headerSafe(mail.subject), replyTo: mail.replyTo && headerSafe(mail.replyTo) };
   if (cfg.mailProvider === "console") {
-    console.log("[mail:console]", JSON.stringify({ to: msg.to, subject: msg.subject, replyTo: msg.replyTo, chars: msg.text.length }));
+    console.log("[mail:console]", JSON.stringify({ to: msg.to, subject: msg.subject, replyTo: msg.replyTo, chars: msg.text.length, attachments: msg.attachments?.length || 0 }));
     return;
   }
   if (cfg.mailProvider === "resend") {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cfg.resendApiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: cfg.mailFrom, to: msg.to, subject: msg.subject, text: msg.text, reply_to: msg.replyTo }),
+      body: JSON.stringify({ from: cfg.mailFrom, to: msg.to, subject: msg.subject, text: msg.text, reply_to: msg.replyTo, attachments: msg.attachments }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`resend ${res.status}`);

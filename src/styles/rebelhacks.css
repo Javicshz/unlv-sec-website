@@ -1,0 +1,60 @@
+/* rebelhacks.css: RebelHacks page touches borrowed from rebelhacks.com:
+   near-black honeycomb, red/blue mono wordmark, gold accents, hexagons
+   and corner-bracket buttons. Scoped to .rh-page so nothing leaks. */
+
+.rh-page { --rh-red: #ff5a5a; --rh-red-deep: #c50909; --rh-blue: #3e9aed; --rh-gold: #e9a400; --rh-black: #0f0f0f;
+  --rh-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Flat-top hexagon outline tile (honeycomb). */
+  --rh-honey: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 66 0 50V17L28 1l28 16v33L28 66zm0 31V66m0-65V-15' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.4'/%3E%3C/svg%3E"); }
+
+/* Hero */
+.rh-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 32px; padding: 64px 64px 60px;
+  background: var(--rh-honey) center / 56px 97px, radial-gradient(ellipse at 80% 40%, rgba(62,154,237,.16), transparent 60%), radial-gradient(ellipse at 10% 90%, rgba(255,90,90,.14), transparent 55%), var(--rh-black);
+  color: #e9e9e9; clip-path: polygon(44px 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%, 0 44px); }
+.rh-present { font: 700 15px/20px var(--rh-mono); letter-spacing: .14em; text-transform: uppercase; color: #bdbdbd; }
+.rh-word { margin: 12px 0 0; font: 700 clamp(52px, 6.4vw, 112px)/1 var(--rh-mono); letter-spacing: -.02em; white-space: nowrap; }
+.rh-word .r { color: var(--rh-red); } .rh-word .b { color: var(--rh-blue); }
+.rh-word i { font-style: normal; }
+.rh-year { display: flex; gap: .9em; margin-top: 14px; font: 700 26px/1 var(--rh-mono); color: #fff; }
+.rh-when { margin-top: 26px; font-size: 19px; line-height: 28px; }
+.rh-when b { color: var(--rh-gold); }
+.rh-page .rh-count { margin-top: 6px; font: 700 16px/24px var(--rh-mono); color: var(--rh-blue); }
+.rh-sum { margin-top: 16px; max-width: 62ch; font-size: 17px; line-height: 27px; color: #cfcfcf; }
+.rh-ctas { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+
+/* Corner-bracket buttons, like the Register button on rebelhacks.com */
+.rh-btn { position: relative; display: inline-flex; align-items: center; min-height: 50px; padding: 0 28px; background: var(--rh-red-deep); color: #fff; font: 700 16px/1 var(--rh-mono); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.rh-btn::before, .rh-btn::after { content: ""; position: absolute; width: 12px; height: 12px; border: 2px solid var(--rh-gold); transition: inset .2s ease; }
+.rh-btn::before { top: -6px; left: -6px; border-right: 0; border-bottom: 0; }
+.rh-btn::after { bottom: -6px; right: -6px; border-left: 0; border-top: 0; }
+.rh-btn:hover { background: #a80707; }
+.rh-btn:hover::before { top: -9px; left: -9px; } .rh-btn:hover::after { bottom: -9px; right: -9px; }
+.rh-btn.ghost { background: transparent; border: 2px solid #5a5a5a; }
+.rh-btn.ghost:hover { border-color: var(--rh-blue); background: rgba(62,154,237,.12); }
+.rh-btn:focus-visible { outline: 3px solid var(--rh-blue); outline-offset: 6px; }
+
+/* Logo on a white hexagon */
+/* Gold rim around a soft blue centre, so the logo's red, blue and gold
+   all stand out (plain white was too harsh against the dark hero). */
+.rh-hex-logo { justify-self: center; display: grid; place-items: center; width: min(100%, 460px); aspect-ratio: 1 / 1.1547; padding: 10px;
+  background: linear-gradient(160deg, #f5c542, var(--rh-gold) 60%, #b87d00);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.rh-hex-logo::before { content: ""; grid-area: 1 / 1; width: 100%; height: 100%; background: radial-gradient(circle at 50% 45%, #eaf3fd, #b9d6f5 75%);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.rh-hex-logo img { grid-area: 1 / 1; position: relative; }
+.rh-hex-logo img { width: 78%; height: auto; }
+
+/* Hexagon badges on the "How it works" cards */
+.rh-hex { display: grid; place-items: center; width: 52px; height: 60px; margin-bottom: 14px; background: var(--rh-black); color: var(--rh-gold);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font: 700 17px/1 var(--rh-mono); }
+
+@media (max-width: 1040px) {
+  .rh-hero { grid-template-columns: 1fr; padding: 44px 32px; }
+  .rh-hex-logo { width: min(70%, 320px); order: -1; }
+}
+@media (max-width: 560px) {
+  .rh-hero { padding: 36px 20px 40px; clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); }
+  .rh-word { font-size: clamp(36px, 11.5vw, 52px); }
+  .rh-year { font-size: 20px; }
+  .rh-present { font-size: 12px; }
+}

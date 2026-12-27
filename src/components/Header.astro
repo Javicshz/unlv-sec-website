@@ -24,7 +24,7 @@ const isCurrent = (href) => (href === "/" ? here === "/" : here.startsWith(href)
       <label class="sr-only" for="site-search">Search the site</label>
       <span class="input clip">
         <input id="site-search" name="q" type="search" placeholder="Search" autocomplete="off" maxlength="80"
-               aria-controls="search-results" aria-autocomplete="list" />
+               role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
         <button class="clip" type="submit" aria-label="Search"></button>
       </span>
       <div class="results" id="search-results" role="listbox" aria-label="Search results"></div>

@@ -8,7 +8,7 @@ const { person } = Astro.props;
   <span class="box frame">
     <span class="clip">
       {person.photo
-        ? <img src={person.photo} alt={`${person.name}, ${person.role}`} loading="lazy" width="400" height="400" />
+        ? <img src={person.photo} alt="" loading="lazy" width="400" height="400" />
         : <img src="/images/placeholders/person.svg" alt="" width="400" height="400" />}
     </span>
   </span>

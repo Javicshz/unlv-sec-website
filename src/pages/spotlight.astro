@@ -12,7 +12,7 @@ const [current, ...past] = await getSpotlights();
     <section class="section" aria-labelledby="spot-title">
       <div class="section-title"><h1 class="t-h1" id="spot-title">Member spotlight</h1></div>
       <p class="section-lead">Each month the board picks a member who went above and beyond: shipped a project, helped others learn or brought new people into the club.</p>
-      {current && <Spotlight person={current} />}
+      {current && <Spotlight person={current} headingLevel="h2" />}
     </section>
     {past.length > 0 && (
       <section class="section" aria-labelledby="past-spots">

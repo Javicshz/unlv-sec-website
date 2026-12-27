@@ -4,7 +4,8 @@
    of clubs, a short board preview and the FAQ. FAQs live in
    src/data/site.js; the board preview reads src/content/board/ (or the CMS at /admin/). */
 import Base from "../layouts/Base.astro";
-import { links, faqs } from "../data/site.js";
+import { links, faqs, memberInterests } from "../data/site.js";
+import Guestbook from "../components/Guestbook.astro";
 import { getBoard } from "../lib/content.js";
 const board = await getBoard();
 
@@ -18,50 +19,58 @@ const faqLd = {
     <section class="page-head">
       <div class="box head-main">
         <h1 class="t-h1">About SEC</h1>
-        <p class="t-lead">The Software Engineering Club is a student-run community at UNLV for anyone who wants to build software. We learn together in weekly workshops, ship real projects in small teams and run RebelHacks, UNLV’s student hackathon.</p>
-        <p>Members come from computer science, engineering, math, business and art. No experience is needed: come to a meeting and pick something to build.</p>
+        <p class="t-lead">The Software Engineering Club is a student-run community at UNLV. Our goal is simple: give students a place to talk about technology and classes, find friends to build projects with, get help when they are stuck and get guidance for their future careers.</p>
+        <p>It is also just a place to have fun and meet people. We try to be warm and welcoming, the kind of club where people stay and talk long after the meeting ends. Members come from every major, and no experience is needed.</p>
         <div class="head-actions">
           <a class="btn clip" href={links.involvement} rel="noopener" target="_blank">Join on Involvement Center</a>
           <a class="btn btn-navy clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
         </div>
       </div>
-      <div class="box head-side">
-        <h2>SEC at a glance</h2>
-        <div class="stats">
-          <div><b>3</b><span>clubs in the SEC family</span></div>
-          <div><b>{board.length}</b><span>students on the board</span></div>
-          <div><b>24</b><span>hours of RebelHacks each year</span></div>
-        </div>
-        <a class="blink" href="/board/">Meet the board</a>
+      <div class="box head-side glance">
+        <h2 class="sr-only">SEC at a glance</h2>
+        <img class="glance-logo" src="/images/logo-circle-dark-bg.svg" alt="UNLV Software Engineering Club badge" width="330" height="330" />
+        <a class="btn btn-white clip" href="/board/">Meet the board</a>
       </div>
     </section>
 
     <section class="section" aria-labelledby="what">
       <div class="section-title"><h2 id="what">What we do</h2></div>
-      <div class="pillars">
+      <div class="pillars pillars-6">
+        <article class="box col c-navy">
+          <i class="rb rb-br rb-red"></i>
+          <h2>Projects</h2>
+          <div class="body"><p>Find friends to build with. Join a small team with a lead and weekly check-ins, or pitch your own idea and ship it by the end of the semester.</p></div>
+          <div class="foot"><a class="blink" href="/projects/">See projects</a></div>
+        </article>
         <article class="box col">
           <i class="rb rb-br rb-blue"></i>
-          <h2>Learn</h2>
-          <div class="body"><p>Hands-on workshops most Wednesdays: Git, web development, APIs, testing, cloud and AI tools. Slides and code are shared after.</p></div>
+          <h2>Community</h2>
+          <div class="body"><p>A place to talk tech, classes and everything else. Stay after meetings, hang out on Discord and meet people who like building things too.</p></div>
+          <div class="foot"><a class="blink" href="/events/">Upcoming meetings</a></div>
+        </article>
+        <article class="box col c-pale">
+          <i class="rb rb-br rb-blue"></i>
+          <h2>Career growth</h2>
+          <div class="body"><p>Resume reviews, mock interviews and talks from engineers in Las Vegas and beyond, plus advice from members who have landed internships.</p></div>
+          <div class="foot"><a class="blink" href="/events/">Career events</a></div>
+        </article>
+        <article class="box col c-blue">
+          <i class="rb rb-br rb-red"></i>
+          <h2>New skills</h2>
+          <div class="body"><p>Hands-on workshops on Git, web development, APIs, testing, cloud and AI tools. Slides and code are shared after every session.</p></div>
           <div class="foot"><a class="blink" href="/resources/">Resource hub</a></div>
         </article>
         <article class="box col c-navy">
           <i class="rb rb-br rb-red"></i>
-          <h2>Build</h2>
-          <div class="body"><p>Small project teams with a lead, weekly check-ins and code review. Pitch your own idea or join one that is recruiting.</p></div>
-          <div class="foot"><a class="blink" href="/projects/">Projects</a></div>
-        </article>
-        <article class="box col c-orange">
-          <i class="rb rb-br rb-blue"></i>
-          <h2>Compete</h2>
-          <div class="body"><p>RebelHacks brings students together for 24 hours of building, with mentors and judges from local companies.</p></div>
-          <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
+          <h2>Get help</h2>
+          <div class="body"><p>Stuck on a project or a class? Ask in Discord or at a meeting. Someone has usually been there and is happy to help.</p></div>
+          <div class="foot"><a class="blink" href={links.discord} rel="noopener" target="_blank">Ask on Discord</a></div>
         </article>
         <article class="box col">
           <i class="rb rb-br rb-blue"></i>
-          <h2>Grow</h2>
-          <div class="body"><p>Resume reviews, mock interviews and talks from engineers in Las Vegas and beyond.</p></div>
-          <div class="foot"><a class="blink" href="/events/">Career events</a></div>
+          <h2>Have fun</h2>
+          <div class="body"><p>Socials, game nights and RebelHacks, our 24-hour hackathon. Come for the code, stay for the people.</p></div>
+          <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
         </article>
       </div>
     </section>
@@ -80,16 +89,36 @@ const faqLd = {
         <div class="box wide-card">
           <i class="rb rb-tr rb-blue"></i>
           <h3>AI and Data Science</h3>
-          <p>Part of the SEC family. Machine learning, data and AI research, led by club President Andrew.</p>
-          <a class="blink" href="/clubs/#ai-data-science">Learn more</a>
+          <p>Its own club, handed to SEC by its founder Teddy and run on its own today. Machine learning, data and AI research, led by club President Andrew.</p>
+          <a class="blink" href="/clubs/#ai-data-science">Learn more<span class="sr-only"> about AI and Data Science</span></a>
         </div>
         <div class="box wide-card claude">
           <i class="rb rb-tr rb-orange"></i>
           <h3>Claude Builder Club</h3>
-          <p>Build with Claude and AI tools. Run by Ignacio.</p>
-          <a class="blink" href="/clubs/#claude-builder-club">Learn more</a>
+          <p>Part of SEC, run as its own group and supported by Anthropic. Build with Claude and AI tools. Run by Ignacio.</p>
+          <a class="blink" href="/clubs/#claude-builder-club">Learn more<span class="sr-only"> about Claude Builder Club</span></a>
         </div>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="members">
+      <div class="section-title">
+        <h2 id="members">About our members</h2>
+        <p>Code is what brings us together. Here is what else our members are into.</p>
+      </div>
+      <ul class="interests">
+        {memberInterests.map((m) => (
+          <li class="clip"><b>{m.label}</b><span>{m.note}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="guestbook">
+      <div class="section-title">
+        <h2 id="guestbook">Guestbook</h2>
+        <p>Stopped by a meeting or just visiting? Sign it. The club reviews every entry before it appears.</p>
+      </div>
+      <Guestbook />
     </section>
 
     <section class="section grid-2" aria-label="Board and questions">

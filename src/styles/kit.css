@@ -29,7 +29,7 @@ a { color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--dark-blue); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* "Skip to content" link for keyboard users; appears on focus. */
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; background: var(--dark-blue); color: #fff; padding: 10px 16px; font-weight: 700; }
@@ -155,7 +155,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.no-icon::after { display: none; }
 .btn:hover { background: var(--btn-hover, var(--red-hover)); }
 .btn:hover::after { translate: 3px 0; }
-.btn:focus-visible { outline: 3px solid var(--orange); outline-offset: -6px; }
+/* Inset rings stay visible inside clipped corners. */
+.btn:focus-visible, .clip:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--dark-blue), inset 0 0 0 5px #fff; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 .btn-navy { --btn: var(--dark-blue); --btn-hover: #2c3a8c; }
 .btn-orange { --btn: var(--orange); --btn-hover: var(--orange-fold); --btn-text: var(--ink); }
@@ -168,13 +169,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .blink:hover { text-decoration: underline; text-underline-offset: 3px; }
 .blink:hover::before { translate: 2px 0; }
 .on-dark .blink, .blink.light { color: #fff; }
+.site-footer a:focus-visible, .on-dark a:focus-visible, .navy a:focus-visible, .blink.light:focus-visible { outline-color: #fff; }
 
 /* ---------- Form fields ---------- */
 /* <label class="field"><span class="lbl">Name</span><span class="input clip"><input></span></label> */
 .field { display: grid; gap: 8px; }
 .field > .lbl { font: 700 14px/20px var(--font); }
 .input { display: block; --r: 9px; --br: 11.4px; --brs: 4.5px; background: var(--silver-deep); padding: 2px; }
-.input:focus-within { background: var(--orange); }
+.input:focus-within { background: var(--dark-blue); }
 .input > input, .input > select, .input > textarea {
   --r: 7px; --br: 10.4px; --brs: 3.5px;
   display: block; width: 100%; border: 0; background: #fff; padding: 10px 12px; min-height: 44px; outline: none;
@@ -189,6 +191,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; cursor: pointer; }
 .check input { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 2px solid var(--dark-blue); border-radius: 5px; background: #fff; display: grid; place-content: center; cursor: pointer; }
+.check input[aria-invalid="true"] { border-color: var(--red); }
 .check input:checked { background: var(--dark-blue); }
 .check input:checked::after { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; rotate: -45deg; translate: 0 -1px; }
 
@@ -244,7 +247,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .site-footer > .box { --tl: 30px; --tls: 11px; --tr: 0px; --trs: 0px; --br: 0px; --brs: 0px; --bl: 0px; --bls: 0px; --fill: var(--dark-blue); }
 .site-footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; padding: 14px var(--gutter) 12px; }
 .site-footer .links .blink { color: #fff; }
-.site-footer .legal { background: #fff; padding: 10px var(--gutter) 14px; text-align: center; font-size: 13px; line-height: 20px; color: var(--silver-deep); }
+.site-footer .legal { background: var(--dark-blue); border-top: 1px solid rgba(255,255,255,.18); padding: 10px var(--gutter) 14px; text-align: center; font-size: 13px; line-height: 20px; color: var(--pale); }
 .site-footer .legal span + span::before { content: "|"; margin: 0 10px; }
 
 /* ---------- Responsive chrome ---------- */

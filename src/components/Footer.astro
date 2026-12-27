@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <nav class="links" aria-label="Footer">
       {footerLinks.map((l) => {
         const external = l.href.startsWith("http");
-        return <a class="blink" href={l.href} {...(external ? { rel: "noopener", target: "_blank" } : {})}>{l.label}</a>;
+        return <a class="blink" href={l.href} {...(external ? { rel: "noopener", target: "_blank" } : {})}>{l.label}{external && <span class="sr-only"> (opens in a new tab)</span>}</a>;
       })}
     </nav>
   </div>

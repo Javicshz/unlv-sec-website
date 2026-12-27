@@ -29,6 +29,7 @@ export function readConfig(env: Record<string, string | undefined>): Config {
       rebelrepo: pick(env.MAIL_TO_REBELREPO),
       resources: pick(env.MAIL_TO_RESOURCES),
       newsletter: pick(env.MAIL_TO_NEWSLETTER),
+      guestbook: pick(env.MAIL_TO_GUESTBOOK),
     },
     turnstileSecret: env.TURNSTILE_SECRET_KEY || "",
     discordWebhookUrl: env.DISCORD_WEBHOOK_URL || "",

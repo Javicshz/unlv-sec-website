@@ -4,6 +4,7 @@
 // - Month calendar drawn from the event data on the page
 // - "Add to calendar" buttons download a .ics file
 import { eventToIcs } from "../lib/ics.js";
+import { fullDate } from "../lib/dates.js";
 
 const root = document.querySelector("[data-events]");
 const events = JSON.parse(document.getElementById("events-data")?.textContent || "[]");
@@ -85,6 +86,7 @@ if (root && events.length) {
         a.dataset.type = e.type;
         a.textContent = e.title;
         a.title = `${e.title}, ${e.time}`;
+        a.setAttribute("aria-label", `${e.title}, ${e.type}, ${fullDate(key)}, ${e.time}`);
         // Jump back to the list and highlight the event.
         a.addEventListener("click", (ev) => {
           ev.preventDefault();
@@ -107,7 +109,9 @@ if (root && events.length) {
     list.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel"));
     el.hidden = false;
     el.classList.add("sel");
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
   }
   // Only known event ids are used; a broken #link is ignored.
   const fromHash = () => {

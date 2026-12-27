@@ -192,3 +192,26 @@ collections:
       - { name: photo, label: Photo, widget: image, required: false }
       - { name: bio, label: Short bio, widget: text }
       - { name: reason, label: "Why they're the spotlight", widget: text }
+
+  # Guestbook: visitors sign it on the About page and their entries are
+  # emailed to the board. Add an entry here only after it passes review.
+  # Pictures: upload the one attached to the email (it is already resized).
+  - name: guestbook
+    label: Guestbook
+    label_singular: Guestbook entry
+    folder: src/content/guestbook
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: name
+    summary: "{{date}} · {{name}}"
+    media_folder: /public/images/guestbook
+    public_folder: /images/guestbook
+    sortable_fields: [date, name]
+    fields:
+      - { name: name, label: Name, widget: string, pattern: ['^.{1,40}$', "40 characters at most"] }
+      - { name: date, label: "Date approved", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: message, label: Message, widget: text, pattern: ['^[\s\S]{1,500}$', "500 characters at most"] }
+      - { name: image, label: "Picture (optional)", widget: image, required: false }

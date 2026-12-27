@@ -1,11 +1,13 @@
 ---
 /* rebelhacks.astro: explains what RebelHacks is and sends visitors to
-   the official site (rebelhacks.com) to register. It uses the normal SEC
-   page style; facts, partners and the fall hackathon live in
+   the official site (rebelhacks.com) to register. The hero borrows the
+   official site's look (styles: src/styles/rebelhacks.css); the rest uses
+   the normal SEC page style; facts, partners and the fall hackathon live in
    src/data/rebelhacks.js. */
 import Base from "../layouts/Base.astro";
 import { rebelhacks as rh } from "../data/rebelhacks.js";
 import { links } from "../data/site.js";
+import "../styles/rebelhacks.css";
 
 // Structured data so Google can show the event in search results.
 const eventLd = {
@@ -19,63 +21,58 @@ const eventLd = {
 // Partner logo or a text badge when no logo is on file yet.
 const allFall = [...rh.partners, ...rh.fall.partners];
 ---
-<Base title="RebelHacks" description="RebelHacks is UNLV’s 24-hour student hackathon in Las Vegas, run by the Software Engineering Club with the Claude Builder Club, Girls Who Code and LAVA. Next event: February 20 to 21, 2027." jsonLd={[eventLd]}>
+<Base bodyClass="rh-page" title="RebelHacks" description="RebelHacks is UNLV’s 24-hour student hackathon in Las Vegas, run by the Software Engineering Club with the Claude Builder Club, Girls Who Code and LAVA. Next event: February 20 to 21, 2027." jsonLd={[eventLd]}>
   <div class="wrap">
-    <section class="page-head">
-      <div class="box head-main">
-        <h1 class="t-h1">RebelHacks</h1>
-        <p class="t-lead">{rh.summary}</p>
-        <p>SEC started RebelHacks to give UNLV students a weekend to build with friends, learn from mentors and show their work to judges from local companies.</p>
-        <div class="head-actions">
-          <a class="btn clip" href={links.rebelhacks} rel="noopener" target="_blank">Visit rebelhacks.com</a>
-          <a class="btn btn-navy clip" href={links.rebelhacksRegister} rel="noopener" target="_blank">Register</a>
+    <!-- Hero in RebelHacks' own style (rebelhacks.com): dark honeycomb,
+         red and blue mono wordmark that types in from asterisks
+         (src/scripts/rh-wordmark.js), corner-bracket buttons. -->
+    <section class="rh-hero" aria-labelledby="rh-title">
+      <div class="rh-hero-text">
+        <p class="rh-present">SEC, CBC, GWC &amp; LAVA present</p>
+        <h1 id="rh-title" class="rh-word" aria-label="RebelHacks" data-rh-word>
+          <span class="r" aria-hidden="true">REBEL</span><span class="b" aria-hidden="true">HACKS</span>
+        </h1>
+        <p class="rh-year" aria-hidden="true">{String(rh.year).split("").map((d) => <span>{d}</span>)}</p>
+        <p class="rh-when"><b>{rh.dates}</b> · {rh.place}</p>
+        <p class="rh-count" data-countdown={rh.start} data-end={rh.end} aria-live="off"></p>
+        <p class="rh-sum">{rh.summary} SEC started RebelHacks to give UNLV students a weekend to build with friends, learn from mentors and show their work to judges from local companies.</p>
+        <div class="rh-ctas">
+          <a class="rh-btn" href={links.rebelhacksRegister} rel="noopener" target="_blank">Register</a>
+          <a class="rh-btn ghost" href={links.rebelhacks} rel="noopener" target="_blank">Visit rebelhacks.com</a>
         </div>
       </div>
-      <div class="box head-side red">
-        <h2>RebelHacks {rh.year}</h2>
-        <p><b>{rh.dates}</b></p>
-        <p>{rh.place}</p>
-        <p class="rh-count" data-countdown={rh.start} data-end={rh.end} aria-live="off"></p>
-        <a class="blink" href={links.rebelhacks} rel="noopener" target="_blank">Details and FAQ</a>
+      <div class="rh-hex-logo">
+        <img src="/images/rebelhacks-logo.webp" alt="RebelHacks logo" width="640" height="485" />
       </div>
     </section>
 
     <section class="section" aria-labelledby="how">
       <div class="section-title"><h2 id="how">How it works</h2></div>
-      <div class="pillars">
+      <div class="pillars rh-pillars">
         <article class="box col">
           <i class="rb rb-br rb-blue"></i>
+          <span class="rh-hex" aria-hidden="true">&lt;/&gt;</span>
           <h2>Team up</h2>
           <div class="body"><p>Come with a team of up to five or meet one at team matching. Any major, any skill level.</p></div>
         </article>
         <article class="box col c-navy">
           <i class="rb rb-br rb-red"></i>
+          <span class="rh-hex" aria-hidden="true">{"{ }"}</span>
           <h2>Build</h2>
           <div class="body"><p>You have 24 hours to build. Meals and drinks are provided, and you can stay overnight. You only need to be there for the opening ceremony and judging.</p></div>
         </article>
         <article class="box col c-orange">
           <i class="rb rb-br rb-blue"></i>
+          <span class="rh-hex" aria-hidden="true">&gt;_</span>
           <h2>Demo</h2>
           <div class="body"><p>Show your project to the judges on Sunday. Every team presents, finished or not.</p></div>
         </article>
         <article class="box col c-blue">
           <i class="rb rb-br rb-red"></i>
+          <span class="rh-hex" aria-hidden="true">*</span>
           <h2>Learn</h2>
           <div class="body"><p>Workshops during the event cover APIs, AI tools and shipping a demo fast.</p></div>
         </article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="tracks">
-      <div class="section-title"><h2 id="tracks">Tracks</h2></div>
-      <div class="grid-3">
-        {rh.tracks.map((t, i) => (
-          <article class={`box wide-card ${["navy", "", "orange"][i]}`}>
-            <i class={`rb rb-tr ${["rb-red", "rb-blue", "rb-blue"][i]}`}></i>
-            <h3>{t.title}</h3>
-            <p>{t.text}</p>
-          </article>
-        ))}
       </div>
     </section>
 
@@ -133,6 +130,7 @@ const allFall = [...rh.partners, ...rh.fall.partners];
 </Base>
 
 <script>
+  import "../scripts/rh-wordmark.js";
   // Short countdown line in the red box: "Starts in 54 days".
   const el = document.querySelector("[data-countdown]");
   if (el) {

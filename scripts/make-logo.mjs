@@ -96,8 +96,8 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
 //   logo-circle.svg          navy disc, light-blue layers and ribbon (main)
 //   logo-circle-dark-bg.svg  white disc for dark backgrounds
 {
-  const c = 160, R = 150, CUT = 114; // CUT: distance from the centre to each cut edge
-  const M = 10;                      // margin between the logo and the disc edges
+  const c = 160, R = 150, CUT = 118; // CUT: distance from the centre to each cut edge
+  const M = 6;                       // margin between the logo and the disc edges
   const P = (pts) => pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join("L");
   const s = CUT * Math.SQRT2;        // a cut edge is the line x + y = 2c -/+ s
   const shape = `<path d="M${P([[2 * c - s, 0], [330, 0], [330, s], [s, 330], [0, 330], [0, 2 * c - s]])}Z"/>`;
@@ -113,7 +113,7 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
   // Largest logo that keeps every corner M inside the circle and both cuts.
   // The blocks' own corner cut is set to run parallel to the disc's cut.
   function fit(opts, id) {
-    const ts = 0.27; // club name size, as a share of the SEC size
+    const ts = 0.23; // club name size, as a share of the SEC size
     for (let size = 110; size > 40; size -= 1) {
       const L0 = lockup(0, 0, size, { id, ...opts });
       const tagH = size * ts + size * 0.09, h = L0.cap + tagH;

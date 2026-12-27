@@ -28,28 +28,12 @@
 .repo-btn.ghost:focus-visible { outline-offset: 3px; }
 
 /* Hero */
-.repo-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 24px; }
+.repo-hero { padding: 56px 0 24px; }
 .repo-logo { width: min(100%, 360px); height: auto; }
-/* Hero right side: a small git graph of a semester project above the facts card. */
-.repo-side { display: grid; grid-template-rows: 1fr auto; gap: 24px; align-self: stretch; }
-.repo-graph { margin: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; background: var(--rr-soft); padding: 28px 30px 26px; clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px); }
-.repo-graph figcaption { font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--rr-ink); }
-.repo-graph svg { display: block; width: 100%; height: auto; }
-.repo-graph .g-main { stroke: var(--rr-ink); stroke-width: 8; fill: none; }
-.repo-graph .g-branch { stroke: var(--rr); stroke-width: 8; fill: none; }
-.repo-graph .g-node { fill: var(--rr-ink); }
-.repo-graph .g-sprint, .repo-graph .g-end { fill: var(--rr); }
-.repo-graph p { margin: 0; font-size: 16px; line-height: 24px; color: var(--rr-ink); }
-.repo-graph text { font: 700 19px var(--font); fill: var(--rr-ink); text-anchor: middle; }
-.repo-headline { margin-top: 26px; font: 900 72px/72px var(--display); text-transform: uppercase; color: var(--rr-ink); max-width: 15ch; }
-.repo-lead { margin-top: 18px; font-size: 19px; line-height: 30px; max-width: 58ch; }
+.repo-headline { margin-top: 26px; font: 900 88px/86px var(--display); text-transform: uppercase; color: var(--rr-ink); max-width: 22ch; }
+.repo-lead { margin-top: 20px; font-size: 21px; line-height: 32px; max-width: 64ch; }
 .repo-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
-.repo-card { background: var(--rr-ink); color: #fff; clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px); padding: 34px 34px 30px; border-top: 6px solid var(--rr); }
-.repo-facts { display: grid; gap: 12px; }
-.repo-facts li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 16px; line-height: 22px; }
-.repo-facts li:last-child { border-bottom: 0; padding-bottom: 0; }
-.repo-facts b { font: 800 17px/22px var(--display); color: #ff6b6b; text-transform: uppercase; letter-spacing: .06em; }
 
 /* Sections */
 .repo-section { margin-top: 88px; }
@@ -105,9 +89,8 @@
   .repo-roles article:nth-child(-n+2) { border-bottom: 2px solid var(--rr-ink); }
 }
 @media (max-width: 900px) {
-  .repo-hero, .repo-contact, .repo-faq { grid-template-columns: 1fr; }
-  .repo-hero { gap: 32px; padding-top: 32px; }
-  .repo-graph { display: none; }
+  .repo-contact, .repo-faq { grid-template-columns: 1fr; }
+  .repo-hero { padding-top: 32px; }
   .repo-headline { font-size: 50px; line-height: 52px; }
   .repo-contact { padding: 36px 24px; clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px); }
 }

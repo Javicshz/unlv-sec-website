@@ -5,8 +5,8 @@
    - left out of the sitemap (astro.config.mjs) and robots.txt
    - tells search engines not to index it (noindex)
    Anyone with the link can open it. Share the link directly.
-   The program is in its pilot stage; wording follows the SEC and SBDC
-   partnership proposal (Nov 2026) and the draft staff structure.
+   Wording follows the draft staff structure. Keep partner names and the
+   program's stage off this page.
    Has its own look (UNLV Scarlet, Big Shoulders and Archivo, logo in public/images/rebel-repo*.svg, made by
    scripts/make-logo.mjs). Styles: src/styles/rebel-repo.css.
    The form posts to /api/rebelrepo with audience "student" or
@@ -25,7 +25,7 @@ const clientGets = [
   { t: "A working application", d: "Websites, web apps and internal tools built by a student team with a project manager and tech lead." },
   { t: "You own it", d: "You keep the code and the intellectual property, with a full handoff and documentation at the end." },
   { t: "You see progress", d: "Regular check-ins and demos, with one main contact who keeps you up to date." },
-  { t: "Screened projects", d: "Businesses are referred by the UNLV Small Business Development Center (SBDC) or screened by SEC." },
+  { t: "Screened projects", d: "SEC reviews every project before a team starts, so the scope fits a student team." },
 ];
 const roles = [
   { t: "Project manager", d: "The client’s main contact. Runs Scrum, keeps the board current and reports progress." },
@@ -47,7 +47,7 @@ const faqs = [
   { who: "Businesses", q: "What kinds of projects fit?", a: "Websites, web applications, internal tools and small apps with a clear scope. We will tell you honestly if a project is too large for a student team." },
 ];
 ---
-<Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for Las Vegas small businesses with the UNLV SBDC." noindex bodyClass="repo-page">
+<Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for Las Vegas small businesses." noindex bodyClass="repo-page">
   <div class="wrap repo">
     <section class="repo-hero" aria-labelledby="repo-title">
       <div>
@@ -59,28 +59,6 @@ const faqs = [
           <a class="repo-btn" href="#contact" data-pick="student">I’m a student</a>
           <a class="repo-btn ghost" href="#contact" data-pick="client">I’m a business</a>
         </div>
-      </div>
-      <div class="repo-side">
-        <figure class="repo-graph">
-          <figcaption>A semester project</figcaption>
-          <svg viewBox="0 -10 560 190" role="img" aria-label="A project runs like a git branch: kickoff, three sprints on a team branch, a check-in, then the work merges back for handoff.">
-            <path class="g-main" d="M30 112H530" />
-            <path class="g-branch" d="M100 112C140 112 140 56 180 56H400C440 56 440 112 480 112" />
-            <circle class="g-node" cx="40" cy="112" r="13" /><circle class="g-node" cx="280" cy="112" r="13" /><circle class="g-end" cx="520" cy="112" r="17" />
-            <circle class="g-sprint" cx="200" cy="56" r="12" /><circle class="g-sprint" cx="290" cy="56" r="12" /><circle class="g-sprint" cx="380" cy="56" r="12" />
-            <text x="40" y="160">Kickoff</text><text x="280" y="160">Check-in</text><text x="520" y="160">Handoff</text>
-            <text x="200" y="22">Sprint 1</text><text x="290" y="22">Sprint 2</text><text x="380" y="22">Sprint 3</text>
-          </svg>
-          <p>Each team works on its own branch in short sprints, shows the client a demo along the way and merges everything back for a clean handoff.</p>
-        </figure>
-      <div class="repo-card" aria-label="Program at a glance">
-        <ul class="repo-facts">
-          <li><b>Who</b><span>UNLV students in tech majors</span></li>
-          <li><b>What</b><span>Software for small businesses</span></li>
-          <li><b>With</b><span>UNLV Small Business Development Center</span></li>
-          <li><b>Status</b><span>Pilot with one client, then growing</span></li>
-        </ul>
-      </div>
       </div>
     </section>
 

@@ -1,0 +1,8 @@
+group: docs
+order: 75
+name: W3Schools
+url: https://www.w3schools.com/
+by: W3Schools
+topic: Getting started
+free: true
+note: Beginner tutorials and references for C++, HTML, CSS, JavaScript, Python and SQL. Handy for remembering syntax.

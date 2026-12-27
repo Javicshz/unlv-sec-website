@@ -1,0 +1,8 @@
+group: docs
+order: 76
+name: "React: official tutorial"
+url: https://react.dev/learn
+by: React team
+topic: Web development
+free: true
+note: The official guide to React, the library behind many of today's web apps. Learn it one concept at a time.

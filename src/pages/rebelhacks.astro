@@ -51,7 +51,7 @@ const allFall = [...rh.partners, ...rh.fall.partners];
         <article class="box col c-navy">
           <i class="rb rb-br rb-red"></i>
           <h2>Build</h2>
-          <div class="body"><p>You have 24 hours to build. Mentors help with ideas, bugs and pitches, and there is space to work overnight.</p></div>
+          <div class="body"><p>You have 24 hours to build. Meals and drinks are provided, and you can stay overnight. You only need to be there for the opening ceremony and judging.</p></div>
         </article>
         <article class="box col c-orange">
           <i class="rb rb-br rb-blue"></i>
@@ -83,12 +83,15 @@ const allFall = [...rh.partners, ...rh.fall.partners];
       <div class="section-title"><h2 id="partners">Made possible by</h2></div>
       <p class="section-lead">RebelHacks is run by students from four UNLV clubs working together.</p>
       <div class="partner-grid">
-        {rh.partners.map((p) => (
-          <div class="box partner">
-            {p.logo ? <img src={p.logo} alt="" loading="lazy" width="120" height="72" /> : <span class="badge">{p.short}</span>}
-            <span>{p.name}</span>
-          </div>
-        ))}
+        {rh.partners.map((p) => {
+          const external = p.url.startsWith("http");
+          return (
+            <a class="box partner" href={p.url} rel={external ? "noopener" : undefined} target={external ? "_blank" : undefined}>
+              {p.logo ? <img src={p.logo} alt="" loading="lazy" width="120" height="72" /> : <span class="badge">{p.short}</span>}
+              <span>{p.name}</span>
+            </a>
+          );
+        })}
       </div>
       <p class="supporters">With support from {rh.sponsors.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>
     </section>

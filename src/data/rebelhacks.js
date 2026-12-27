@@ -12,7 +12,7 @@ export const rebelhacks = {
   end: "2027-02-21T17:00:00-08:00",
   dates: "Saturday, February 20 to Sunday, February 21, 2027",
   place: "SEB Auditorium, UNLV. Overnight building on the first floor of AEB.",
-  summary: "UNLV’s student hackathon. 24 hours to form a team, build something new and show it to the judges. Open to university students of every major and skill level.",
+  summary: "UNLV’s student hackathon. 24 hours to form a team, build something new and show it to the judges. All college and university students are invited, every major and skill level, and CSN students are encouraged to join.",
   // Quick facts shown in the "At a glance" box.
   facts: [
     { k: "24", v: "hours of building" },
@@ -21,9 +21,9 @@ export const rebelhacks = {
   ],
   // Ways to take part, shown as cards.
   tracks: [
-    { title: "Open track", text: "Build anything: an app, a game, a tool or hardware. Every team is judged here." },
-    { title: "Mystery tracks", text: "Three themed challenges revealed at the opening ceremony." },
-    { title: "Beginner track", text: "For teams at their first RebelHacks. Mentors check in all night." },
+    { title: "Beginner track", text: "For teams at their first hackathon. Mentors check in all night." },
+    { title: "Advanced track", text: "For experienced builders who want a bigger challenge." },
+    { title: "Software or hardware", text: "Build an app, a game, a tool or a device. AI tools are allowed." },
   ],
   schedule: [
     { when: "Sat morning", what: "Check-in and opening ceremony" },
@@ -35,10 +35,10 @@ export const rebelhacks = {
   // Clubs that make RebelHacks happen. Logos live in public/images/logos/.
   // logo: "" shows a text badge instead (no logo on file yet).
   partners: [
-    { name: "Software Engineering Club", short: "SEC", logo: "/images/logo.png", url: "/" },
+    { name: "Software Engineering Club", short: "SEC", logo: "/images/logo.svg", url: "/" },
     { name: "Claude Builder Club", short: "CBC", logo: "", url: "/clubs/#claude-builder-club" },
-    { name: "Girls Who Code", short: "GWC", logo: "/images/logos/girls-who-code.png", url: "" },
-    { name: "LAVA", short: "LAVA", logo: "/images/logos/lava.png", url: "" },
+    { name: "Girls Who Code at UNLV", short: "GWC", logo: "/images/logos/girls-who-code.png", url: "https://www.instagram.com/unlvgwc/" },
+    { name: "LAVA at UNLV", short: "LAVA", logo: "/images/logos/lava.png", url: "https://linktr.ee/lavaunlv" },
   ],
   sponsors: [
     { name: "Anthropic", url: "https://www.anthropic.com" },

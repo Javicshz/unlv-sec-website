@@ -1,0 +1,132 @@
+---
+/* contact.astro: the Contact page (Figma "Contact Page").
+   The form posts to the API route /contact (see api/src/app.ts), which
+   emails the right inbox for the chosen topic. Topics are listed below;
+   the API keeps the same list, so add new ones in both places.
+   Links like /contact/?topic=sponsor or /contact/?to=richies pre-fill it. */
+import Base from "../layouts/Base.astro";
+import Turnstile from "../components/Turnstile.astro";
+import { safeJson } from "../lib/json.js";
+import { links, site } from "../data/site.js";
+import { getBoard } from "../lib/content.js";
+const board = await getBoard();
+
+// value must match TOPICS in api/src/validate.ts
+const topics = [
+  { value: "general", title: "General question", text: "Anything about SEC" },
+  { value: "join", title: "Joining SEC", text: "Membership and getting started" },
+  { value: "sponsor", title: "Sponsor or partner", text: "Companies, clubs and organizations" },
+  { value: "rebelhacks", title: "RebelHacks", text: "Hackers, mentors and judges" },
+  { value: "workshop", title: "Host a workshop", text: "Teach a tool or give a talk" },
+  { value: "project", title: "Project idea", text: "Pitch something to build" },
+];
+---
+<Base title="Contact" description="Contact the UNLV Software Engineering Club: questions about joining, sponsoring SEC or RebelHacks, hosting a workshop at UNLV or pitching a student software project.">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">Contact</h1>
+        <p>Pick a topic and send a message. A board member usually replies within a few days. For quick questions, Discord is fastest.</p>
+      </div>
+      <div class="box head-side red">
+        <h2>Faster on Discord</h2>
+        <p>Most members and every officer are on the SEC Discord.</p>
+        <a class="blink" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+      </div>
+    </section>
+
+    <section class="section split">
+      <form class="contact-form" data-api-form="contact" data-contact>
+        <fieldset>
+          <legend>What is this about?</legend>
+          <div class="topics">
+            {topics.map((t, i) => (
+              <label class="topic">
+                <input type="radio" name="topic" value={t.value} checked={i === 0} />
+                <span><b>{t.title}</b><small>{t.text}</small></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Shown when someone clicks "Message <name>" on a bio page -->
+        <p class="form-note" data-to-note hidden></p>
+        <input type="hidden" name="to" value="" data-to />
+
+        <div class="row">
+          <label class="field">
+            <span class="lbl">Name *</span>
+            <span class="input clip"><input name="name" required maxlength="80" autocomplete="name" /></span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+          <label class="field">
+            <span class="lbl">Email *</span>
+            <span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" /></span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="lbl">Organization (optional)</span>
+          <span class="input clip"><input name="organization" maxlength="120" autocomplete="organization" /></span>
+          <span class="err" aria-live="polite"></span>
+        </label>
+        <label class="field">
+          <span class="lbl">Message *</span>
+          <span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" data-count></textarea></span>
+          <span class="count" aria-live="polite"><span data-count-out>0</span> / 4000</span>
+          <span class="err" aria-live="polite"></span>
+        </label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        <Turnstile />
+        <div><button class="btn clip" type="submit">Send message</button></div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="reach">
+        <div class="box wide-card navy">
+          <i class="rb rb-tr rb-red"></i>
+          <h3>Find us</h3>
+          <p>University of Nevada, Las Vegas. Meetings are on campus, usually Wednesday evenings. Rooms are posted on the Events page and Discord.</p>
+        </div>
+        <div class="box wide-card">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>Elsewhere</h3>
+          <a class="blink" href={links.instagram} rel="noopener" target="_blank">Instagram @unlv_sec</a>
+          <a class="blink" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+          <a class="blink" href={links.involvement} rel="noopener" target="_blank">UNLV Involvement Center</a>
+          <a class="blink" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+        <div class="box wide-card orange">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>Sponsoring RebelHacks?</h3>
+          <p>Pick “Sponsor or partner” or email the RebelHacks team directly.</p>
+          <a class="blink" href="/rebelhacks/#sponsor">Sponsor details</a>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <!-- Names for "?to=" links (read with JSON.parse) -->
+  <script type="application/json" id="board-names" set:html={safeJson(Object.fromEntries(board.map((b) => [b.id, `${b.name} (${b.role})`])))} />
+</Base>
+
+<script>
+  import "../scripts/forms.js";
+  // Pre-fill the topic and recipient from the address bar, and count characters.
+  const form = document.querySelector("[data-contact]");
+  const params = new URLSearchParams(location.search);
+  const topic = params.get("topic");
+  if (topic) form.querySelector(`input[name=topic][value="${CSS.escape(topic)}"]`)?.click();
+
+  const names = JSON.parse(document.getElementById("board-names").textContent);
+  const to = params.get("to");
+  if (to && Object.hasOwn(names, to)) {
+    form.querySelector("[data-to]").value = to;
+    const note = form.querySelector("[data-to-note]");
+    note.textContent = `Your message will be passed to ${names[to]}.`;
+    note.hidden = false;
+  }
+
+  const area = form.querySelector("[data-count]");
+  const out = form.querySelector("[data-count-out]");
+  area.addEventListener("input", () => (out.textContent = String(area.value.length)));
+</script>

@@ -1,0 +1,8 @@
+group: youtube
+order: 30
+name: "Neural Networks: Zero to Hero"
+url: https://karpathy.ai/zero-to-hero.html
+by: Andrej Karpathy
+topic: AI and data
+free: true
+note: Build neural networks and a small GPT from scratch, one video at a time.

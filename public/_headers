@@ -1,0 +1,35 @@
+# _headers: security headers for Cloudflare Pages and Netlify (both read
+# this file). On AWS CloudFront, nginx or Apache, set the same headers in
+# the server or a CloudFront "response headers policy" (see README).
+#
+# Content-Security-Policy (CSP) lists the only places the browser may
+# load code, styles, images and connections from. It blocks injected
+# scripts even if a bug slipped in.
+#  - googletagmanager / google-analytics: Google Analytics 4 (optional)
+#  - challenges.cloudflare.com: Turnstile spam check (optional)
+#  - If the API runs on another domain, add it to connect-src.
+#  - 'unsafe-inline' in style-src is for small style="" attributes only.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+# The CMS needs GitHub's API and its script from unpkg (pinned + hash
+# checked). "! Content-Security-Policy" drops the site-wide policy here
+# first (Cloudflare syntax).
+/admin/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com; connect-src 'self' https://api.github.com https://*.githubusercontent.com https://unpkg.com https://*.workers.dev blob: data:; img-src 'self' data: blob: https://*.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex
+
+/rebel-repo/*
+  X-Robots-Tag: noindex, nofollow
+
+# Long cache for fingerprinted build files (names change when content does).
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

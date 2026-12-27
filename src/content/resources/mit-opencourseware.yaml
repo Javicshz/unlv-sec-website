@@ -1,0 +1,8 @@
+group: youtube
+order: 70
+name: MIT OpenCourseWare
+url: https://www.youtube.com/@mitocw
+by: MIT
+topic: Computer science
+free: true
+note: Full MIT lectures, including algorithms (6.006) and linear algebra.

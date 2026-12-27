@@ -1,0 +1,8 @@
+group: docs
+order: 70
+name: Kaggle Learn
+url: https://www.kaggle.com/learn
+by: Kaggle
+topic: AI and data
+free: true
+note: Short hands-on courses in Python, pandas and machine learning.

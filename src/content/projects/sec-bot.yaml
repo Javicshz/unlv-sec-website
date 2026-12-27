@@ -1,0 +1,13 @@
+order: 40
+name: SEC Discord bot (example)
+status: Recruiting
+stack:
+  - Node
+  - discord.js
+pattern: chevron
+lead: ""
+text: Posts event reminders, hands out roles and tracks workshop check-ins on
+  the SEC Discord.
+needs: One back-end developer who wants to learn about bots.
+repo: ""
+demo: ""

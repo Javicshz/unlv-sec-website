@@ -1,0 +1,13 @@
+order: 50
+name: Study spot finder (example)
+status: Recruiting
+stack:
+  - React
+  - Maps
+pattern: octagon
+lead: ""
+text: Find an open study spot on campus. Students check in and the map shows
+  which rooms are quiet.
+needs: Two front-end developers and one designer.
+repo: ""
+demo: ""

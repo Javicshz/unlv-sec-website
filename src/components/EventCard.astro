@@ -1,0 +1,13 @@
+---
+/* EventCard.astro: orange event card with a navy date block (Figma "Event Card").
+   Usage: <EventCard event={eventFromEventsJs} /> */
+import { dateBlock } from "../lib/dates.js";
+const { event } = Astro.props;
+const d = dateBlock(event.date);
+---
+<a class="box ev-card" href={`/events/#${event.id}`}>
+  <span class="date clip"><small>{d.mon}</small><b>{d.day}</b></span>
+  <h3>{event.title}</h3>
+  <p class="meta">{event.time}</p>
+  <p>{event.blurb}</p>
+</a>

@@ -1,0 +1,8 @@
+group: github
+order: 30
+name: coding-interview-university
+url: https://github.com/jwasham/coding-interview-university
+by: jwasham
+topic: Interviews and careers
+free: true
+note: A complete study plan for software engineering interviews.

@@ -1,0 +1,8 @@
+group: books
+order: 30
+name: Designing Data-Intensive Applications
+url: https://dataintensive.net/
+by: Martin Kleppmann
+topic: Computer science
+free: false
+note: The book on databases, distributed systems and how real apps scale.

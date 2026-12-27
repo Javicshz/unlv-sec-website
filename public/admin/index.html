@@ -1,0 +1,23 @@
+<!doctype html>
+<!--
+  admin/index.html: the content manager (Sveltia CMS) for website managers.
+  Open https://<site>/admin/ and sign in with GitHub. Edits are saved as
+  commits to the GitHub repo, and the host rebuilds the site in a minute
+  or two. Settings for what can be edited are in admin/config.yml.
+  The script is pinned to one version and checked with a hash (integrity),
+  so a tampered copy will not run. To upgrade, change the version and the
+  hash together (see README, "Updating the CMS").
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>SEC website manager</title>
+  </head>
+  <body>
+    <script src="https://unpkg.com/@sveltia/cms@5.25.0/dist/sveltia-cms.js"
+            integrity="sha384-714MvDgtX3VQB+slFFqPHxrvQ/BCwUO5BzvNHAw1n4ks7FDUmHvY7heceUJv+q+I"
+            crossorigin="anonymous"></script>
+  </body>
+</html>

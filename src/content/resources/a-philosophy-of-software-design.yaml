@@ -1,0 +1,8 @@
+group: books
+order: 20
+name: A Philosophy of Software Design
+url: https://web.stanford.edu/~ouster/cgi-bin/book.php
+by: John Ousterhout
+topic: Computer science
+free: false
+note: How to keep code simple as projects grow. Short and practical.

@@ -1,0 +1,8 @@
+group: books
+order: 70
+name: "Code: The Hidden Language"
+url: https://www.charlespetzold.com/code/
+by: Charles Petzold
+topic: Computer science
+free: false
+note: How computers work, from light bulbs to processors. A fun read.

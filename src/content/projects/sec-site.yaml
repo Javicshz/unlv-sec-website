@@ -1,0 +1,14 @@
+order: 20
+name: SEC website
+status: In progress
+stack:
+  - Astro
+  - Hono
+  - CSS
+pattern: halftone
+lead: Javier
+text: The site you are on. Built and reviewed by members, styled after
+  early-2000s web design and kept simple on purpose.
+needs: Writers, photographers and anyone who likes CSS.
+repo: ""
+demo: /

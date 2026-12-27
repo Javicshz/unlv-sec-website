@@ -1,0 +1,88 @@
+---
+/* projects.astro: project teams, status filters and a shared details dialog.
+   Edit teams in src/content/projects/ (or the CMS at /admin/); edit page copy and layout below. */
+import Base from "../layouts/Base.astro";
+import { projectStatuses } from "../data/projects.js";
+import { getProjects } from "../lib/content.js";
+const projects = await getProjects();
+import { links } from "../data/site.js";
+
+const recruiting = projects.filter((p) => p.status === "Recruiting").length;
+const isExternal = (url) => /^https?:\/\//i.test(url);
+---
+<Base title="Projects" description="Explore UNLV Software Engineering Club student projects, join recruiting software development teams and build coding experience in Las Vegas.">
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="projects-title">
+      <div class="box head-main">
+        <h1 class="t-h1" id="projects-title">Projects</h1>
+        <p>Build something with other UNLV students. Explore our software projects, find a team that needs your skills or pitch an idea of your own.</p>
+        <div class="head-actions">
+          <a class="btn clip" href="/contact/?topic=project">Pitch an idea</a>
+          <a class="btn btn-navy clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+        </div>
+      </div>
+      <div class="box head-side">
+        <h2>{recruiting} Recruiting teams</h2>
+        <p>Find a place to learn, contribute and ship something together.</p>
+        <a class="blink" href="#project-list" data-recruiting>See recruiting teams</a>
+      </div>
+    </section>
+
+    <section class="section stack" id="project-list" aria-label="Project teams">
+      <div class="chips" role="group" aria-label="Filter projects by status" data-project-filters>
+        {["All", ...projectStatuses].map((status) => (
+          <button type="button" class="chip clip" data-status={status} aria-pressed={status === "All"}>{status}</button>
+        ))}
+      </div>
+      <div class="project-grid">
+        {projects.map((p) => (
+          <article class="box feature-card project" id={p.id} data-status={p.status} data-project={JSON.stringify(p)}>
+            <i class="rb rb-br rb-red" aria-hidden="true"></i>
+            <div class="fc-head">
+              <h3>{p.name}</h3>
+              <span class="status" data-s={p.status}>{p.status}</span>
+            </div>
+            <div class={`pat clip pat-${p.pattern}`} aria-hidden="true"></div>
+            <p>{p.text}</p>
+            <div class="stack-tags" aria-label="Technology stack">
+              {p.stack.map((tool) => <span class="tag">{tool}</span>)}
+            </div>
+            <div class="fc-foot">
+              <button type="button" class="blink light" data-details aria-haspopup="dialog" aria-controls="project-details" aria-label={`Details: ${p.name}`}>Details</button>
+              {p.demo && <a class="blink light" href={p.demo} target={isExternal(p.demo) ? "_blank" : undefined} rel={isExternal(p.demo) ? "noopener" : undefined}>Demo</a>}
+              {p.repo && <a class="blink light" href={p.repo} target={isExternal(p.repo) ? "_blank" : undefined} rel={isExternal(p.repo) ? "noopener" : undefined}>Repo</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="box wide-card orange">
+        <h2>Have an idea?</h2>
+        <p>Tell us what you want to build and who you would like to build it with.</p>
+        <a class="blink" href="/contact/?topic=project">Pitch a project</a>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="sheet" id="project-details" aria-labelledby="project-name">
+    <div class="box">
+      <button type="button" class="close" data-close autofocus>Close</button>
+      <h2 id="project-name"></h2>
+      <div><span class="status" data-detail-status></span></div>
+      <p data-detail-lead></p>
+      <p><strong>Stack: </strong><span data-detail-stack></span></p>
+      <p data-detail-text></p>
+      <p><strong>Looking for: </strong><span data-detail-needs></span></p>
+      <div class="head-actions">
+        <a class="blink" data-detail-demo hidden>Demo</a>
+        <a class="blink" data-detail-repo hidden>Repo</a>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import "../scripts/projects.js";
+</script>

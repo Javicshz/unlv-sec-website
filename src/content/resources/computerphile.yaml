@@ -1,0 +1,8 @@
+group: youtube
+order: 90
+name: Computerphile
+url: https://www.youtube.com/@Computerphile
+by: University of Nottingham
+topic: Computer science
+free: true
+note: Short videos on how computing ideas really work.

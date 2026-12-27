@@ -1,0 +1,8 @@
+group: github
+order: 60
+name: project-based-learning
+url: https://github.com/practical-tutorials/project-based-learning
+by: practical-tutorials
+topic: Getting started
+free: true
+note: Tutorials where you learn a language by building a real project.

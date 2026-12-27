@@ -1,0 +1,13 @@
+order: 10
+name: Student resource hub
+status: In progress
+stack:
+  - Astro
+  - Content curation
+pattern: chevron
+lead: Misli
+text: A shared library of documents, videos, books and GitHub repos that help
+  UNLV students get ahead in classes and careers. Lives on the Resources page.
+needs: Members who can review and suggest resources in their area.
+repo: ""
+demo: /resources/

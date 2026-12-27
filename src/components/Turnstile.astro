@@ -1,0 +1,13 @@
+---
+/* Turnstile.astro: Cloudflare Turnstile spam check (a privacy-friendly
+   CAPTCHA). Renders nothing unless PUBLIC_TURNSTILE_SITE_KEY is set.
+   Works on any host, not only Cloudflare. The API verifies the token
+   when TURNSTILE_SECRET_KEY is set on the server. */
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+{siteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={siteKey}></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}

@@ -1,0 +1,36 @@
+---
+/* Header.astro: logo, main menu, search and the phone menu button.
+   Menu items come from `nav` in src/data/site.js. The current page is
+   underlined in red automatically. Behaviour lives in scripts/site.js. */
+import { nav } from "../data/site.js";
+
+// Normalise "/about" and "/about/" so either matches.
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+const isCurrent = (href) => (href === "/" ? here === "/" : here.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="bar">
+    <a class="logo" href="/" aria-label="UNLV Software Engineering Club home">
+      <img src="/images/logo.png" alt="SEC logo" width="91" height="72" />
+    </a>
+    <span class="v-divider" aria-hidden="true"></span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <form class="search" role="search" data-search>
+      <label class="sr-only" for="site-search">Search the site</label>
+      <span class="input clip">
+        <input id="site-search" name="q" type="search" placeholder="Search" autocomplete="off" maxlength="80"
+               aria-controls="search-results" aria-autocomplete="list" />
+        <button class="clip" type="submit" aria-label="Search"></button>
+      </span>
+      <div class="results" id="search-results" role="listbox" aria-label="Search results"></div>
+    </form>
+  </div>
+</header>
+<script>
+  import "../scripts/site.js";
+</script>

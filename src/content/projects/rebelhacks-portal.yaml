@@ -1,0 +1,11 @@
+order: 30
+name: RebelHacks portal
+status: Shipped
+stack:
+  - Web app
+pattern: octagon
+lead: ""
+text: Registration and team sign-ups for RebelHacks, the UNLV student hackathon.
+needs: Developers to help with next year’s version.
+repo: ""
+demo: https://portal.rebelhacks.com/

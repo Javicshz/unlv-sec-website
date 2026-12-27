@@ -1,0 +1,89 @@
+---
+/* rebel-repo.astro: HIDDEN page for Rebel REPO (Real Experience,
+   Projects & Opportunities). Unlisted on purpose:
+   - not in the menu, footer or search index
+   - left out of the sitemap (astro.config.mjs) and robots.txt
+   - tells search engines not to index it (noindex)
+   Anyone with the link can open it. Share the link directly.
+   The program is in its pilot stage; wording follows the SEC and SBDC
+   partnership proposal (Nov 2026) and the draft staff structure. */
+import Base from "../layouts/Base.astro";
+import Turnstile from "../components/Turnstile.astro";
+---
+<Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for small businesses." noindex>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">Rebel REPO</h1>
+        <p class="t-lead"><b>Real Experience, Projects &amp; Opportunities.</b> SEC student teams build real software for small businesses, free of charge, in partnership with the UNLV Small Business Development Center (SBDC).</p>
+        <p>Students get the team experience employers ask for: Git and GitHub, Scrum, code review and working with a real client. Businesses get a working application they fully own.</p>
+        <div class="head-actions">
+          <a class="btn clip" href="#interest">I’m interested</a>
+        </div>
+      </div>
+      <div class="box head-side red">
+        <h2>Pilot stage</h2>
+        <p>We are starting with one pilot client, then expanding. Details may change as the program grows.</p>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="box panel">
+        <i class="rb rb-br rb-blue"></i>
+        <h2 class="t-h2">For students</h2>
+        <ul class="ask" style="--fill: transparent; padding: 16px 0 0">
+          <li>Open to CS, Information Systems, Cybersecurity, Graphic Design, Computer Engineering and other tech majors</li>
+          <li>CS 302 (data structures and algorithms) is the baseline; you may apply while taking it</li>
+          <li>Apply with an application, a portfolio or GitHub review and a short technical interview</li>
+          <li>Roles go by experience, not grade level: seniors lead, juniors learn on the job</li>
+          <li>List the project on your résumé and portfolio</li>
+        </ul>
+      </div>
+      <div class="box panel navy">
+        <i class="rb rb-br rb-red"></i>
+        <h2 class="t-h2" style="color:#fff">For businesses</h2>
+        <ul class="ask" style="--fill: transparent; padding: 16px 0 0">
+          <li>Referred and screened by the UNLV SBDC, or found and screened by SEC</li>
+          <li>Software, apps and web applications built free of charge</li>
+          <li>You own the code and IP, with a full handoff at the end</li>
+          <li>You pay only for hosting, cloud services and paid tools</li>
+          <li>Developers are students, so work may slow during midterms and finals</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="teams">
+      <div class="section-title"><h2 id="teams">How a team works</h2></div>
+      <div class="pillars">
+        <article class="box col c-navy"><h2>Project manager</h2><div class="body"><p>The client’s main contact. Runs Scrum, keeps the board current and reports progress.</p></div></article>
+        <article class="box col"><h2>Tech lead</h2><div class="body"><p>Owns the architecture, reviews all code and mentors junior developers.</p></div></article>
+        <article class="box col c-orange"><h2>Developers</h2><div class="body"><p>Three to four juniors build features, fix bugs, write docs and handle UI design when needed.</p></div></article>
+        <article class="box col c-navy"><h2>QA</h2><div class="body"><p>A rotating duty: developers test each release before it ships.</p></div></article>
+      </div>
+      <p class="muted" style="margin-top:16px">Accepted students who are not on a project yet join the talent pool, train and are matched by skill and interest when a new client signs.</p>
+    </section>
+
+    <section class="section" id="interest">
+      <div class="box newsletter">
+        <h2>Tell us you’re interested</h2>
+        <p>Students and businesses: leave your details and the Rebel REPO team will reach out when applications open.</p>
+        <form class="contact-form" data-api-form="contact" style="margin-top:20px">
+          <input type="hidden" name="topic" value="rebelrepo" />
+          <div class="row">
+            <label class="field"><span class="lbl">Name *</span><span class="input clip"><input name="name" required maxlength="80" autocomplete="name" /></span><span class="err" aria-live="polite"></span></label>
+            <label class="field"><span class="lbl">Email *</span><span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" /></span><span class="err" aria-live="polite"></span></label>
+          </div>
+          <label class="field"><span class="lbl">Business or major (optional)</span><span class="input clip"><input name="organization" maxlength="120" /></span><span class="err" aria-live="polite"></span></label>
+          <label class="field"><span class="lbl">Message *</span><span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" placeholder="I'm a student / I run a business and…"></textarea></span><span class="err" aria-live="polite"></span></label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          <Turnstile />
+          <div><button class="btn clip" type="submit">Send</button></div>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  import "../scripts/forms.js";
+</script>

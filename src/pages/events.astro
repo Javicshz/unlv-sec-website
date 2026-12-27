@@ -1,0 +1,123 @@
+---
+/* events.astro: the Events page (Figma "Events Page").
+   - List view (default, works without JavaScript) and a month calendar.
+   - Filter chips by event type.
+   - "Add to calendar" downloads a .ics file; "Subscribe" uses /events.ics.
+   Events come from src/content/events/ (or the CMS at /admin/). Behaviour is in scripts/events.js. */
+import Base from "../layouts/Base.astro";
+import { eventTypes, weekly } from "../data/events.js";
+import { getEvents } from "../lib/content.js";
+const events = await getEvents();
+import { links } from "../data/site.js";
+import { safeJson } from "../lib/json.js";
+import { dateBlock, upcoming, longDate } from "../lib/dates.js";
+
+const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+const today = new Date().toISOString().slice(0, 10);
+const next = upcoming(events, today)[0] || sorted[0];
+
+// Event structured data so Google can show events in search.
+const site = Astro.site?.toString().replace(/\/$/, "");
+const eventLd = sorted.map((e) => ({
+  "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.blurb,
+  startDate: `${e.date}T${e.start}:00-08:00`, endDate: `${e.end || e.date}T${e.finish}:00-08:00`,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled",
+  location: { "@type": "Place", name: e.place, address: "4505 S Maryland Pkwy, Las Vegas, NV 89154" },
+  organizer: { "@type": "Organization", name: "UNLV Software Engineering Club", url: site },
+  isAccessibleForFree: true, url: `${site}/events/#${e.id}`,
+}));
+---
+<Base title="Events" description="UNLV Software Engineering Club events calendar: free coding workshops, project nights, career events and the RebelHacks hackathon on the UNLV campus in Las Vegas." jsonLd={eventLd}>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">Events</h1>
+        <p>Spring 2027 on one page. Most events are Wednesday evenings on campus, and every one of them is free.</p>
+        <div class="head-actions">
+          <a class="btn btn-navy clip btn-small" href="/events.ics">Subscribe to the calendar</a>
+        </div>
+      </div>
+      <div class="box head-side">
+        <h2>Next up: {next.title}</h2>
+        <p>{longDate(next.date)}, {next.time.replace(/^\w+, /, "")}. {next.place}.</p>
+        <a class="blink" href={`#${next.id}`}>Event details</a>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div data-events>
+        <div class="event-tools">
+          <h2>Spring calendar</h2>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" aria-pressed="true" data-view="list">List</button>
+            <button type="button" aria-pressed="false" data-view="month">Calendar</button>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by type" style="margin-bottom:20px">
+          <button class="chip clip" type="button" aria-pressed="true" data-filter="All">All</button>
+          {eventTypes.map((t) => <button class="chip clip" type="button" aria-pressed="false" data-filter={t}>{t}</button>)}
+        </div>
+
+        <!-- List view -->
+        <div class="event-list" data-list>
+          {sorted.map((e) => {
+            const d = dateBlock(e.date);
+            return (
+              <article class="box event" id={e.id} data-type={e.type}>
+                <span class={`date clip ${e.type === "Hackathon" ? "red" : ""}`}><small>{d.mon}</small><b>{d.day}</b></span>
+                <div>
+                  <h3>{e.title} <span class={`tag ${e.type === "Hackathon" ? "tag-red" : e.type === "Career" ? "tag-orange" : e.type === "Workshop" ? "tag-navy" : ""}`}>{e.type}</span></h3>
+                  <p class="meta">{e.time} · {e.place}</p>
+                  <p>{e.blurb}</p>
+                  <div class="actions">
+                    <button class="blink ics" type="button" data-ics={e.id}>Add to calendar</button>
+                    {e.link && <a class="blink" href={e.link}>Details</a>}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+          <p class="empty" hidden data-empty>No events of this type yet. Try another filter.</p>
+        </div>
+
+        <!-- Month view, drawn by scripts/events.js -->
+        <div class="box month" data-month hidden>
+          <div class="month-head">
+            <button type="button" data-prev aria-label="Previous month">‹</button>
+            <h3 data-title aria-live="polite"></h3>
+            <button type="button" data-next aria-label="Next month">›</button>
+          </div>
+          <div class="grid7" data-grid></div>
+          <div class="legend">
+            <span style="--c: var(--light-blue)">Meeting</span>
+            <span style="--c: var(--dark-blue)">Workshop</span>
+            <span style="--c: var(--orange)">Career</span>
+            <span style="--c: var(--red)">Hackathon</span>
+            <span style="--c: var(--silver-light)">Social</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-stack">
+        <div class="box wide-card">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>Every week</h3>
+          {weekly.map((w) => <p>{w}</p>)}
+          <a class="btn btn-navy clip btn-small" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+        </div>
+        <div class="box wide-card orange">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>Host a workshop</h3>
+          <p>Know a tool well? Teach it for an hour. We’ll help with slides and setup.</p>
+          <a class="btn btn-navy clip btn-small" href="/contact/?topic=workshop">Pitch a topic</a>
+        </div>
+      </aside>
+    </section>
+  </div>
+  <!-- Event data for the calendar script (read with JSON.parse, never executed) -->
+  <script type="application/json" id="events-data" set:html={safeJson(sorted)} />
+</Base>
+
+<script>
+  import "../scripts/events.js";
+</script>

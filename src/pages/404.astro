@@ -1,0 +1,20 @@
+---
+/* 404.astro: shown for any address that does not exist.
+   Most hosts pick up dist/404.html automatically (Cloudflare, Netlify,
+   GitHub Pages). On AWS CloudFront, map 404 errors to /404.html. */
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found" noindex>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">Page not found</h1>
+        <p class="t-lead">That page moved or never existed. Try the search box above, or head back home.</p>
+        <div class="head-actions">
+          <a class="btn clip" href="/">Home</a>
+          <a class="btn btn-navy clip" href="/events/">Events</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

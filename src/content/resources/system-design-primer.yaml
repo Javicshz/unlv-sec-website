@@ -1,0 +1,8 @@
+group: github
+order: 20
+name: system-design-primer
+url: https://github.com/donnemartin/system-design-primer
+by: donnemartin
+topic: Interviews and careers
+free: true
+note: Learn how large systems are designed. Useful for interviews.

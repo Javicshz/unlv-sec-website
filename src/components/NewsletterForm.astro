@@ -1,0 +1,27 @@
+---
+/* NewsletterForm.astro: newsletter sign-up panel (Figma "Newsletter Panel").
+   Sends to the API route /newsletter through scripts/forms.js.
+   The hidden "website" field is a honeypot that catches bots. */
+import Turnstile from "./Turnstile.astro";
+---
+<div class="box newsletter">
+  <h2>SEC newsletter</h2>
+  <p>About two emails a month with the event schedule, RebelHacks dates and projects that need contributors. Every email has an unsubscribe link.</p>
+  <form data-api-form="newsletter">
+    <div class="row">
+      <label class="field">
+        <span class="lbl">Email address *</span>
+        <span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com" /></span>
+        <span class="err" aria-live="polite"></span>
+      </label>
+      <button class="btn clip" type="submit">Subscribe</button>
+    </div>
+    <label class="check"><input type="checkbox" name="consent" value="yes" required /> I agree to receive SEC emails. Unsubscribe anytime.</label>
+    <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+    <Turnstile />
+    <p class="form-note" role="status" aria-live="polite"></p>
+  </form>
+</div>
+<script>
+  import "../scripts/forms.js";
+</script>

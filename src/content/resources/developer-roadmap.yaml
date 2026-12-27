@@ -1,0 +1,8 @@
+group: github
+order: 10
+name: developer-roadmap
+url: https://github.com/kamranahmedse/developer-roadmap
+by: kamranahmedse
+topic: Getting started
+free: true
+note: Step-by-step roadmaps for front end, back end, DevOps, AI and more.

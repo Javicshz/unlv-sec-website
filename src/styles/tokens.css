@@ -1,0 +1,57 @@
+/* =====================================================================
+   tokens.css: every colour, font and size the site uses.
+   Change a value here and the whole site follows. Do not hard-code
+   colours in other files; use these variables instead.
+
+   Colour plan (colour theory)
+   - 60 / 30 / 10 rule: about 60% of each page is neutral (white and
+     silver-light), 30% is the brand blues (navy and light blue), and
+     10% is the warm accents (red and orange). Warm accents are rare,
+     so they pull the eye to actions and highlights.
+   - Blue and orange sit opposite each other on the colour wheel
+     (complements). That pair gives the site its energy. Red is kept
+     for primary buttons, the current page and RebelHacks.
+   - Contrast (WCAG AA, 4.5:1 for body text), measured:
+       white on navy 13.7   white on red 5.7   ink on orange 6.8
+       ink on light blue 6.1   silver-deep on white 6.5
+     White text on orange (2.6) and on light blue (2.9) FAIL, so text on
+     those two fills is always --ink or --dark-blue.
+   ===================================================================== */
+
+/* Fonts are bundled with the site (no Google requests, better privacy
+   and a simpler security policy). Imported here once. */
+@import "@fontsource/arimo/400.css";
+@import "@fontsource/arimo/700.css";
+
+:root {
+  /* Brand blues (30%) */
+  --dark-blue: #1c2669;   /* navy: headings, header line, footer, dark panels */
+  --light-blue: #619cde;  /* hero panel, offset edges, calendar tags */
+  --blue-fold: #235296;   /* darker blue for links on pale panels and ribbon folds */
+  --pale: #dce9f8;        /* pale blue panels */
+
+  /* Neutrals (60%) */
+  --white: #ffffff;
+  --silver-light: #e6ebf0; /* light grey panels, chips */
+  --silver: #a3b4c6;       /* dividers, borders */
+  --silver-deep: #4f6074;  /* secondary text */
+  --ink: #10163a;          /* body text */
+
+  /* Warm accents (10%) */
+  --red: #c8202f;          /* primary buttons, current page */
+  --red-hover: #a91a27;
+  --red-fold: #9c1724;
+  --red-deep: #6b0f1c;
+  --orange: #f58220;       /* highlights, bullets, event cards */
+  --orange-fold: #d9640f;
+  --orange-deep: #a8450c;
+  --tint-orange: #fff6ec;  /* soft highlight for a selected row */
+
+  /* Type */
+  --font: "Arimo", Arial, Helvetica, sans-serif;
+
+  /* Layout */
+  --page: 1280px;   /* content column width (Figma: 1280 inside a 1440 frame) */
+  --gutter: 80px;   /* side space; shrinks on smaller screens (kit.css) */
+  --header-h: 96px;
+}

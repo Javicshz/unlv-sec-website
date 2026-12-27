@@ -1,0 +1,8 @@
+group: youtube
+order: 20
+name: freeCodeCamp.org
+url: https://www.youtube.com/@freecodecamp
+by: freeCodeCamp
+topic: Getting started
+free: true
+note: Hours-long full courses on almost every language and framework.

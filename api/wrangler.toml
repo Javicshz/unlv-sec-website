@@ -1,0 +1,15 @@
+# wrangler.toml: Cloudflare Workers settings for the SEC API.
+# Route the Worker to yourdomain/api/* so the site and API share a domain.
+name = "unlv-sec-api"
+main = "src/entry-cloudflare.ts"
+compatibility_date = "2026-12-01"
+
+# Non-secret settings. Put secrets in with `npx wrangler secret put NAME`:
+#   RESEND_API_KEY, TURNSTILE_SECRET_KEY, DISCORD_WEBHOOK_URL
+[vars]
+ALLOWED_ORIGINS = "https://unlvsec.org"
+MAIL_PROVIDER = "resend"
+MAIL_FROM = "SEC Website <website@unlvsec.org>"
+MAIL_TO_DEFAULT = "board@example.com"
+
+# routes = [{ pattern = "unlvsec.org/api/*", zone_name = "unlvsec.org" }]

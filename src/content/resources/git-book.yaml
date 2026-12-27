@@ -1,0 +1,8 @@
+group: docs
+order: 30
+name: Git book
+url: https://git-scm.com/book/en/v2
+by: Git
+topic: Getting started
+free: true
+note: The official Git book, free to read online.

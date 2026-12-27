@@ -1,0 +1,8 @@
+group: docs
+order: 60
+name: Anthropic Academy
+url: https://www.anthropic.com/learn
+by: Anthropic
+topic: AI and data
+free: true
+note: Free courses on building with Claude and AI tools.

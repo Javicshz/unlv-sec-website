@@ -1,0 +1,8 @@
+group: docs
+order: 20
+name: The Missing Semester
+url: https://missing.csail.mit.edu/
+by: MIT CSAIL
+topic: Getting started
+free: true
+note: The shell, editors, Git and other tools classes assume you know.

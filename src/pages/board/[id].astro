@@ -1,0 +1,57 @@
+---
+/* board/[id].astro: one bio page per board member (Figma "Board Bio Page").
+   Astro builds /board/<id>/ for every entry in src/content/board/ (or the CMS at /admin/), so
+   adding a person there adds their page automatically. */
+import Base from "../../layouts/Base.astro";
+import PersonCard from "../../components/PersonCard.astro";
+import { getBoard } from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const board = await getBoard();
+  return board.map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+const { person } = Astro.props;
+const board = await getBoard();
+const others = board.filter((p) => p.id !== person.id);
+
+const personLd = {
+  "@context": "https://schema.org", "@type": "Person", name: person.name, jobTitle: person.role,
+  memberOf: { "@type": "Organization", name: "UNLV Software Engineering Club" },
+  ...(person.linkedin ? { sameAs: [person.linkedin] } : {}),
+};
+---
+<Base title={`${person.name}, ${person.role}`} description={`${person.name} is ${person.role} of the UNLV Software Engineering Club. ${person.bio}`.slice(0, 158)} jsonLd={[personLd]}>
+  <div class="wrap">
+    <section class="bio">
+      <span class="box frame big">
+        <span class="clip">
+          {person.photo
+            ? <img src={person.photo} alt={`${person.name}, ${person.role}`} width="800" height="800" />
+            : <img src="/images/placeholders/person.svg" alt="" width="800" height="800" />}
+        </span>
+      </span>
+      <div class="bio-text">
+        <h1>{person.role}</h1>
+        <p class="who">{person.name}</p>
+        <p class="t-lead">{person.bio}</p>
+        <div class="box ask">
+          <h2>Ask me about</h2>
+          <ul>{person.ask.map((a) => <li>{a}</li>)}</ul>
+        </div>
+        <div class="head-actions">
+          <a class="btn clip" href={`/contact/?to=${person.id}`}>Message {person.name}</a>
+          {person.linkedin && <a class="btn btn-navy clip" href={person.linkedin} rel="noopener" target="_blank">LinkedIn</a>}
+          <a class="btn btn-navy clip" href="/board/">Back to the board</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+    <section aria-labelledby="rest">
+      <h2 id="rest" class="t-h2" style="margin-bottom:24px">The rest of the board</h2>
+      <div class="others">
+        {others.map((p) => <PersonCard person={p} />)}
+      </div>
+    </section>
+  </div>
+</Base>

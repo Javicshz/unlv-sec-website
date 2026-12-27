@@ -1,0 +1,2 @@
+<!-- Default profile placeholder. Replace by setting `photo` in src/data/board.js. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#dce9f8"/><circle cx="200" cy="150" r="72" fill="#a3b4c6"/><path d="M70 400c0-80 58-130 130-130s130 50 130 130z" fill="#a3b4c6"/></svg>

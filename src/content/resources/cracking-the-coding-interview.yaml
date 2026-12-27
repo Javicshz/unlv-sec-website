@@ -1,0 +1,8 @@
+group: books
+order: 50
+name: Cracking the Coding Interview
+url: https://www.crackingthecodinginterview.com/
+by: Gayle Laakmann McDowell
+topic: Interviews and careers
+free: false
+note: The classic interview prep book, with 189 practice problems.

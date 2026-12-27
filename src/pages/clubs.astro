@@ -1,0 +1,93 @@
+---
+/* clubs.astro: the SEC family of clubs.
+   - AI and Data Science club (part of SEC, led by President Andrew)
+   - Claude Builder Club (run by Ignacio), styled with Claude-like
+     branding from src/styles/claude-club.css
+   Leaders are looked up in src/content/board/ (or the CMS at /admin/) by id, so renaming a
+   person there updates this page. */
+import Base from "../layouts/Base.astro";
+import "../styles/claude-club.css";
+import { links } from "../data/site.js";
+import { getBoard } from "../lib/content.js";
+const board = await getBoard();
+
+const andrew = board.find((b) => b.id === "andrew");
+const ignacio = board.find((b) => b.id === "ignacio");
+---
+<Base title="Clubs" description="The SEC family at UNLV: the Software Engineering Club, the AI and Data Science club and the Claude Builder Club. Learn AI, machine learning and building with Claude at UNLV.">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">The SEC family</h1>
+        <p class="t-lead">SEC is home to two more student communities at UNLV. Each has its own meetings and projects, and members are welcome in all three.</p>
+      </div>
+      <div class="box head-side">
+        <h2>One Discord, three clubs</h2>
+        <p>Ask about either club in the SEC Discord.</p>
+        <a class="blink" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+      </div>
+    </section>
+
+    <!-- AI and Data Science (SEC look) -->
+    <section class="section" id="ai-data-science" aria-labelledby="aids-title">
+      <div class="box panel">
+        <i class="rb rb-br rb-blue"></i>
+        <div class="grid-2" style="align-items:center">
+          <div class="stack">
+            <h2 class="t-h1" id="aids-title">AI and Data Science</h2>
+            <p class="t-lead">The AI and Data Science club is part of the SEC family. It is the place at UNLV to learn machine learning, work with real data and talk about where AI is going.</p>
+            <p>Expect paper discussions, hands-on notebooks, Kaggle-style challenges and joint events with SEC. No background in math or AI is required to start.</p>
+            <p><b>Club President:</b> <a href={`/board/${andrew.id}/`}>{andrew.name}</a>, who also serves on the SEC board.</p>
+            <div class="head-actions">
+              <a class="btn btn-navy clip" href={links.aiDataScience} rel="noopener" target="_blank">Join on Involvement Center</a>
+              <a class="btn clip" href="/resources/?topic=AI%20and%20data">AI resources</a>
+            </div>
+          </div>
+          <div class="grid-2" style="gap:16px">
+            <div class="box wide-card navy" style="padding:24px"><h3 style="font-size:20px">Learn</h3><p>Machine learning basics to deep learning.</p></div>
+            <div class="box wide-card orange" style="padding:24px"><h3 style="font-size:20px">Analyze</h3><p>Real datasets, notebooks and visualizations.</p></div>
+            <div class="box wide-card red" style="padding:24px"><h3 style="font-size:20px">Build</h3><p>AI projects with SEC teams.</p></div>
+            <div class="box wide-card" style="padding:24px;--fill:#fff"><h3 style="font-size:20px">Discuss</h3><p>Papers, tools and careers in AI.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Claude Builder Club (Claude-style look) -->
+    <section class="section cbc" id="claude-builder-club" aria-labelledby="cbc-title">
+      <div class="top">
+        <div>
+          <h2 id="cbc-title">Claude Builder Club</h2>
+          <p class="lead">A community at UNLV for students who want to build real things with Claude. Bring an idea, a class project or just curiosity, and leave with something that works.</p>
+        </div>
+        <div class="mark" aria-hidden="true"></div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Build nights</h3>
+          <p>Work on your own project next to other builders, with help when you get stuck.</p>
+        </div>
+        <div class="card">
+          <h3>Workshops</h3>
+          <p>Hands-on sessions on Claude, Claude Code and the Claude API, from first prompt to shipped app.</p>
+        </div>
+        <div class="card">
+          <h3>Demos</h3>
+          <p>Show what you made, see what others built and find teammates for RebelHacks.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="cbc-btn" href={links.discord} rel="noopener" target="_blank">Join through the SEC Discord</a>
+        <a class="cbc-btn ghost" href="https://www.anthropic.com/learn" rel="noopener" target="_blank">Free Claude courses</a>
+      </div>
+
+      <div class="lead-by">
+        <img src={ignacio.photo || "/images/placeholders/person.svg"} alt="" width="56" height="56" />
+        <p>Run by <b><a href={`/board/${ignacio.id}/`}>{ignacio.name}</a></b>, SEC Treasurer. The club is a co-presenter of RebelHacks.</p>
+      </div>
+      <p class="note">The Claude Builder Club at UNLV is a student-run club. Claude is made by Anthropic.</p>
+    </section>
+  </div>
+</Base>

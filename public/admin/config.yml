@@ -1,0 +1,136 @@
+# config.yml: what website managers can edit at /admin/ (Sveltia CMS,
+# compatible with Decap CMS settings). Each collection is a folder of
+# YAML files in src/content/. Field rules here should match the schemas
+# in src/content.config.ts; the build re-checks every entry anyway.
+
+backend:
+  name: github
+  repo: Javicshz/unlv-sec-website   # owner/repo
+  branch: main
+  # GitHub sign-in needs a small OAuth helper. Easiest: deploy
+  # https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers (free)
+  # and put its URL here. Without it, managers can sign in with a GitHub
+  # personal access token instead (button on the login screen).
+  # base_url: https://sveltia-cms-auth.<your-account>.workers.dev
+
+# Uploaded files (PDF guides, slides, photos). Linked as /uploads/<file>.
+media_folder: public/uploads
+public_folder: /uploads
+
+site_url: https://unlvsec.org
+display_url: https://unlvsec.org
+logo_url: /images/logo.png
+
+collections:
+  - name: events
+    label: Events
+    label_singular: Event
+    folder: src/content/events
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields: [date, title, type]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: end, label: "Last day (multi-day events only)", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false }
+      - { name: start, label: "Start time (24-hour, e.g. 18:00)", widget: string, pattern: ['^\d{2}:\d{2}$', "Use HH:MM, e.g. 18:00"] }
+      - { name: finish, label: "End time (24-hour, e.g. 19:30)", widget: string, pattern: ['^\d{2}:\d{2}$', "Use HH:MM, e.g. 19:30"] }
+      - { name: time, label: "Time as shown on the site", widget: string, hint: "e.g. Wed, 6:00 to 7:30 PM" }
+      - { name: type, label: Type, widget: select, options: [Meeting, Workshop, Career, Hackathon, Social] }
+      - { name: place, label: Place, widget: string, default: "UNLV campus, room TBA" }
+      - { name: blurb, label: "Short description", widget: text }
+      - { name: link, label: "Details link (optional)", widget: string, required: false, hint: "A page like /rebelhacks/ or a full https:// link" }
+
+  - name: board
+    label: Board
+    label_singular: Board member
+    folder: src/content/board
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{role}} · {{name}}"
+    sortable_fields: [order, name, role]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: order, label: "Order on page (smaller first)", widget: number, value_type: int, default: 100 }
+      - { name: photo, label: "Photo (square, 800px+)", widget: image, required: false }
+      - { name: linkedin, label: "LinkedIn URL", widget: string, required: false }
+      - { name: bio, label: Bio, widget: text }
+      - { name: ask, label: "Ask me about", widget: list, field: { name: item, label: Topic, widget: string } }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{status}} · {{name}}"
+    sortable_fields: [order, name, status]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: status, label: Status, widget: select, options: [Recruiting, In progress, Shipped] }
+      - { name: order, label: "Order on page (smaller first)", widget: number, value_type: int, default: 100 }
+      - { name: lead, label: "Team lead", widget: string, required: false }
+      - { name: text, label: Description, widget: text }
+      - { name: needs, label: "Looking for", widget: string, required: false }
+      - { name: stack, label: Tools, widget: list }
+      - { name: pattern, label: "Card art", widget: select, options: [halftone, chevron, octagon], default: halftone }
+      - { name: repo, label: "GitHub repo URL", widget: string, required: false }
+      - { name: demo, label: "Demo URL", widget: string, required: false }
+
+  - name: resources
+    label: Resources
+    label_singular: Resource
+    folder: src/content/resources
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{group}} · {{name}}"
+    sortable_fields: [group, order, name, topic]
+    fields:
+      - { name: name, label: Title, widget: string }
+      - name: group
+        label: Type
+        widget: select
+        options:
+          - { label: "YouTube video, channel or playlist", value: youtube }
+          - { label: Book, value: books }
+          - { label: GitHub repo, value: github }
+          - { label: "Guide, document or course", value: docs }
+      - { name: url, label: "Link", widget: string, hint: "A full https:// link. To share a file, upload it below and paste its /uploads/... address here." }
+      - { name: file, label: "Upload a file (PDF, slides)", widget: file, required: false, hint: "After uploading, copy its address into Link." }
+      - { name: by, label: "Author, channel or organization", widget: string, required: false }
+      - { name: topic, label: Topic, widget: select, options: ["Getting started", "Web development", "Computer science", "AI and data", "Interviews and careers", "Open source"] }
+      - { name: free, label: "Free?", widget: boolean, default: true }
+      - { name: note, label: "Why we recommend it (one sentence)", widget: text }
+      - { name: order, label: "Order in its group (smaller first)", widget: number, value_type: int, default: 100 }
+
+  - name: news
+    label: "What's new"
+    label_singular: News item
+    folder: src/content/news
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{date}} · {{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: text, label: Text, widget: text }

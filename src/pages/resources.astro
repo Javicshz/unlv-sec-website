@@ -1,0 +1,134 @@
+---
+/* resources.astro: Misli's student resource hub and suggestion form.
+   Edit links in src/content/resources/ (or the CMS at /admin/); edit copy and form fields below.
+   Filter behaviour lives in src/scripts/resources.js. */
+import Base from "../layouts/Base.astro";
+import Turnstile from "../components/Turnstile.astro";
+import { topics } from "../data/resources.js";
+import { getResourceGroups } from "../lib/content.js";
+const resourceGroups = await getResourceGroups();
+
+const typeLabels = { youtube: "YouTube", books: "Books", github: "GitHub", docs: "Guides" };
+---
+<Base title="Resources" description="Find software engineering and computer science resources for UNLV students: videos, books, GitHub repos and career guides curated by Misli and SEC.">
+  <div class="wrap">
+    <section class="page-head" aria-labelledby="resources-title">
+      <div class="box head-main">
+        <h1 class="t-h1" id="resources-title">Resources</h1>
+        <p>Led by Misli, our Technical Officer, this hub collects documents, YouTube videos and playlists, books and GitHub repos to help UNLV students get ahead in their education and careers.</p>
+      </div>
+      <div class="box head-side orange">
+        <h2>Share what helps</h2>
+        <p>Found something useful for a class, a project or your next interview? Send it our way.</p>
+        <a class="blink" href="#suggest">Suggest a resource</a>
+      </div>
+    </section>
+
+    <div class="section" data-resource-hub>
+      <div class="res-tools">
+        <div class="field">
+          <span class="lbl" id="resource-type-label">Resource type</span>
+          <div class="chips" role="group" aria-labelledby="resource-type-label" data-resource-types>
+            <button type="button" class="chip clip" data-type="all" aria-pressed="true">All</button>
+            {resourceGroups.map((g) => <button type="button" class="chip clip" data-type={g.id} aria-pressed="false">{typeLabels[g.id] || g.title}</button>)}
+          </div>
+        </div>
+        <label class="field">
+          <span class="lbl">Topic</span>
+          <span class="input clip">
+            <select data-resource-topic>
+              <option value="all">All topics</option>
+              {topics.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+          </span>
+          <span class="err" aria-live="polite"></span>
+        </label>
+        <label class="field">
+          <span class="lbl">Search resources</span>
+          <span class="input clip"><input type="search" data-resource-search placeholder="Title, author or keyword" /></span>
+          <span class="err" aria-live="polite"></span>
+        </label>
+      </div>
+
+      {resourceGroups.map((g) => (
+        <section class="res-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
+          <p>{g.intro}</p>
+          <div class="res-grid">
+            {g.items.map((item) => (
+              <article class="box res-card" data-topic={item.topic} data-type={g.id}>
+                <div class="top">
+                  <span class="tag">{item.topic}</span>
+                  {item.free && <span class="tag tag-orange">Free</span>}
+                </div>
+                <h3><a href={item.url} rel="noopener" target="_blank">{item.name}</a></h3>
+                <p>{item.note}</p>
+                {item.by && <p class="by">{item.by}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p class="empty" data-resource-empty hidden>No resources match. Try another type, topic or search.</p>
+      <p class="sr-only" role="status" aria-live="polite" data-resource-count></p>
+    </div>
+
+    <section class="section" id="suggest" aria-labelledby="suggest-title">
+      <div class="box newsletter">
+        <h2 id="suggest-title">Suggest a resource</h2>
+        <p>Help Misli grow the hub. Share a link and tell us why other students should check it out. Fields marked * are required.</p>
+        <form data-api-form="suggest">
+          <div class="row">
+            <label class="field">
+              <span class="lbl">Name (optional)</span>
+              <span class="input clip"><input name="name" maxlength="80" autocomplete="name" /></span>
+              <span class="err" aria-live="polite"></span>
+            </label>
+            <label class="field">
+              <span class="lbl">Email (optional)</span>
+              <span class="input clip"><input name="email" type="email" maxlength="254" autocomplete="email" /></span>
+              <span class="err" aria-live="polite"></span>
+            </label>
+          </div>
+          <label class="field">
+            <span class="lbl">Resource title *</span>
+            <span class="input clip"><input name="title" required maxlength="140" /></span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+          <label class="field">
+            <span class="lbl">URL *</span>
+            <span class="input clip"><input name="url" type="url" required maxlength="500" placeholder="https://example.com" /></span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+          <label class="field">
+            <span class="lbl">Type</span>
+            <span class="input clip">
+              <select name="type">
+                <option>YouTube</option>
+                <option>Book</option>
+                <option>GitHub repo</option>
+                <option>Guide or course</option>
+                <option>Other</option>
+              </select>
+            </span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+          <label class="field">
+            <span class="lbl">Why do you recommend it? *</span>
+            <span class="input clip"><textarea name="why" required maxlength="1000" rows="5"></textarea></span>
+            <span class="err" aria-live="polite"></span>
+          </label>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+          <Turnstile />
+          <button type="submit" class="btn clip">Send suggestion</button>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/resources.js";
+  import "../scripts/forms.js";
+</script>

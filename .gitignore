@@ -1,0 +1,36 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+api/dist/
+qa/out/
+
+# Secrets: never commit these. Real values live in the host's settings
+# (Cloudflare, AWS) or in a local .env file that stays on your computer.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+credentials*.json
+service-account*.json
+
+# Local tool and host folders
+.wrangler/
+.vercel/
+.netlify/
+.claude/
+.codex/
+CLAUDE.md
+AGENTS.md
+.vscode/
+.idea/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

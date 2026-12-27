@@ -1,0 +1,107 @@
+---
+/* about.astro: the About page (Figma "About Page").
+   Sections: page head with the club story, what we do, the SEC family
+   of clubs, a short board preview and the FAQ. FAQs live in
+   src/data/site.js; the board preview reads src/content/board/ (or the CMS at /admin/). */
+import Base from "../layouts/Base.astro";
+import { links, faqs } from "../data/site.js";
+import { getBoard } from "../lib/content.js";
+const board = await getBoard();
+
+const faqLd = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base title="About" description="About the UNLV Software Engineering Club: a student-run community at the University of Nevada, Las Vegas for anyone who wants to build software, from first-years to seniors." jsonLd={[faqLd]}>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">About SEC</h1>
+        <p class="t-lead">The Software Engineering Club is a student-run community at UNLV for anyone who wants to build software. We learn together in weekly workshops, ship real projects in small teams and run RebelHacks, UNLV’s student hackathon.</p>
+        <p>Members come from computer science, engineering, math, business and art. No experience is needed, and everything we do is free for UNLV students.</p>
+        <div class="head-actions">
+          <a class="btn clip" href={links.involvement} rel="noopener" target="_blank">Join on Involvement Center</a>
+          <a class="btn btn-navy clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+        </div>
+      </div>
+      <div class="box head-side orange">
+        <h2>SEC at a glance</h2>
+        <div class="stats">
+          <div><b>3</b><span>clubs in the SEC family</span></div>
+          <div><b>{board.length}</b><span>students on the board</span></div>
+          <div><b>$0</b><span>to join, ever</span></div>
+        </div>
+        <a class="blink" href="/board/">Meet the board</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what">
+      <div class="section-title"><h2 id="what">What we do</h2></div>
+      <div class="pillars">
+        <article class="box col">
+          <h2>Learn</h2>
+          <div class="body"><p>Hands-on workshops most Wednesdays: Git, web development, APIs, testing, cloud and AI tools. Slides and code are shared after.</p></div>
+          <div class="foot"><a class="blink" href="/resources/">Resource hub</a></div>
+        </article>
+        <article class="box col c-navy">
+          <h2>Build</h2>
+          <div class="body"><p>Small project teams with a lead, weekly check-ins and code review. Pitch your own idea or join one that is recruiting.</p></div>
+          <div class="foot"><a class="blink" href="/projects/">Projects</a></div>
+        </article>
+        <article class="box col c-orange">
+          <h2>Compete</h2>
+          <div class="body"><p>RebelHacks brings students together for 24 hours of building, with mentors, judges and prizes.</p></div>
+          <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
+        </article>
+        <article class="box col">
+          <h2>Grow</h2>
+          <div class="body"><p>Resume reviews, mock interviews and talks from engineers in Las Vegas and beyond.</p></div>
+          <div class="foot"><a class="blink" href="/events/">Career events</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="family">
+      <div class="section-title">
+        <h2 id="family">One club, three communities</h2>
+        <p>SEC is home to two more student groups. Members are welcome in all three.</p>
+      </div>
+      <div class="family">
+        <div class="box wide-card navy">
+          <i class="rb rb-tr rb-red"></i>
+          <h3>Software Engineering Club</h3>
+          <p>Workshops, projects, career nights and RebelHacks.</p>
+        </div>
+        <div class="box wide-card">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>AI and Data Science</h3>
+          <p>Part of the SEC family. Machine learning, data and AI research, led by club President Andrew.</p>
+          <a class="blink" href="/clubs/#ai-data-science">Learn more</a>
+        </div>
+        <div class="box wide-card claude">
+          <h3>Claude Builder Club</h3>
+          <p>Build with Claude and AI tools. Run by Ignacio.</p>
+          <a class="blink" href="/clubs/#claude-builder-club">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid-2" aria-label="Board and questions">
+      <div class="box panel silver">
+        <h2 class="t-h2">Who runs SEC</h2>
+        <p style="margin-top:12px">A board of {board.length} students plans the events, leads the teams and keeps the club running. {board[0].name} is President and {board[1].name} is Vice President.</p>
+        <div class="head-actions"><a class="btn btn-navy clip" href="/board/">Meet the board</a></div>
+      </div>
+      <div class="faq">
+        <h2 class="t-h2" style="margin-bottom:12px">Questions</h2>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

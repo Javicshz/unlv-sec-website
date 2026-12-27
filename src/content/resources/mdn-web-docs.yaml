@@ -1,0 +1,8 @@
+group: docs
+order: 10
+name: MDN Web Docs
+url: https://developer.mozilla.org/
+by: Mozilla
+topic: Web development
+free: true
+note: The reference for HTML, CSS and JavaScript.

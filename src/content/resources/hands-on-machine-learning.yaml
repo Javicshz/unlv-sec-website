@@ -1,0 +1,8 @@
+group: books
+order: 60
+name: Hands-On Machine Learning
+url: https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/
+by: Aurélien Géron
+topic: AI and data
+free: false
+note: Practical machine learning with scikit-learn and deep learning frameworks.

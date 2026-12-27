@@ -1,0 +1,8 @@
+group: books
+order: 40
+name: Grokking Algorithms
+url: https://www.manning.com/books/grokking-algorithms-second-edition
+by: Aditya Bhargava
+topic: Getting started
+free: false
+note: Algorithms explained with pictures. Great before a data structures class.

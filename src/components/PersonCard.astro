@@ -1,0 +1,17 @@
+---
+/* PersonCard.astro: board member photo in a cut-corner frame, with role
+   and name, linking to their bio page.
+   Usage: <PersonCard person={boardEntry} /> */
+const { person } = Astro.props;
+---
+<a class="member" href={`/board/${person.id}/`}>
+  <span class="box frame">
+    <span class="clip">
+      {person.photo
+        ? <img src={person.photo} alt={`${person.name}, ${person.role}`} loading="lazy" width="400" height="400" />
+        : <img src="/images/placeholders/person.svg" alt="" width="400" height="400" />}
+    </span>
+  </span>
+  <span class="role">{person.role}</span>
+  <span class="name">{person.name}</span>
+</a>

@@ -1,0 +1,8 @@
+group: github
+order: 90
+name: public-apis
+url: https://github.com/public-apis/public-apis
+by: public-apis
+topic: Web development
+free: true
+note: Free APIs for side projects and hackathon builds.

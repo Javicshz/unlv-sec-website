@@ -1,0 +1,22 @@
+---
+/* Footer.astro: the flat footer. One row of links on a navy band and one
+   line of small print. Intentionally short (about 96px on desktop).
+   Links come from `footerLinks` in src/data/site.js. */
+import { footerLinks } from "../data/site.js";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="box">
+    <nav class="links" aria-label="Footer">
+      {footerLinks.map((l) => {
+        const external = l.href.startsWith("http");
+        return <a class="blink" href={l.href} {...(external ? { rel: "noopener", target: "_blank" } : {})}>{l.label}</a>;
+      })}
+    </nav>
+  </div>
+  <p class="legal">
+    <span>© {year} UNLV Software Engineering Club</span>
+    <span>Student-run organization</span>
+    <span>Not an official UNLV department site</span>
+  </p>
+</footer>

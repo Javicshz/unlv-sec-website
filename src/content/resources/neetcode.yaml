@@ -1,0 +1,8 @@
+group: youtube
+order: 50
+name: NeetCode
+url: https://www.youtube.com/@NeetCode
+by: NeetCode
+topic: Interviews and careers
+free: true
+note: Interview problems explained by pattern, with clean solutions.

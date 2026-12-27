@@ -1,0 +1,8 @@
+group: github
+order: 80
+name: free-programming-books
+url: https://github.com/EbookFoundation/free-programming-books
+by: EbookFoundation
+topic: Getting started
+free: true
+note: Thousands of free books and courses, sorted by language.

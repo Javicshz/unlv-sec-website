@@ -1,0 +1,26 @@
+---
+/* board/index.astro: the whole board in a photo grid. Each card opens
+   the person's bio page. Edit people in src/content/board/ (or the CMS at /admin/). */
+import Base from "../../layouts/Base.astro";
+import PersonCard from "../../components/PersonCard.astro";
+import { getBoard } from "../../lib/content.js";
+const board = await getBoard();
+---
+<Base title="Board" description="Meet the student board of the UNLV Software Engineering Club: the officers who run SEC workshops, projects, RebelHacks and the SEC family of clubs.">
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">The board</h1>
+        <p class="t-lead">SEC is run by students, for students. Tap anyone to read what they do and what to ask them about.</p>
+      </div>
+      <div class="box head-side">
+        <h2>Want to help run SEC?</h2>
+        <p>Board elections happen each spring. Volunteers are welcome any time.</p>
+        <a class="blink" href="/contact/?topic=general">Talk to the board</a>
+      </div>
+    </section>
+    <section class="section team" aria-label="Board members">
+      {board.map((p) => <PersonCard person={p} />)}
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,166 @@
+---
+/* index.astro: the home page (Figma "Home Page").
+   Sections, top to bottom: welcome panel with "what's new", the four
+   category boxes (Learn, Build, Compete, Connect), Coming up, the SEC
+   family of clubs, the newsletter form and the "New here?" card.
+   Events and news come from src/content/ (editable in the CMS at /admin/);
+   links live in src/data/site.js; layout text is below. */
+import Base from "../layouts/Base.astro";
+import EventCard from "../components/EventCard.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+import { links } from "../data/site.js";
+import { getNews } from "../lib/content.js";
+const news = await getNews();
+import { getEvents } from "../lib/content.js";
+const events = await getEvents();
+import { upcoming, longDate } from "../lib/dates.js";
+
+// Build date decides which events count as "coming up". Rebuild the site
+// (or let the host rebuild daily) to keep this fresh.
+const today = new Date().toISOString().slice(0, 10);
+let next = upcoming(events, today).slice(0, 4);
+if (next.length < 4) next = events.slice(-4); // off-season: show the last four
+---
+<Base description="UNLV Software Engineering Club (SEC): free workshops, student project teams, career nights and RebelHacks, UNLV’s student hackathon in Las Vegas. Join us on Discord.">
+  <div class="wrap">
+    <section class="stage" aria-label="Welcome">
+      <div class="box stage-main">
+        <i class="rb rb-tr rb-orange"></i>
+        <div class="welcome">
+          <span class="big">welcome</span>
+          <span class="rule" aria-hidden="true"></span>
+          <h1 class="to">to the <b>Software Engineering Club</b></h1>
+        </div>
+        <div class="stage-cta">
+          <a class="btn clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+          <a class="btn btn-navy clip" href="/events/">See this week</a>
+        </div>
+        <!-- Placeholder: replace with a group photo (cut-out PNG works best). -->
+        <div class="stage-photo clip ph">Group photo</div>
+      </div>
+
+      <aside class="box whatsnew" aria-label="What’s new" data-rotator>
+        <h2>what’s new</h2>
+        {news.map((n, i) => (
+          <article class="item" hidden={i !== 0}>
+            <time datetime={n.date}>{longDate(n.date)}</time>
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </article>
+        ))}
+        <div class="controls">
+          <button type="button" data-prev aria-label="Previous news">‹</button>
+          <button type="button" data-next aria-label="Next news">›</button>
+          <span class="dots" aria-hidden="true">{news.map((_, i) => <span class={i === 0 ? "on" : ""}></span>)}</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="cols" aria-label="What we do">
+      <article class="box col">
+        <i class="rb rb-br rb-blue"></i>
+        <h2>Learn</h2>
+        <div class="promo clip pat pat-halftone"><span>Weekly workshops</span></div>
+        <div class="body"><p>Workshops on Git, React, APIs, testing and AI tools. Beginners welcome.</p></div>
+        <div class="foot"><a class="blink" href="/events/">See workshops</a></div>
+      </article>
+      <article class="box col c-navy">
+        <i class="rb rb-br rb-red"></i>
+        <h2>Build</h2>
+        <div class="promo clip pat pat-chevron"><span>Teams recruiting now</span></div>
+        <div class="body"><p>Join a small team and ship a real app by the end of the semester.</p></div>
+        <div class="foot"><a class="blink" href="/projects/">See projects</a></div>
+      </article>
+      <article class="box col c-orange">
+        <i class="rb rb-br rb-blue"></i>
+        <h2>Compete</h2>
+        <div class="promo clip pat pat-octagon"><span>RebelHacks · Feb 20 to 21</span></div>
+        <div class="body"><p>Our 24-hour hackathon. Build something with friends and win prizes.</p></div>
+        <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
+      </article>
+      <article class="box col col-wide">
+        <i class="rb rb-br rb-red"></i>
+        <h2>Connect</h2>
+        <div class="body">
+          <div class="chevs">
+            <a href={links.discord} rel="noopener" target="_blank">Chat on Discord</a>
+            <a href={links.instagram} rel="noopener" target="_blank">Follow @unlv_sec</a>
+            <a href={links.involvement} rel="noopener" target="_blank">Join on Involvement Center</a>
+            <a href="/clubs/">Our sister clubs</a>
+          </div>
+          <div>
+            <div class="promo clip pat pat-halftone"><span>Resource hub</span></div>
+            <p style="margin-top:10px">Videos, books and repos picked by members.</p>
+          </div>
+        </div>
+        <div class="foot"><a class="blink" href="/contact/">Contact the board</a></div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="coming-up">
+      <div class="section-title">
+        <h2 id="coming-up">Coming up</h2>
+        <a class="blink" href="/events/">Full calendar</a>
+      </div>
+      <div class="ev-row">
+        {next.map((e) => <EventCard event={e} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="family">
+      <div class="section-title">
+        <h2 id="family">The SEC family</h2>
+        <a class="blink" href="/clubs/">About our clubs</a>
+      </div>
+      <div class="family">
+        <div class="box wide-card navy">
+          <i class="rb rb-tr rb-red"></i>
+          <h3>Software Engineering Club</h3>
+          <p>Workshops, project teams, career nights and RebelHacks.</p>
+          <a class="blink light" href="/about/">About SEC</a>
+        </div>
+        <div class="box wide-card">
+          <i class="rb rb-tr rb-blue"></i>
+          <h3>AI and Data Science</h3>
+          <p>Machine learning, data and AI research. Led by Andrew.</p>
+          <a class="blink" href="/clubs/#ai-data-science">Learn more</a>
+        </div>
+        <div class="box wide-card claude">
+          <h3>Claude Builder Club</h3>
+          <p>Build real projects with Claude and AI tools. Led by Ignacio.</p>
+          <a class="blink" href="/clubs/#claude-builder-club">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <NewsletterForm />
+    </section>
+
+    <section class="section">
+      <div class="box wide-card navy">
+        <i class="rb rb-tr rb-red"></i>
+        <h2>New here?</h2>
+        <p>You don’t need experience to join. Come to a meeting, say hi on Discord and pick a project that sounds fun.</p>
+        <a class="btn clip" href="/about/">How SEC works</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Rotates the "what's new" box: arrows move between items.
+  const box = document.querySelector("[data-rotator]");
+  if (box) {
+    const items = [...box.querySelectorAll(".item")];
+    const dots = [...box.querySelectorAll(".dots span")];
+    let i = 0;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      items.forEach((el, k) => (el.hidden = k !== i));
+      dots.forEach((el, k) => el.classList.toggle("on", k === i));
+    };
+    box.querySelector("[data-prev]").addEventListener("click", () => show(i - 1));
+    box.querySelector("[data-next]").addEventListener("click", () => show(i + 1));
+  }
+</script>

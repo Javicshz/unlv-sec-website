@@ -1,0 +1,8 @@
+group: youtube
+order: 10
+name: "CS50x: Introduction to Computer Science"
+url: https://cs50.harvard.edu/x/
+by: Harvard University
+topic: Computer science
+free: true
+note: The best-known intro course. Full lectures, problem sets and a certificate.

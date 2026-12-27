@@ -1,0 +1,8 @@
+group: docs
+order: 40
+name: The Odin Project
+url: https://www.theodinproject.com/
+by: The Odin Project
+topic: Web development
+free: true
+note: A free full-stack path with real projects.

@@ -1,0 +1,61 @@
+/* =====================================================================
+   claude-club.css: Claude-style branding for the Claude Builder Club
+   section on /clubs/. Warm ivory paper, near-black ink, a clay accent
+   and a serif display face, set inside the SEC page so it reads as its
+   own club while still sharing the site's header and footer.
+
+   Contrast (measured): ink on ivory 15.8, clay on ivory 4.8 (large text
+   and links), white on clay 5.0, slate on ivory 6.3.
+   No Anthropic logos are used; add the official club badge to
+   public/images/logos/claude-builder-club.png when the club has one.
+   ===================================================================== */
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+
+.cbc {
+  --cbc-ivory: #faf9f5;
+  --cbc-paper: #f0eee6;
+  --cbc-ink: #1f1e1d;
+  --cbc-slate: #5e5d59;
+  --cbc-clay: #ae5630;      /* text, links, buttons */
+  --cbc-clay-soft: #d97757; /* decoration only (fails as small text on ivory) */
+  --cbc-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  background: var(--cbc-ivory);
+  color: var(--cbc-ink);
+  border-radius: 24px;
+  padding: 72px 80px;
+  scroll-margin-top: 24px;
+}
+.cbc h2, .cbc h3 { font-family: var(--cbc-serif); font-weight: 600; color: var(--cbc-ink); }
+.cbc h2 { font-size: 48px; line-height: 1.1; letter-spacing: -.015em; }
+.cbc h3 { font-size: 24px; line-height: 1.25; }
+.cbc .lead { margin-top: 20px; max-width: 680px; font-size: 19px; line-height: 30px; color: var(--cbc-slate); }
+.cbc .top { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: center; }
+/* Hand-drawn style mark: a simple clay sunburst made of CSS, not a logo. */
+.cbc .mark { aspect-ratio: 1; border-radius: 50%; background: var(--cbc-paper); display: grid; place-content: center; }
+.cbc .mark::before { content: ""; width: 120px; height: 120px; background: repeating-conic-gradient(var(--cbc-clay-soft) 0 6deg, transparent 6deg 30deg); mask: radial-gradient(circle, transparent 18px, #000 19px 58px, transparent 59px); }
+.cbc .cards { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cbc .card { background: var(--cbc-paper); border-radius: 16px; padding: 28px; display: grid; gap: 10px; align-content: start; }
+.cbc .card p { color: var(--cbc-slate); }
+.cbc .actions { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.cbc .cbc-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 10px; background: var(--cbc-clay); color: #fff; font-weight: 700; text-decoration: none; transition: background-color .15s; }
+.cbc .cbc-btn:hover { background: #8f4526; }
+.cbc .cbc-btn.ghost { background: transparent; color: var(--cbc-ink); box-shadow: inset 0 0 0 1.5px var(--cbc-ink); }
+.cbc .cbc-btn.ghost:hover { background: var(--cbc-paper); }
+.cbc .lead-by { margin-top: 40px; padding-top: 24px; border-top: 1px solid #dedbd0; display: flex; gap: 16px; align-items: center; color: var(--cbc-slate); font-size: 15px; }
+.cbc .lead-by img { width: 56px; height: 56px; border-radius: 50%; }
+.cbc .lead-by b { color: var(--cbc-ink); }
+.cbc .note { margin-top: 20px; font-size: 13px; color: var(--cbc-slate); }
+.cbc a:not(.cbc-btn) { color: var(--cbc-clay); }
+.cbc :focus-visible { outline-color: var(--cbc-clay); }
+
+@media (max-width: 1040px) {
+  .cbc { padding: 48px 36px; }
+  .cbc .top { grid-template-columns: 1fr; }
+  .cbc .mark { width: 180px; }
+  .cbc .cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cbc { padding: 40px 22px; border-radius: 18px; }
+  .cbc h2 { font-size: 36px; }
+}

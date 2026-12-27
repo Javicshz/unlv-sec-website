@@ -1,0 +1,8 @@
+group: github
+order: 50
+name: build-your-own-x
+url: https://github.com/codecrafters-io/build-your-own-x
+by: codecrafters-io
+topic: Computer science
+free: true
+note: Guides to building your own Git, database, shell, web server and more.

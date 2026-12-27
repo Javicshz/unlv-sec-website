@@ -50,8 +50,8 @@ const faqs = [
 <Base title="Rebel REPO" description="Rebel REPO: SEC student teams build real software for Las Vegas small businesses with the UNLV SBDC." noindex bodyClass="repo-page">
   <div class="wrap repo">
     <section class="repo-hero" aria-labelledby="repo-title">
-      <img class="repo-logo" src="/images/rebel-repo.svg" alt="" width="348" height="152" />
-      <div class="repo-intro">
+      <div>
+        <img class="repo-logo" src="/images/rebel-repo.svg" alt="" width="348" height="152" />
         <h1 id="repo-title" class="sr-only">Rebel REPO</h1>
         <p class="repo-headline">Build real software for real clients, before you graduate.</p>
         <p class="repo-lead">Rebel REPO puts SEC student teams on projects for Las Vegas small businesses. Students get the team experience employers look for. Businesses get a working application they fully own.</p>
@@ -60,6 +60,19 @@ const faqs = [
           <a class="repo-btn ghost" href="#contact" data-pick="client">I’m a business</a>
         </div>
       </div>
+      <div class="repo-side">
+        <figure class="repo-graph">
+          <figcaption>A semester project</figcaption>
+          <svg viewBox="0 -10 560 190" role="img" aria-label="A project runs like a git branch: kickoff, three sprints on a team branch, a check-in, then the work merges back for handoff.">
+            <path class="g-main" d="M30 112H530" />
+            <path class="g-branch" d="M100 112C140 112 140 56 180 56H400C440 56 440 112 480 112" />
+            <circle class="g-node" cx="40" cy="112" r="13" /><circle class="g-node" cx="280" cy="112" r="13" /><circle class="g-end" cx="520" cy="112" r="17" />
+            <circle class="g-sprint" cx="200" cy="56" r="12" /><circle class="g-sprint" cx="290" cy="56" r="12" /><circle class="g-sprint" cx="380" cy="56" r="12" />
+            <text x="40" y="160">Kickoff</text><text x="280" y="160">Check-in</text><text x="520" y="160">Handoff</text>
+            <text x="200" y="22">Sprint 1</text><text x="290" y="22">Sprint 2</text><text x="380" y="22">Sprint 3</text>
+          </svg>
+          <p>Each team works on its own branch in short sprints, shows the client a demo along the way and merges everything back for a clean handoff.</p>
+        </figure>
       <div class="repo-card" aria-label="Program at a glance">
         <ul class="repo-facts">
           <li><b>Who</b><span>UNLV students in tech majors</span></li>
@@ -67,6 +80,7 @@ const faqs = [
           <li><b>With</b><span>UNLV Small Business Development Center</span></li>
           <li><b>Status</b><span>Pilot with one client, then growing</span></li>
         </ul>
+      </div>
       </div>
     </section>
 

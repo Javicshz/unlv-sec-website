@@ -1,0 +1,28 @@
+---
+/* blog/index.astro: list of blog posts (event recaps with photos), newest first.
+   Write posts in src/content/posts/ (or the CMS at /admin/). */
+import Base from "../../layouts/Base.astro";
+import { getPosts } from "../../lib/content.js";
+import { fullDate } from "../../lib/dates.js";
+const posts = await getPosts();
+---
+<Base title="Blog" description="UNLV Software Engineering Club blog: recaps and photos from our workshops, meetings, socials and RebelHacks.">
+  <div class="wrap">
+    <section class="section" aria-labelledby="blog-title">
+      <div class="section-title"><h1 class="t-h1" id="blog-title">Blog</h1></div>
+      <p class="section-lead">Recaps and photos from our meetings, workshops and hackathons.</p>
+      <div class="post-grid">
+        {posts.map((p, i) => (
+          <a class="box post-card" href={`/blog/${p.id}/`}>
+            <i class={`rb rb-tr ${["rb-red", "rb-blue"][i % 2]}`} aria-hidden="true"></i>
+            {p.data.cover ? <img class="clip" src={p.data.cover} alt={p.data.coverAlt} width="800" height="450" loading="lazy" /> : <span class="clip ph">Photo</span>}
+            <time datetime={p.data.date}>{fullDate(p.data.date)}</time>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.summary}</p>
+          </a>
+        ))}
+      </div>
+      {posts.length === 0 && <p>No posts yet. Check back after our next event.</p>}
+    </section>
+  </div>
+</Base>

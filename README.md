@@ -27,6 +27,10 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | Projects | `src/content/projects/*.yaml` or the CMS |
 | Resources (Misli's hub) | `src/content/resources/*.yaml` or the CMS. Uploaded files go in `public/uploads/` |
 | "What's new" on the home page | `src/content/news/*.yaml` or the CMS |
+| Blog posts (event recaps with photos) | `src/content/posts/*.md` or the CMS "Blog" section; photos upload to `public/images/blog/` |
+| Member spotlights (newest shows on the home page, older ones on /spotlight/) | `src/content/spotlights/*.yaml` or the CMS |
+| Home page photos (stock placeholders from Unsplash, free to use) | `public/images/stock/`: replace with real club photos, same file names |
+| Scroll and hover animations | `src/scripts/motion.js` and the "Motion" block at the end of `src/styles/components.css` |
 | Links (Discord, Instagram…), menu, FAQs, SEO keywords | `src/data/site.js` |
 | RebelHacks facts, tracks, partners, fall hackathon | `src/data/rebelhacks.js` |
 | Colours, fonts, page width | `src/styles/tokens.css` |

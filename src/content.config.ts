@@ -5,6 +5,8 @@
 //   src/content/projects/<id>.yaml   one project team
 //   src/content/resources/<id>.yaml  one resource (video, book, repo, guide)
 //   src/content/news/<id>.yaml       one "what's new" item on the home page
+//   src/content/posts/<id>.md        one blog post (event recap with photos)
+//   src/content/spotlights/<id>.yaml one member spotlight (newest is shown)
 // The file name (without .yaml) becomes the id used in links.
 //
 // The schemas below check every entry at build time. If someone saves a
@@ -23,6 +25,7 @@ const time = z.preprocess(
 );
 const url = z.string().refine((s) => s === "" || s.startsWith("/") || /^https?:\/\//.test(s), "Use a full https:// link or a /path").default("");
 const yaml = (folder: string) => glob({ pattern: "*.{yaml,yml}", base: `./src/content/${folder}` });
+const image = z.string().refine((s) => s === "" || s.startsWith("/") || /^https?:\/\//.test(s), "Use an uploaded image or a /path").default("");
 
 export const collections = {
   events: defineCollection({
@@ -85,5 +88,29 @@ export const collections = {
   news: defineCollection({
     loader: yaml("news"),
     schema: z.object({ title: z.string().min(1), date: day, text: z.string().min(1) }),
+  }),
+  posts: defineCollection({
+    // Markdown files: the fields below go at the top, the post text after.
+    loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
+    schema: z.object({
+      title: z.string().min(1),
+      date: day,
+      summary: z.string().min(1),
+      cover: image,
+      coverAlt: z.string().default(""),
+      photos: z.array(z.object({ src: z.string().min(1), alt: z.string().default("") })).default([]),
+    }),
+  }),
+  spotlights: defineCollection({
+    loader: yaml("spotlights"),
+    schema: z.object({
+      name: z.string().min(1),
+      major: z.string().min(1),
+      year: z.string().min(1),
+      date: day, // when the spotlight went up; the newest one is "current"
+      photo: image,
+      bio: z.string().min(1),
+      reason: z.string().min(1),
+    }),
   }),
 };

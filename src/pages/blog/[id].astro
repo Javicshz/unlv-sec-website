@@ -1,0 +1,37 @@
+---
+/* blog/[id].astro: one blog post: cover photo, text and a photo gallery.
+   Each photo opens full size in a new tab. */
+import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import { getPosts } from "../../lib/content.js";
+import { fullDate } from "../../lib/dates.js";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.title} description={d.summary} image={d.cover || undefined}>
+  <div class="wrap">
+    <article class="section post">
+      <a class="blink" href="/blog/">All posts</a>
+      <time datetime={d.date}>{fullDate(d.date)}</time>
+      <h1 class="t-h1">{d.title}</h1>
+      <p class="t-lead">{d.summary}</p>
+      {d.cover && <img class="post-cover clip" src={d.cover} alt={d.coverAlt} width="1200" height="600" />}
+      <div class="post-text"><Content /></div>
+      {d.photos.length > 0 && (
+        <section aria-labelledby="photos">
+          <h2 id="photos" class="t-h2">Photos</h2>
+          <div class="gallery">
+            {d.photos.map((ph) => (
+              <a class="clip" href={ph.src} target="_blank" rel="noopener"><img src={ph.src} alt={ph.alt} width="600" height="400" loading="lazy" /></a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  </div>
+</Base>

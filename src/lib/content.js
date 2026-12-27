@@ -21,3 +21,7 @@ export const getResourceGroups = async () => {
   const items = flat(await getCollection("resources")).map((r) => ({ ...r, url: r.url || r.file })).sort(byOrder);
   return resourceGroupInfo.map((g) => ({ ...g, items: items.filter((r) => r.group === g.id) }));
 };
+/** Blog posts, newest first (each keeps its entry for render()) */
+export const getPosts = async () => (await getCollection("posts")).sort((a, b) => b.data.date.localeCompare(a.data.date));
+/** Member spotlights, newest first: [0] is the current one */
+export const getSpotlights = async () => flat(await getCollection("spotlights")).sort((a, b) => b.date.localeCompare(a.date));

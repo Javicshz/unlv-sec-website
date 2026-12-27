@@ -1,0 +1,24 @@
+---
+/* spotlight.astro: the current member spotlight and every past one.
+   Add a spotlight in src/content/spotlights/ (or the CMS at /admin/).
+   The newest date is shown as the current spotlight. */
+import Base from "../layouts/Base.astro";
+import Spotlight from "../components/Spotlight.astro";
+import { getSpotlights } from "../lib/content.js";
+const [current, ...past] = await getSpotlights();
+---
+<Base title="Member spotlight" description="UNLV Software Engineering Club member spotlights: students doing great work in SEC, their majors, what they build and why they were chosen.">
+  <div class="wrap">
+    <section class="section" aria-labelledby="spot-title">
+      <div class="section-title"><h1 class="t-h1" id="spot-title">Member spotlight</h1></div>
+      <p class="section-lead">Each month the board picks a member who went above and beyond: shipped a project, helped others learn or brought new people into the club.</p>
+      {current && <Spotlight person={current} />}
+    </section>
+    {past.length > 0 && (
+      <section class="section" aria-labelledby="past-spots">
+        <div class="section-title"><h2 id="past-spots">Previous spotlights</h2></div>
+        <div class="spot-grid">{past.map((p) => <Spotlight person={p} compact />)}</div>
+      </section>
+    )}
+  </div>
+</Base>

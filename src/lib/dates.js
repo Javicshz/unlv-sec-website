@@ -16,3 +16,7 @@ export { MONTHS, DAYS };
 /** Events that have not ended yet, soonest first. `today` is "YYYY-MM-DD". */
 export const upcoming = (events, today) =>
   [...events].filter((e) => (e.end || e.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
+/** "December 2026" */
+export const monthYear = (s) => parseDay(s).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+/** "September 3, 2026" */
+export const fullDate = (s) => parseDay(s).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });

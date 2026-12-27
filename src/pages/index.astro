@@ -1,17 +1,19 @@
 ---
 /* index.astro: the home page (Figma "Home Page").
    Sections, top to bottom: welcome panel with "what's new", the four
-   category boxes (Learn, Build, Compete, Connect), Coming up, the SEC
-   family of clubs, the newsletter form and the "New here?" card.
+   category boxes (Learn, Build, Compete, Connect), Coming up, RebelHacks,
+   the member spotlight, the SEC family of clubs, the newsletter form and the "New here?" card.
    Events and news come from src/content/ (editable in the CMS at /admin/);
    links live in src/data/site.js; layout text is below. */
 import Base from "../layouts/Base.astro";
 import EventCard from "../components/EventCard.astro";
+import Spotlight from "../components/Spotlight.astro";
 import NewsletterForm from "../components/NewsletterForm.astro";
 import { links } from "../data/site.js";
 import { getNews } from "../lib/content.js";
 const news = await getNews();
-import { getEvents } from "../lib/content.js";
+import { getEvents, getSpotlights } from "../lib/content.js";
+const [spotlight] = await getSpotlights();
 const events = await getEvents();
 import { upcoming, longDate } from "../lib/dates.js";
 
@@ -25,7 +27,7 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
   <div class="wrap">
     <section class="stage" aria-label="Welcome">
       <div class="box stage-main">
-        <i class="rb rb-tr rb-orange"></i>
+        <i class="rb rb-tr rb-red"></i>
         <div class="welcome">
           <span class="big">welcome</span>
           <span class="rule" aria-hidden="true"></span>
@@ -35,8 +37,8 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
           <a class="btn clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
           <a class="btn btn-navy clip" href="/events/">See this week</a>
         </div>
-        <!-- Placeholder: replace with a group photo (cut-out PNG works best). -->
-        <div class="stage-photo clip ph">Group photo</div>
+        <!-- Stock photo: replace with a real SEC group photo. -->
+        <img class="stage-photo clip" src="/images/stock/hero-students.jpg" alt="Students working together on laptops" width="1400" height="933" />
       </div>
 
       <aside class="box whatsnew" aria-label="What’s new" data-rotator>
@@ -57,34 +59,34 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
     </section>
 
     <!-- The four category boxes. The picture in each box is a link to that
-         section; swap the pattern placeholder for a photo with
-         <img src="/images/..." alt="..."> inside the <a class="promo">. -->
+         section. Photos are stock placeholders in public/images/stock/:
+         swap the <img> src for real club photos. -->
     <section class="cols" aria-label="What we do">
       <article class="box col">
         <i class="rb rb-br rb-blue"></i>
         <h2>Learn</h2>
-        <a class="promo clip pat pat-octagon" href="/events/"><span>Weekly workshops</span></a>
+        <a class="promo clip" href="/events/"><img src="/images/stock/learn-workshop.jpg" alt="" width="900" height="600" loading="lazy" /><span>Weekly workshops</span></a>
         <div class="body"><p>Workshops on Git, React, APIs, testing and AI tools. Beginners welcome.</p></div>
         <div class="foot"><a class="blink" href="/events/">See workshops</a></div>
       </article>
       <article class="box col c-navy">
         <i class="rb rb-br rb-red"></i>
         <h2>Build</h2>
-        <a class="promo clip pat pat-chevron" href="/projects/"><span>Teams recruiting now</span></a>
+        <a class="promo clip" href="/projects/"><img src="/images/stock/build-team.jpg" alt="" width="900" height="600" loading="lazy" /><span>Teams recruiting now</span></a>
         <div class="body"><p>Join a small team and ship a real app by the end of the semester.</p></div>
         <div class="foot"><a class="blink" href="/projects/">See projects</a></div>
       </article>
       <article class="box col c-orange">
         <i class="rb rb-br rb-blue"></i>
         <h2>Compete</h2>
-        <a class="promo clip pat pat-octagon" href="/rebelhacks/"><span>RebelHacks · Feb 20 to 21</span></a>
+        <a class="promo clip" href="/rebelhacks/"><img src="/images/stock/compete-hackathon.jpg" alt="" width="900" height="600" loading="lazy" /><span>RebelHacks · Feb 20 to 21</span></a>
         <div class="body"><p>Our 24-hour hackathon. Team up, build something new and demo it to the judges.</p></div>
         <div class="foot"><a class="blink" href="/rebelhacks/">About RebelHacks</a></div>
       </article>
       <article class="box col c-blue">
         <i class="rb rb-br rb-red"></i>
         <h2>Connect</h2>
-        <a class="promo clip pat pat-chevron" href="/contact/"><span>Discord · Instagram · Email</span></a>
+        <a class="promo clip" href="/contact/"><img src="/images/stock/connect-friends.jpg" alt="" width="900" height="600" loading="lazy" /><span>Discord · Instagram · Email</span></a>
         <div class="body"><p>Chat on Discord, follow @unlv_sec and meet our sister clubs.</p></div>
         <div class="foot"><a class="blink" href="/contact/">Get in touch</a></div>
       </article>
@@ -113,6 +115,16 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
         </div>
       </div>
     </section>
+
+    {spotlight && (
+      <section class="section" aria-labelledby="spot-home">
+        <div class="section-title">
+          <h2 id="spot-home">Member spotlight</h2>
+          <a class="blink" href="/spotlight/">Past spotlights</a>
+        </div>
+        <Spotlight person={spotlight} />
+      </section>
+    )}
 
     <section class="section" aria-labelledby="family">
       <div class="section-title">

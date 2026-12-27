@@ -135,3 +135,60 @@ collections:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
       - { name: text, label: Text, widget: text }
+
+  # Blog posts: event recaps with a cover photo and a photo gallery.
+  # Photos upload to public/images/blog/. Text is Markdown (the editor has
+  # buttons for headings, lists and links).
+  - name: posts
+    label: Blog
+    label_singular: Blog post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    media_folder: /public/images/blog
+    public_folder: /images/blog
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: summary, label: "Summary (one or two sentences for the blog list)", widget: text }
+      - { name: cover, label: Cover photo, widget: image, required: false }
+      - { name: coverAlt, label: "Cover photo description (for screen readers)", widget: string, required: false }
+      - name: photos
+        label: Photo gallery
+        label_singular: Photo
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Photo, widget: image }
+          - { name: alt, label: "Description (for screen readers)", widget: string, required: false }
+      - { name: body, label: Post, widget: markdown }
+
+  # Member spotlights: the newest date is shown on the home page and at the
+  # top of /spotlight/; older ones stay listed under "Previous spotlights".
+  - name: spotlights
+    label: Member spotlights
+    label_singular: Spotlight
+    folder: src/content/spotlights
+    extension: yaml
+    format: yaml
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{slug}}"
+    identifier_field: name
+    summary: "{{date}} · {{name}}"
+    media_folder: /public/images/spotlights
+    public_folder: /images/spotlights
+    sortable_fields: [date, name]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: major, label: Major, widget: string }
+      - { name: year, label: "Year (e.g. Junior, Grad student)", widget: string }
+      - { name: date, label: "Spotlight date (newest is shown first)", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: bio, label: Short bio, widget: text }
+      - { name: reason, label: "Why they're the spotlight", widget: text }

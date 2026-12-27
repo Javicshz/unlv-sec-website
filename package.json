@@ -27,8 +27,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fontsource/michroma": "^6.0.1",
-    "@fontsource/orbitron": "^6.0.0",
+    "@fontsource/archivo-black": "^6.0.0",
+    "@fontsource/bebas-neue": "^6.0.0",
     "opentype.js": "^2.0.2",
     "playwright-core": "^1.66.1",
     "wawoff2": "^2.0.1"

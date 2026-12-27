@@ -54,7 +54,7 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | Links (Discord, Instagram…), menu, FAQs, SEO keywords | `src/data/site.js` |
 | RebelHacks facts, partners, fall hackathon | `src/data/rebelhacks.js` |
 | RebelHacks page look (honeycomb hero, asterisk title animation) | `src/styles/rebelhacks.css`, `src/scripts/rh-wordmark.js`; logo in `public/images/rebelhacks-logo.webp` |
-| Rebel REPO page look and its Student/Business form | `src/styles/rebel-repo.css`, `src/scripts/rebel-repo.js`; logos `public/images/rebel-repo*.svg` (made by `scripts/make-logo.mjs`: a student line and a business line merge into one growing branch, between code braces) |
+| Rebel REPO page look and its Student/Business form | `src/styles/rebel-repo.css`, `src/scripts/rebel-repo.js`; logos `public/images/rebel-repo*.svg` (made by `scripts/make-logo.mjs`, built like the SEC logo: a scarlet-and-navy tile with a git branch sits behind the R. `rebel-repo` is the main stacked logo, `rebel-repo-sec` adds the SEC logo for business outreach, `rebel-repo-wide` is one line for email signatures and banners, `rebel-repo-icon` is the tile alone; each has a `-white` version for dark backgrounds) |
 | Guestbook (VS Code style editor) | `src/components/Guestbook.astro`, `src/scripts/guestbook.js`, the "Guestbook" block in `src/styles/components.css` |
 | Colours, fonts, page width | `src/styles/tokens.css` |
 | Cut-corner boxes, buttons, header, footer | `src/styles/kit.css` |

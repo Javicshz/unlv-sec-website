@@ -8,7 +8,7 @@
 // top-left corner cut like the site's boxes). Club name in Bebas Neue.
 // Letters are converted to outlines, so the SVGs need no fonts installed.
 // Change colours in K or sizes in lockup(), then re-run.
-// Fonts: Archivo Black, Bebas Neue and Big Shoulders Display (Rebel REPO),
+// Fonts: Archivo Black and Bebas Neue,
 // all SIL Open Font License, via @fontsource.
 
 import opentype from "opentype.js";
@@ -148,31 +148,63 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
     knockout(s.d, K.navy, K.white, 4.5), "SEC"));
 }
 
-// 6. Rebel REPO (Real Experience, Projects & Opportunities): its own mark.
-// A navy cut-corner tile with code braces. Inside, a student line and a
-// business line start apart and merge into one scarlet line that keeps
-// growing: the two sides work together and students grow. The graph has a
-// light-blue offset shadow and a navy knockout outline, like the SEC logo.
-// Wordmark: REBEL / REPO stacked in Big Shoulders Display.
+// 6. Rebel REPO (Real Experience, Projects & Opportunities): built like the
+// SEC logo. A tile with the git branch from the first Rebel REPO logo, split
+// into two blocks (scarlet over navy), sits behind the R the way the SEC blocks
+// sit behind the S. REBEL in scarlet, REPO in navy, same font as SEC.
+//   rebel-repo.svg       main logo: stacked, "by the Software Engineering Club"
+//   rebel-repo-sec.svg   SEC logo + stacked (business outreach, sponsors)
+//   rebel-repo-wide.svg  SEC logo + one line (email signatures, banners)
+//   rebel-repo-icon.svg  the tile alone (favicon, avatar, stickers)
+// Each has a -white version for dark backgrounds (not the icon).
 {
-  const SCARLET = "#b10202", BRIGHT = "#ff4d4d", LB = "#619cde";
-  const cutTile = (c) => `M${c} 0H200V${200 - c}L${200 - c} 200H0V${c}Z`;
-  const braces = `<g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 36c-14 0-16 8-16 20v22c0 10-6 22-16 22 10 0 16 12 16 22v22c0 12 2 20 16 20"/><path d="M150 36c14 0 16 8 16 20v22c0 10 6 22 16 22-10 0-16 12-16 22v22c0 12-2 20-16 20"/></g>`;
-  const lines = [["M70 160C70 128 100 124 100 100", "#fff"], ["M130 160C130 128 100 124 100 100", "#fff"], ["M100 100V52", BRIGHT]];
-  const nodes = [[70, 160, 12, "#fff"], [130, 160, 12, "#fff"], [100, 100, 12, BRIGHT], [100, 48, 16, BRIGHT]];
-  const pass = (col, add, dx = 0, dy = 0) => `<g transform="translate(${dx} ${dy})">` +
-    lines.map(([d, c]) => `<path d="${d}" stroke="${col || c}" stroke-width="${11 + add}" fill="none" stroke-linecap="round"/>`).join("") +
-    nodes.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r + add / 2}" fill="${col || c}"/>`).join("") + "</g>";
-  const icon = `<path d="${cutTile(34)}" fill="${K.navy}"/>${braces}${pass(LB, 0, 6, 6)}${pass(K.navy, 8)}${pass(null, 0)}`;
-  writeFileSync(OUT + "rebel-repo-icon.svg", svg(200, 200, icon, "Rebel REPO"));
+  const RED = ["#e5483f", "#c01414"], BRIGHT = "#ff4d4d";
+  const C = (dark) => ({ red: dark ? BRIGHT : "#b10202", blue: dark ? K.white : K.navy, bg: dark ? K.navy : K.white, sub: dark ? "#c9d6f2" : K.navy });
+  const defs = (id) => `<defs><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${RED[0]}"/><stop offset="1" stop-color="${RED[1]}"/></linearGradient>` +
+    `<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccaf4"/><stop offset="1" stop-color="#4f8fd8"/></linearGradient></defs>`;
+  // The tile: w wide, h tall, top-left corner cut, split a little above the middle.
+  // On dark backgrounds the navy block turns light blue so it still shows.
+  const tile = (id, x, y, w, h, dark) => { const c = h * 0.2, m = y + h * 0.52, g = h * 0.02;
+    return `<path d="M${x + c} ${y}H${x + w}V${m - g}H${x}V${y + c}Z" fill="url(#${id}r)"/><path d="M${x} ${m + g}H${x + w}V${y + h}H${x}Z" fill="${dark ? `url(#${id}l)` : K.navy}"/>`; };
+  // The branch from the first logo (main line, one branch merging back), on a 100-unit grid.
+  const branch = (x, y, s) => { const u = s / 100, P = (a, b) => `${(x + a * u).toFixed(2)},${(y + b * u).toFixed(2)}`;
+    return `<g fill="none" stroke="#fff" stroke-width="${(8 * u).toFixed(2)}" stroke-linecap="round"><path d="M${P(36, 26)}L${P(36, 76)}"/><path d="M${P(68, 34)}C${P(68, 58)} ${P(36, 50)} ${P(36, 68)}"/></g>` +
+      `<g fill="#fff">${[[36, 26], [68, 30], [36, 76]].map(([a, b]) => `<circle cx="${(x + a * u).toFixed(2)}" cy="${(y + b * u).toFixed(2)}" r="${(9 * u).toFixed(2)}"/>`).join("")}</g>`; };
+  const capOf = (size) => (SEC_FONT.charToGlyph("E").getBoundingBox().y2 * size) / SEC_FONT.unitsPerEm;
+  const word = (str, x, base, size, fill, bg) => { const t = text(SEC_FONT, str, x, base, size, 1); return { svg: knockout(t.d, fill, bg, size * 0.09), w: t.w }; };
 
-  const BS = await font("big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2");
-  const size = 112, cap = (BS.charToGlyph("E").getBoundingBox().y2 * size) / BS.unitsPerEm;
-  const gap = (200 - 2 * cap) / 3, tx = 236;
-  const rebel = text(BS, "REBEL", tx, gap + cap, size, 2), repo = text(BS, "REPO", tx, 2 * gap + 2 * cap, size, 2);
-  const W = Math.ceil(tx + Math.max(rebel.w, repo.w) + 4);
-  for (const [file, top, bottom] of [["rebel-repo.svg", K.navy, SCARLET], ["rebel-repo-white.svg", K.white, BRIGHT]]) {
-    writeFileSync(OUT + file, svg(W, 200, icon + `<path d="${rebel.d}" fill="${top}"/><path d="${repo.d}" fill="${bottom}"/>`, "Rebel REPO"));
+  // Stacked: REBEL over REPO, one tall tile behind both R's.
+  function stacked(id, x, y, size, dark) {
+    const k = C(dark), cap = capOf(size), base2 = y + 2 * cap + size * 0.16, h = base2 - y, lx = x + h * 0.66;
+    const a = word("REBEL", lx, y + cap, size, k.red, k.bg), b = word("REPO", lx, base2, size, k.blue, k.bg);
+    return { svg: tile(id, x, y, h * 0.86, h, dark) + branch(x - h * 0.14, y, h * 0.92) + a.svg + b.svg, w: lx + a.w - x, h };
+  }
+  // One line: REBEL REPO, a letter-high tile behind the R.
+  function oneLine(id, x, y, size, dark) {
+    const k = C(dark), cap = capOf(size), lx = x + cap;
+    const a = word("REBEL", lx, y + cap, size, k.red, k.bg), b = word("REPO", lx + a.w + size * 0.26, y + cap, size, k.blue, k.bg);
+    return { svg: tile(id, x, y, cap * 1.32, cap, dark) + branch(x - cap * 0.04, y, cap) + a.svg + b.svg, w: lx + a.w + size * 0.26 + b.w - x, h: cap };
+  }
+  // SEC logo, a divider, then a Rebel REPO lockup of height h.
+  function withSec(id, h, secSize, dark, part) {
+    const sec = lockup(8, 0, secSize, { id: id + "s", ...(dark ? ON_DARK : ON_LIGHT) }), py = 8 + (h - sec.cap) / 2;
+    const dx = 8 + sec.w + 24;
+    const R = part(id, dx + 24, 8, dark);
+    return svg(dx + 24 + R.w + 8, h + 16, defs(id) + `<g transform="translate(0 ${py + sec.cap})">${sec.svg}</g>` +
+      `<rect x="${dx}" y="8" width="3" height="${h}" fill="${dark ? K.white : K.navy}" opacity=".35"/>` + R.svg, "Rebel REPO by the UNLV Software Engineering Club");
+  }
+
+  writeFileSync(OUT + "rebel-repo-icon.svg", svg(100, 100, defs("ri") + tile("ri", 0, 0, 100, 100, false) + branch(0, 0, 100), "Rebel REPO"));
+  for (const dark of [false, true]) {
+    const end = dark ? "-white.svg" : ".svg", id = dark ? "rd" : "rl";
+    // Main: stacked, with the credit line stretched to the full width under it.
+    const S = stacked(id + "m", 8, 8, 70, dark), line = "BY THE SOFTWARE ENGINEERING CLUB · UNLV", ls = 21;
+    const bare = text(TAG_FONT, line, 0, 0, ls).w, lw = S.w;
+    const credit = `<path d="${text(TAG_FONT, line, 8, 8 + S.h + 32, ls, (lw - bare) / (line.length - 1)).d}" fill="${C(dark).sub}"/>`;
+    writeFileSync(OUT + "rebel-repo" + end, svg(S.w + 16, S.h + 44, defs(id + "m") + S.svg + credit, "Rebel REPO by the UNLV Software Engineering Club"));
+    const sh = stacked("x", 0, 0, 70, dark).h;
+    writeFileSync(OUT + "rebel-repo-sec" + end, withSec(id + "s", sh, 75, dark, (i, x, y, d) => stacked(i, x, y, 70, d)));
+    writeFileSync(OUT + "rebel-repo-wide" + end, withSec(id + "w", capOf(84), 69, dark, (i, x, y, d) => oneLine(i, x, y, 84, d)));
   }
 }
 

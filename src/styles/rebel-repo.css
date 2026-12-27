@@ -29,7 +29,7 @@
 
 /* Hero */
 .repo-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 24px; }
-.repo-logo { width: min(100%, 400px); height: auto; }
+.repo-logo { width: min(100%, 360px); height: auto; }
 .repo-headline { margin-top: 26px; font: 900 72px/72px var(--display); text-transform: uppercase; color: var(--rr-ink); max-width: 15ch; }
 .repo-lead { margin-top: 18px; font-size: 19px; line-height: 30px; max-width: 58ch; }
 .repo-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }

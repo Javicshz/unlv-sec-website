@@ -7,6 +7,7 @@
    person there updates this page. */
 import Base from "../layouts/Base.astro";
 import "../styles/claude-club.css";
+import "../styles/ai-club.css";
 import { links } from "../data/site.js";
 import { getBoard } from "../lib/content.js";
 const board = await getBoard();
@@ -28,29 +29,41 @@ const ignacio = board.find((b) => b.id === "ignacio");
       </div>
     </section>
 
-    <!-- AI and Data Science (SEC look) -->
-    <section class="section" id="ai-data-science" aria-labelledby="aids-title">
-      <div class="box panel">
-        <i class="rb rb-br rb-blue"></i>
-        <div class="grid-2" style="align-items:center">
-          <div class="stack">
-            <h2 class="t-h1" id="aids-title">AI and Data Science</h2>
-            <p class="t-lead">The AI and Data Science club is part of the SEC family. It is the place at UNLV to learn machine learning, work with real data and talk about where AI is going.</p>
-            <p>Expect paper discussions, hands-on notebooks, Kaggle-style challenges and joint events with SEC. No background in math or AI is required to start.</p>
-            <p><b>Club President:</b> <a href={`/board/${andrew.id}/`}>{andrew.name}</a>, who also serves on the SEC board.</p>
-            <div class="head-actions">
-              <a class="btn btn-navy clip" href={links.aiDataScience} rel="noopener" target="_blank">Join on Involvement Center</a>
-              <a class="btn clip" href="/resources/?topic=AI%20and%20data">AI resources</a>
-            </div>
+    <!-- AI and Data Science, styled after the club's own site
+         (aiclub.cs.unlv.edu): cream bar, silver gradient, UNLV red.
+         Styles: src/styles/ai-club.css. Facts below are from that site. -->
+    <section class="section aids" id="ai-data-science" aria-labelledby="aids-title">
+      <div class="aids-bar">
+        <span class="aids-name">UNLV AI &amp; Data Science Club</span>
+        <nav class="aids-links" aria-label="AI and Data Science links">
+          <a href="https://discord.gg/UEVdYp6UGR" rel="noopener" target="_blank">Discord</a>
+          <a href="https://github.com/AIUNLV" rel="noopener" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/company/ai-and-data-science-club/" rel="noopener" target="_blank">LinkedIn</a>
+        </nav>
+      </div>
+      <div class="aids-hero">
+        <div>
+          <h2 id="aids-title">Innovating AI and Data Science at <span>UNLV</span></h2>
+          <p class="aids-lead">Part of the SEC family. Hands-on workshops, talks and projects in machine learning and data science, with Python, TensorFlow and PyTorch. Students of every background and skill level are welcome.</p>
+          <div class="aids-actions">
+            <a class="aids-btn" href={links.aiDataScience} rel="noopener" target="_blank">Join our community</a>
+            <a class="aids-btn ghost" href="/resources/?topic=AI%20and%20data">AI resources</a>
           </div>
-          <div class="grid-2" style="gap:16px">
-            <div class="box wide-card navy" style="padding:24px"><i class="rb rb-tr rb-red"></i><h3 style="font-size:20px">Learn</h3><p>Machine learning basics to deep learning.</p></div>
-            <div class="box wide-card orange" style="padding:24px"><i class="rb rb-tr rb-blue"></i><h3 style="font-size:20px">Analyze</h3><p>Real datasets, notebooks and visualizations.</p></div>
-            <div class="box wide-card red" style="padding:24px"><i class="rb rb-tr rb-blue"></i><h3 style="font-size:20px">Build</h3><p>AI projects with SEC teams.</p></div>
-            <div class="box wide-card" style="padding:24px;--fill:#fff"><i class="rb rb-tr rb-orange"></i><h3 style="font-size:20px">Discuss</h3><p>Papers, tools and careers in AI.</p></div>
-          </div>
+          <dl class="aids-stats">
+            <div><dt>300+</dt><dd>members</dd></div>
+            <div><dt>5</dt><dd>projects</dd></div>
+            <div><dt>10</dt><dd>events</dd></div>
+          </dl>
+        </div>
+        <div class="aids-projects">
+          <h3>Recent projects</h3>
+          <article><h4>Military aircraft detection</h4><p>Real-time detection with computer vision.</p></article>
+          <article><h4>Brain tumor detection</h4><p>Convolutional neural networks on MRI scans.</p></article>
+          <article><h4>Merlin, the Discord bot</h4><p>Badges, attendance and quests for members.</p></article>
+          <a class="aids-more" href="https://github.com/AIUNLV" rel="noopener" target="_blank">See projects on GitHub</a>
         </div>
       </div>
+      <p class="aids-lead-by">Club President: <a href={`/board/${andrew.id}/`}>{andrew.name}</a>, who also serves on the SEC board. The club also focuses on responsible AI, competitions and networking.</p>
     </section>
 
     <!-- Claude Builder Club (Claude-style look) -->

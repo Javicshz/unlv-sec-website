@@ -103,12 +103,15 @@ const allFall = [...rh.partners, ...rh.fall.partners];
         <p><b>{rh.fall.when}</b></p>
         <p>{rh.fall.text}</p>
         <div class="partner-grid small">
-          {allFall.map((p) => (
-            <div class="box partner">
-              {p.logo ? <img src={p.logo} alt="" loading="lazy" width="96" height="56" /> : <span class="badge">{p.short}</span>}
-              <span>{p.name}</span>
-            </div>
-          ))}
+          {allFall.map((p) => {
+            const external = p.url.startsWith("http");
+            return (
+              <a class="box partner" href={p.url} rel={external ? "noopener" : undefined} target={external ? "_blank" : undefined}>
+                {p.logo ? <img src={p.logo} alt="" loading="lazy" width="56" height="56" /> : <span class="badge">{p.short}</span>}
+                <span>{p.name}</span>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

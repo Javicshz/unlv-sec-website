@@ -35,8 +35,8 @@ export const rebelhacks = {
   // Clubs that make RebelHacks happen. Logos live in public/images/logos/.
   // logo: "" shows a text badge instead (no logo on file yet).
   partners: [
-    { name: "Software Engineering Club", short: "SEC", logo: "/images/logo.svg", url: "/" },
-    { name: "Claude Builder Club", short: "CBC", logo: "", url: "/clubs/#claude-builder-club" },
+    { name: "Software Engineering Club", short: "SEC", logo: "/images/logo-circle.svg", url: "/" },
+    { name: "Claude Builder Club", short: "CBC", logo: "/images/claude-mascot.svg", url: "/clubs/#claude-builder-club" },
     { name: "Girls Who Code at UNLV", short: "GWC", logo: "/images/logos/girls-who-code.png", url: "https://www.instagram.com/unlvgwc/" },
     { name: "LAVA at UNLV", short: "LAVA", logo: "/images/logos/lava.png", url: "https://linktr.ee/lavaunlv" },
   ],
@@ -52,8 +52,8 @@ export const rebelhacks = {
     when: "Fall 2027, date to be announced",
     text: "We are planning a second hackathon in fall 2027. Joining SEC, the Claude Builder Club, Girls Who Code and LAVA as partners: Layer Zero and the UNLV Cyber Clinic.",
     partners: [
-      { name: "Layer Zero", short: "L0", logo: "" },
-      { name: "Cyber Clinic", short: "CC", logo: "" },
+      { name: "Layer Zero", short: "L0", logo: "/images/logos/layer-zero.png", url: "https://www.layer-zero.org/" },
+      { name: "UNLV Cyber Clinic", short: "CC", logo: "/images/logos/cyber-clinic.png", url: "https://freecyberclinic.org/about" },
     ],
   },
   email: "info@rebelhacks.com",

@@ -1,0 +1,61 @@
+/* =====================================================================
+   ai-club.css: the AI and Data Science section on /clubs/, styled
+   after the club's own site (aiclub.cs.unlv.edu): a cream top bar,
+   a silver-grey gradient, heavy tight headlines and UNLV red.
+   Colours are copied from that site's CSS:
+     primary #b71f31 (UNLV red), secondary #f1e9de (cream).
+   Contrast: ink on silver 12+, white on red 6.4, red on cream 5.9.
+   ===================================================================== */
+.aids {
+  --aids-red: #b71f31;
+  --aids-red-2: #e0101f;
+  --aids-cream: #f1e9de;
+  --aids-ink: #0a0a0a;
+  --aids-slate: #374151;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eceef1 0%, #c9ced7 55%, #e9ebef 100%);
+  color: var(--aids-ink);
+  scroll-margin-top: 24px;
+}
+.aids-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 40px; background: var(--aids-cream); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.aids-name { font-weight: 700; font-size: 18px; }
+.aids-links { display: flex; gap: 22px; }
+.aids-links a { color: var(--aids-red); font-weight: 700; text-decoration: none; }
+.aids-links a:hover { text-decoration: underline; }
+.aids-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding: 64px 80px 32px; }
+.aids h2 { font-size: 56px; line-height: 1.02; font-weight: 800; letter-spacing: -.045em; color: var(--aids-ink); }
+.aids h2 span { background: linear-gradient(90deg, var(--aids-red), var(--aids-red-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.aids-lead { margin-top: 22px; max-width: 560px; font-size: 18px; line-height: 28px; color: var(--aids-slate); }
+.aids-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.aids-btn { display: inline-flex; align-items: center; padding: 11px 28px; border-radius: 10px; background: linear-gradient(90deg, var(--aids-red), var(--aids-red-2)); color: #fff; font-weight: 600; text-decoration: none; transition: filter .15s; }
+.aids-btn:hover { filter: brightness(1.08); }
+.aids-btn.ghost { background: transparent; color: var(--aids-ink); box-shadow: inset 0 0 0 1.5px var(--aids-ink); }
+.aids-stats { margin: 32px 0 0; display: flex; gap: 0; }
+.aids-stats div { padding: 0 32px; border-left: 2px solid var(--aids-red); }
+.aids-stats div:first-child { padding-left: 0; border-left: 0; }
+.aids-stats dt { font-weight: 800; font-size: 22px; }
+.aids-stats dd { margin: 0; color: var(--aids-slate); }
+.aids-projects { display: grid; gap: 12px; padding: 28px; border-radius: 18px; background: rgba(255,255,255,.65); box-shadow: 0 10px 30px rgba(17,24,39,.08); }
+.aids-projects h3 { font-size: 15px; font-weight: 700; color: var(--aids-red); }
+.aids-projects article { padding: 14px 16px; border-radius: 12px; background: #fff; }
+.aids-projects h4 { margin: 0; font-size: 17px; }
+.aids-projects p { margin-top: 4px; font-size: 14px; color: var(--aids-slate); }
+.aids-more { color: var(--aids-red); font-weight: 700; }
+.aids-lead-by { padding: 8px 80px 40px; color: var(--aids-slate); }
+.aids-lead-by a { color: var(--aids-red); font-weight: 700; }
+.aids :focus-visible { outline: 3px solid var(--aids-red); outline-offset: 2px; }
+
+@media (max-width: 1040px) {
+  .aids-hero { grid-template-columns: 1fr; gap: 32px; padding: 44px 36px 24px; }
+  .aids-bar { padding: 16px 24px; }
+  .aids-lead-by { padding: 8px 36px 32px; }
+  .aids h2 { font-size: 44px; }
+}
+@media (max-width: 560px) {
+  .aids { border-radius: 18px; }
+  .aids-hero { padding: 36px 22px 20px; }
+  .aids-lead-by { padding: 8px 22px 28px; }
+  .aids h2 { font-size: 36px; }
+  .aids-stats div { padding: 0 18px; }
+}

@@ -6,6 +6,7 @@ const { event } = Astro.props;
 const d = dateBlock(event.date);
 ---
 <a class="box ev-card" href={`/events/#${event.id}`}>
+  <i class="rb rb-tr rb-blue"></i>
   <span class="date clip"><small>{d.mon}</small><b>{d.day}</b></span>
   <h3>{event.title}</h3>
   <p class="meta">{event.time}</p>

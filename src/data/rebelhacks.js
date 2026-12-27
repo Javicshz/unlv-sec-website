@@ -12,17 +12,18 @@ export const rebelhacks = {
   end: "2027-02-21T17:00:00-08:00",
   dates: "Saturday, February 20 to Sunday, February 21, 2027",
   place: "SEB Auditorium, UNLV. Overnight building on the first floor of AEB.",
-  summary: "UNLV’s student hackathon. 24 hours to form a team, build something and show it to the judges. Free for university students of any major. Food included.",
+  summary: "UNLV’s student hackathon. 24 hours to form a team, build something new and show it to the judges. Open to university students of every major and skill level.",
+  // Quick facts shown in the "At a glance" box.
   facts: [
-    { k: "24", v: "hours" },
-    { k: "$5K+", v: "in prizes" },
+    { k: "24", v: "hours of building" },
     { k: "1–5", v: "people per team" },
-    { k: "$0", v: "to attend" },
+    { k: "4", v: "partner clubs" },
   ],
-  prizes: [
-    { title: "Best project overall", amount: "$2,500", text: "Grand prize. Every team is entered automatically." },
-    { title: "Mystery tracks", amount: "3 × $750", text: "Three tracks revealed on event day." },
-    { title: "Beginner track", amount: "$500", text: "For teams attending RebelHacks for the first time." },
+  // Ways to take part, shown as cards.
+  tracks: [
+    { title: "Open track", text: "Build anything: an app, a game, a tool or hardware. Every team is judged here." },
+    { title: "Mystery tracks", text: "Three themed challenges revealed at the opening ceremony." },
+    { title: "Beginner track", text: "For teams at their first RebelHacks. Mentors check in all night." },
   ],
   schedule: [
     { when: "Sat morning", what: "Check-in and opening ceremony" },

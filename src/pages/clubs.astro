@@ -19,7 +19,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
     <section class="page-head">
       <div class="box head-main">
         <h1 class="t-h1">The SEC family</h1>
-        <p class="t-lead">SEC is home to two more student communities at UNLV. Each has its own meetings and projects, and members are welcome in all three.</p>
+        <p class="t-lead">SEC is home to two more student communities at UNLV, and together we run RebelHacks. Each has its own meetings and projects, and members are welcome in all three.</p>
       </div>
       <div class="box head-side">
         <h2>One Discord, three clubs</h2>
@@ -44,10 +44,10 @@ const ignacio = board.find((b) => b.id === "ignacio");
             </div>
           </div>
           <div class="grid-2" style="gap:16px">
-            <div class="box wide-card navy" style="padding:24px"><h3 style="font-size:20px">Learn</h3><p>Machine learning basics to deep learning.</p></div>
-            <div class="box wide-card orange" style="padding:24px"><h3 style="font-size:20px">Analyze</h3><p>Real datasets, notebooks and visualizations.</p></div>
-            <div class="box wide-card red" style="padding:24px"><h3 style="font-size:20px">Build</h3><p>AI projects with SEC teams.</p></div>
-            <div class="box wide-card" style="padding:24px;--fill:#fff"><h3 style="font-size:20px">Discuss</h3><p>Papers, tools and careers in AI.</p></div>
+            <div class="box wide-card navy" style="padding:24px"><i class="rb rb-tr rb-red"></i><h3 style="font-size:20px">Learn</h3><p>Machine learning basics to deep learning.</p></div>
+            <div class="box wide-card orange" style="padding:24px"><i class="rb rb-tr rb-blue"></i><h3 style="font-size:20px">Analyze</h3><p>Real datasets, notebooks and visualizations.</p></div>
+            <div class="box wide-card red" style="padding:24px"><i class="rb rb-tr rb-blue"></i><h3 style="font-size:20px">Build</h3><p>AI projects with SEC teams.</p></div>
+            <div class="box wide-card" style="padding:24px;--fill:#fff"><i class="rb rb-tr rb-orange"></i><h3 style="font-size:20px">Discuss</h3><p>Papers, tools and careers in AI.</p></div>
           </div>
         </div>
       </div>
@@ -60,7 +60,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
           <h2 id="cbc-title">Claude Builder Club</h2>
           <p class="lead">A community at UNLV for students who want to build real things with Claude. Bring an idea, a class project or just curiosity, and leave with something that works.</p>
         </div>
-        <div class="mark" aria-hidden="true"></div>
+        <div class="mark"><img src="/images/claude-mascot.svg" alt="Claude mascot" width="220" height="150" /></div>
       </div>
 
       <div class="cards">
@@ -80,7 +80,7 @@ const ignacio = board.find((b) => b.id === "ignacio");
 
       <div class="actions">
         <a class="cbc-btn" href={links.discord} rel="noopener" target="_blank">Join through the SEC Discord</a>
-        <a class="cbc-btn ghost" href="https://www.anthropic.com/learn" rel="noopener" target="_blank">Free Claude courses</a>
+        <a class="cbc-btn ghost" href="https://www.anthropic.com/learn" rel="noopener" target="_blank">Claude courses</a>
       </div>
 
       <div class="lead-by">
@@ -88,6 +88,21 @@ const ignacio = board.find((b) => b.id === "ignacio");
         <p>Run by <b><a href={`/board/${ignacio.id}/`}>{ignacio.name}</a></b>, SEC Treasurer. The club is a co-presenter of RebelHacks.</p>
       </div>
       <p class="note">The Claude Builder Club at UNLV is a student-run club. Claude is made by Anthropic.</p>
+    </section>
+
+    <!-- RebelHacks: the hackathon the clubs run together -->
+    <section class="section" id="rebelhacks" aria-labelledby="rh-clubs">
+      <div class="box wide-card red rh-band">
+        <i class="rb rb-tr rb-blue"></i>
+        <div>
+          <h2 id="rh-clubs">RebelHacks</h2>
+          <p>UNLV’s 24-hour student hackathon. SEC and the Claude Builder Club run it with Girls Who Code and LAVA, and a second hackathon this fall adds Layer Zero and the Cyber Clinic.</p>
+        </div>
+        <div class="rh-band-cta">
+          <a class="btn btn-white clip" href="/rebelhacks/">About RebelHacks</a>
+          <a class="btn btn-navy clip" href={links.rebelhacks} rel="noopener" target="_blank">Visit rebelhacks.com</a>
+        </div>
+      </div>
     </section>
   </div>
 </Base>

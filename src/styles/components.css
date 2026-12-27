@@ -98,7 +98,6 @@
 /* ---------- Home: welcome stage ---------- */
 .stage { position: relative; margin-top: 40px; display: grid; grid-template-columns: 340px 1fr; align-items: start; }
 .stage-main { --fill: var(--light-blue); --r: 20px; --tl: 90px; --tls: 20px; --br: 90px; --brs: 20px; height: 420px; }
-.stage-main::before { background: url("/images/pattern-halftone.svg") right -120px top -40px / 900px 450px no-repeat, var(--fill); }
 .stage-main .rb { --w: 20px; --side: 170px; --end: 300px; }
 /* Group photo slot, bottom right of the welcome panel */
 .stage-photo { position: absolute; right: 0; bottom: 0; width: 360px; height: 240px; --r: 14px; --tl: 40px; --tls: 14px; }
@@ -125,36 +124,44 @@
 .whatsnew .dots span.on { background: var(--dark-blue); }
 
 /* ---------- Category columns: LEARN / BUILD / COMPETE / CONNECT (Home) ---------- */
-.cols { position: relative; z-index: 2; margin-top: -40px; display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr; gap: 16px; align-items: start; }
+.cols { position: relative; z-index: 2; margin-top: -40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
 .col { --fill: var(--red); --r: 14px; --tl: 40px; --tls: 14px; --tr: 8px; --trs: 6px; --br: 40px; --brs: 14px; display: flex; flex-direction: column; min-height: 380px; color: #fff; }
-.col:first-child { margin-top: 64px; min-height: 316px; }
 .col .rb { --side: 90px; --end: 160px; }
 .col h2 { padding: 20px 20px 2px 40px; font: 700 20px/24px var(--font); letter-spacing: .04em; text-transform: uppercase; }
-.col .promo { position: relative; margin: 14px 20px 0; height: 96px; --r: 8px; --br: 22px; --brs: 8px; }
+.col .promo { position: relative; display: block; margin: 14px 20px 0; height: 96px; --r: 8px; --br: 22px; --brs: 8px; }
+a.promo { transition: filter .15s; }
+a.promo:hover { filter: brightness(1.08); }
+a.promo:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 .col .promo span { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; background: var(--ink); color: #fff; font: 700 13px/18px var(--font); }
 .col .body { padding: 14px 20px 8px; flex: 1; display: grid; gap: 10px; align-content: start; font-size: 14px; line-height: 20px; color: var(--silver-light); }
 .col .foot { padding: 12px 20px 22px; display: grid; gap: 10px; }
 .col .foot .blink { color: #fff; }
 .col.c-navy { --fill: var(--dark-blue); }
+.col.c-blue { --fill: var(--light-blue); color: var(--ink); }
+.col.c-blue h2, .col.c-blue .foot .blink { color: var(--dark-blue); }
+.col.c-blue .body { color: var(--ink); }
 .col.c-orange { --fill: var(--orange); color: var(--ink); }
 .col.c-orange h2, .col.c-orange .foot .blink { color: var(--dark-blue); }
 .col.c-orange .body { color: var(--ink); }
 .col.c-orange .blink::before { background-color: #fff; }
-.col-wide .body { grid-template-columns: 1fr 1fr; gap: 16px; }
-.col-wide .chevs { display: grid; gap: 10px; align-content: start; }
-.col-wide .chevs a { color: #fff; font-weight: 700; text-decoration: none; }
-.col-wide .chevs a:hover { text-decoration: underline; }
-.col-wide .chevs a::before { content: "» "; color: var(--orange); }
-.col-wide .promo { margin: 0; }
 
 /* ---------- Event cards (Home "Coming up") ---------- */
 .ev-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .ev-card { --fill: var(--orange); --r: 14px; --tl: 40px; --tls: 14px; --tr: 8px; --trs: 6px; --br: 40px; --brs: 14px;
-  color: var(--ink); padding: 20px 22px 22px; display: grid; gap: 10px; align-content: start; min-height: 220px; text-decoration: none; }
+  color: var(--ink); padding: 30px 24px 26px 30px; display: grid; gap: 10px; align-content: start; min-height: 290px; height: 100%; text-decoration: none; }
+.ev-card .rb { --side: 80px; --end: 150px; }
 .ev-card h3 { font: 700 18px/22px var(--font); color: var(--dark-blue); }
 .ev-card p { font-size: 14px; line-height: 20px; }
 .ev-card .meta { font-weight: 700; color: var(--dark-blue); }
 .ev-card:hover h3 { text-decoration: underline; }
+
+/* ---------- Home: RebelHacks band ---------- */
+.rh-band h2 { font: 700 28px/32px var(--font); color: #fff; margin-bottom: 10px; }
+.rh-band p { color: var(--silver-light); }
+.rh-band { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.rh-band p { max-width: 760px; }
+.rh-band-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 1040px) { .rh-band { grid-template-columns: 1fr; gap: 20px; } }
 
 /* ---------- Clubs strip (Home, About) ---------- */
 .family { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -314,7 +321,6 @@ dialog.sheet .close { justify-self: end; margin: -12px -8px 0 0; border: 2px sol
   .welcome .to b { font-size: 28px; line-height: 32px; }
   .stage-cta { flex-direction: column; align-items: flex-start; top: 240px; }
   .cols, .pillars { grid-template-columns: 1fr 1fr; }
-  .col:first-child { margin-top: 0; min-height: 380px; }
   .ev-row { grid-template-columns: repeat(2, 1fr); }
   .team { grid-template-columns: repeat(4, 1fr); }
   .project-grid, .res-grid, .family, .grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -344,8 +350,7 @@ dialog.sheet .close { justify-self: end; margin: -12px -8px 0 0; border: 2px sol
   .welcome { flex-direction: column; align-items: flex-start; gap: 8px; }
   .welcome .rule { width: 60px; height: 3px; align-self: auto; }
   .cols, .pillars, .ev-row, .project-grid, .res-grid, .topics, .family, .grid-3 { grid-template-columns: 1fr; }
-  .col, .col:first-child { min-height: 0; }
-  .col-wide .body { grid-template-columns: 1fr; }
+  .col { min-height: 0; }
   .team { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
   .others { grid-template-columns: repeat(3, 1fr); }
   .page-head .head-main { padding: 36px 56px 36px 28px; --tl: 50px; --br: 50px; }
@@ -368,3 +373,21 @@ dialog.sheet .close { justify-self: end; margin: -12px -8px 0 0; border: 2px sol
 /* Keep long project details reachable on short screens. */
 dialog.sheet { max-height: calc(100dvh - 32px); overflow-y: auto; }
 .res-tools .field { min-width: min(260px, 100%); max-width: 100%; }
+
+/* ---------- RebelHacks page: partners and fall card ---------- */
+.section-lead { margin: -8px 0 20px; max-width: 760px; }
+.rh-count { font-weight: 700; font-size: 18px; }
+.partner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.partner { --fill: var(--pale); --r: 12px; --br: 28px; --brs: 12px; display: grid; justify-items: center; gap: 10px; padding: 22px 16px; text-align: center; font-weight: 700; color: var(--dark-blue); }
+.partner img { height: 72px; width: auto; object-fit: contain; }
+.partner .badge { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: #fff; font-weight: 700; font-size: 20px; color: var(--dark-blue); }
+.partner-grid.small { grid-template-columns: repeat(6, 1fr); width: 100%; margin-top: 8px; }
+.partner-grid.small .partner { padding: 14px 10px; font-size: 13px; }
+.partner-grid.small img, .partner-grid.small .badge { height: 56px; }
+.partner-grid.small .badge { width: 56px; font-size: 16px; }
+.supporters { margin-top: 18px; color: var(--silver-deep); }
+.fall-card p { max-width: 760px; }
+.light-link { color: #fff; font-weight: 700; }
+@media (max-width: 1040px) { .partner-grid, .partner-grid.small { grid-template-columns: repeat(2, 1fr); } }
+/* Phones: cards stack one per row, so equal heights are not needed. */
+@media (max-width: 560px) { .ev-card { min-height: 0; } }

@@ -28,11 +28,12 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | Resources (Misli's hub) | `src/content/resources/*.yaml` or the CMS. Uploaded files go in `public/uploads/` |
 | "What's new" on the home page | `src/content/news/*.yaml` or the CMS |
 | Links (Discord, Instagram…), menu, FAQs, SEO keywords | `src/data/site.js` |
-| RebelHacks facts, partners, sponsors, fall hackathon | `src/data/rebelhacks.js` |
+| RebelHacks facts, tracks, partners, fall hackathon | `src/data/rebelhacks.js` |
 | Colours, fonts, page width | `src/styles/tokens.css` |
 | Cut-corner boxes, buttons, header, footer | `src/styles/kit.css` |
 | Cards, panels, page sections | `src/styles/components.css` |
-| RebelHacks look / Claude Builder Club look | `src/styles/rebelhacks.css` / `src/styles/claude-club.css` |
+| Claude Builder Club look | `src/styles/claude-club.css` (mascot: `public/images/claude-mascot.svg`) |
+| Resources and Contact page layouts | `src/styles/resources.css`, `src/styles/contact.css` |
 | Page text and layout | `src/pages/*.astro` (one file per page) |
 | Header, footer, page `<head>` (SEO) | `src/components/Header.astro`, `Footer.astro`, `src/layouts/Base.astro` |
 

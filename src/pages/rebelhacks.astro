@@ -1,155 +1,139 @@
 ---
-/* rebelhacks.astro: the RebelHacks page. Styled after rebelhacks.com
-   (see src/styles/rebelhacks.css) while keeping the SEC header and footer.
-   All facts live in src/data/rebelhacks.js. The official site is linked
-   everywhere because it is the source of truth for registration. */
+/* rebelhacks.astro: explains what RebelHacks is and sends visitors to
+   the official site (rebelhacks.com) to register. It uses the normal SEC
+   page style; facts, partners and the fall hackathon live in
+   src/data/rebelhacks.js. */
 import Base from "../layouts/Base.astro";
-import "../styles/rebelhacks.css";
 import { rebelhacks as rh } from "../data/rebelhacks.js";
 import { links } from "../data/site.js";
 
+// Structured data so Google can show the event in search results.
 const eventLd = {
   "@context": "https://schema.org", "@type": "Event", name: `${rh.name} ${rh.year}`,
   description: rh.summary, startDate: rh.start, endDate: rh.end,
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled",
   location: { "@type": "Place", name: "SEB Auditorium, University of Nevada, Las Vegas", address: "4505 S Maryland Pkwy, Las Vegas, NV 89154" },
   organizer: rh.partners.map((p) => ({ "@type": "Organization", name: p.name })),
-  isAccessibleForFree: true, url: links.rebelhacks,
-  offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: links.rebelhacksRegister, availability: "https://schema.org/InStock" },
+  url: links.rebelhacks,
 };
-const partnerShorts = rh.partners.map((p) => p.short).join(", ").replace(/, ([^,]*)$/, " & $1");
+// Partner logo or a text badge when no logo is on file yet.
+const allFall = [...rh.partners, ...rh.fall.partners];
 ---
-<Base title="RebelHacks 2027" description="RebelHacks 2027: UNLV’s 24-hour student hackathon in Las Vegas, February 20 to 21. Free for university students, teams of 1 to 5, over $5,000 in prizes. Presented by SEC, CBC, GWC and LAVA." jsonLd={[eventLd]}>
-  <div class="rh">
-    <div class="wrap">
-      <section class="rh-hero">
-        <div>
-          <p class="present">{partnerShorts} present</p>
-          <h1>Rebel<span>Hacks</span></h1>
-          <span class="year">{rh.year}</span>
-          <p class="summary">{rh.summary}</p>
-          <p class="where">{rh.dates}<br />{rh.place}</p>
-          <div class="rh-btns">
-            <a class="rh-btn" href={links.rebelhacksRegister} rel="noopener" target="_blank">Register</a>
-            <a class="rh-btn ghost" href={links.rebelhacks} rel="noopener" target="_blank">Official website</a>
-          </div>
+<Base title="RebelHacks" description="RebelHacks is UNLV’s 24-hour student hackathon in Las Vegas, run by the Software Engineering Club with the Claude Builder Club, Girls Who Code and LAVA. Next event: February 20 to 21, 2027." jsonLd={[eventLd]}>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="box head-main">
+        <h1 class="t-h1">RebelHacks</h1>
+        <p class="t-lead">{rh.summary}</p>
+        <p>SEC started RebelHacks to give UNLV students a weekend to build with friends, learn from mentors and show their work to judges from local companies.</p>
+        <div class="head-actions">
+          <a class="btn clip" href={links.rebelhacks} rel="noopener" target="_blank">Visit rebelhacks.com</a>
+          <a class="btn btn-navy clip" href={links.rebelhacksRegister} rel="noopener" target="_blank">Register</a>
         </div>
-        <div class="bracket rh-count" data-countdown={rh.start} data-end={rh.end}>
-          <p class="mono" data-label>Starts in</p>
-          <div class="digits" aria-live="off">
-            <div><b data-d>--</b><small>days</small></div>
-            <div><b data-h>--</b><small>hours</small></div>
-            <div><b data-m>--</b><small>min</small></div>
-            <div><b data-s>--</b><small>sec</small></div>
-          </div>
-          <p>Free for students. Food included. Bring a laptop and a charger.</p>
-        </div>
-      </section>
-
-      <div class="rh-facts">
-        {rh.facts.map((f) => <div><b>{f.k}</b><span>{f.v}</span></div>)}
       </div>
+      <div class="box head-side red">
+        <h2>RebelHacks {rh.year}</h2>
+        <p><b>{rh.dates}</b></p>
+        <p>{rh.place}</p>
+        <p class="rh-count" data-countdown={rh.start} data-end={rh.end} aria-live="off"></p>
+        <a class="blink" href={links.rebelhacks} rel="noopener" target="_blank">Details and FAQ</a>
+      </div>
+    </section>
 
-      <section class="rh-section" aria-labelledby="rh-prizes">
-        <h2 id="rh-prizes">Tracks and prizes</h2>
-        <p>Over $5,000 in prizes. If the grand prize winner also places first in its track, that track prize goes to the runner-up.</p>
-        <div class="rh-prizes">
-          {rh.prizes.map((p) => (
-            <article class="bracket">
-              <span class="amt">{p.amount}</span>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+    <section class="section" aria-labelledby="how">
+      <div class="section-title"><h2 id="how">How it works</h2></div>
+      <div class="pillars">
+        <article class="box col">
+          <i class="rb rb-br rb-blue"></i>
+          <h2>Team up</h2>
+          <div class="body"><p>Come with a team of up to five or meet one at team matching. Any major, any skill level.</p></div>
+        </article>
+        <article class="box col c-navy">
+          <i class="rb rb-br rb-red"></i>
+          <h2>Build</h2>
+          <div class="body"><p>You have 24 hours to build. Mentors help with ideas, bugs and pitches, and there is space to work overnight.</p></div>
+        </article>
+        <article class="box col c-orange">
+          <i class="rb rb-br rb-blue"></i>
+          <h2>Demo</h2>
+          <div class="body"><p>Show your project to the judges on Sunday. Every team presents, finished or not.</p></div>
+        </article>
+        <article class="box col c-blue">
+          <i class="rb rb-br rb-red"></i>
+          <h2>Learn</h2>
+          <div class="body"><p>Workshops during the event cover APIs, AI tools and shipping a demo fast.</p></div>
+        </article>
+      </div>
+    </section>
 
-      <section class="rh-section rh-two">
-        <div>
-          <h2>Schedule</h2>
-          <p>Exact times are posted on rebelhacks.com before the event.</p>
-          <ol class="rh-sched">
-            {rh.schedule.map((s) => <li><time>{s.when}</time><span>{s.what}</span></li>)}
-          </ol>
-        </div>
-        <div>
-          <h2>Never been to one?</h2>
-          <p>Good. The beginner track is for teams attending RebelHacks for the first time, and mentors walk the room all night. Teams of 1 to 5 people, any major.</p>
-          <div class="rh-btns">
-            <a class="rh-btn ghost" href={`${links.rebelhacks}#faq`} rel="noopener" target="_blank">Read the FAQ</a>
+    <section class="section" aria-labelledby="tracks">
+      <div class="section-title"><h2 id="tracks">Tracks</h2></div>
+      <div class="grid-3">
+        {rh.tracks.map((t, i) => (
+          <article class={`box wide-card ${["navy", "", "orange"][i]}`}>
+            <i class={`rb rb-tr ${["rb-red", "rb-blue", "rb-blue"][i]}`}></i>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="partners">
+      <div class="section-title"><h2 id="partners">Made possible by</h2></div>
+      <p class="section-lead">RebelHacks is run by students from four UNLV clubs working together.</p>
+      <div class="partner-grid">
+        {rh.partners.map((p) => (
+          <div class="box partner">
+            {p.logo ? <img src={p.logo} alt="" loading="lazy" width="120" height="72" /> : <span class="badge">{p.short}</span>}
+            <span>{p.name}</span>
           </div>
-        </div>
-      </section>
+        ))}
+      </div>
+      <p class="supporters">With support from {rh.sponsors.map((s) => s.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.</p>
+    </section>
 
-      <section class="rh-section" aria-labelledby="rh-partners">
-        <h2 id="rh-partners">Made possible by</h2>
-        <p>RebelHacks is run by students from four UNLV clubs working together.</p>
-        <div class="rh-logos">
-          {rh.partners.map((p) => {
-            const inner = (
-              <>
-                {p.logo ? <img src={p.logo} alt="" loading="lazy" width="120" height="72" /> : <span class="badge">{p.short}</span>}
-                <span class="name">{p.name}</span>
-              </>
-            );
-            return p.url ? <a class="rh-logo" href={p.url}>{inner}</a> : <div>{inner}</div>;
-          })}
-        </div>
-      </section>
-
-      <section class="rh-section" id="sponsor" aria-labelledby="rh-sponsors">
-        <h2 id="rh-sponsors">Sponsors</h2>
-        <p>Thank you to the organizations backing RebelHacks {rh.year}. Want to sponsor, judge or donate?</p>
-        <div class="rh-sponsors">
-          {rh.sponsors.map((s) => <a href={s.url} rel="noopener" target="_blank">{s.name}</a>)}
-        </div>
-        <div class="rh-btns">
-          <a class="rh-btn" href="/contact/?topic=sponsor">Sponsor RebelHacks</a>
-          <a class="rh-btn ghost" href={links.rebelhacksDonate} rel="noopener" target="_blank">Donate on Rebel Raiser</a>
-        </div>
-      </section>
-
-      <section class="rh-section bracket rh-fall" aria-labelledby="rh-fall">
-        <h2 id="rh-fall">{rh.fall.title}</h2>
-        <span class="when">{rh.fall.when}</span>
+    <section class="section" aria-labelledby="fall">
+      <div class="box wide-card navy fall-card">
+        <i class="rb rb-tr rb-orange"></i>
+        <h2 id="fall">{rh.fall.title}</h2>
+        <p><b>{rh.fall.when}</b></p>
         <p>{rh.fall.text}</p>
-        <div class="rh-logos">
-          {[...rh.partners, ...rh.fall.partners].map((p) => (
-            <div>
-              {p.logo ? <img src={p.logo} alt="" loading="lazy" width="120" height="72" /> : <span class="badge">{p.short}</span>}
-              <span class="name">{p.name}</span>
+        <div class="partner-grid small">
+          {allFall.map((p) => (
+            <div class="box partner">
+              {p.logo ? <img src={p.logo} alt="" loading="lazy" width="96" height="56" /> : <span class="badge">{p.short}</span>}
+              <span>{p.name}</span>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="rh-section">
-        <h2>Questions?</h2>
-        <p>Email <a href={`mailto:${rh.email}`}>{rh.email}</a> or visit <a href={links.rebelhacks} rel="noopener" target="_blank">rebelhacks.com</a>. Follow along on <a href={links.rebelhacksLinkedin} rel="noopener" target="_blank">LinkedIn</a>.</p>
-      </section>
-    </div>
+    <section class="section">
+      <div class="box wide-card red rh-band">
+        <i class="rb rb-tr rb-blue"></i>
+        <div>
+          <h2>Ready to hack?</h2>
+          <p>Registration, the schedule and the full FAQ are on the official RebelHacks website. Questions? Email <a class="light-link" href={`mailto:${rh.email}`}>{rh.email}</a>.</p>
+        </div>
+        <div class="rh-band-cta">
+          <a class="btn btn-white clip" href={links.rebelhacks} rel="noopener" target="_blank">Go to rebelhacks.com</a>
+          <a class="btn btn-navy clip" href="/contact/?topic=rebelhacks">Mentor or judge</a>
+        </div>
+      </div>
+    </section>
   </div>
 </Base>
 
 <script>
-  // Countdown to the start (then to the end) of RebelHacks.
-  const box = document.querySelector("[data-countdown]");
-  if (box) {
-    const start = Date.parse(box.dataset.countdown);
-    const end = Date.parse(box.dataset.end);
-    const set = (sel, v) => (box.querySelector(sel).textContent = String(v).padStart(2, "0"));
-    const tick = () => {
-      const now = Date.now();
-      const target = now < start ? start : end;
-      box.querySelector("[data-label]").textContent = now < start ? "Starts in" : now < end ? "Hacking ends in" : "That’s a wrap. See you next time";
-      const ms = Math.max(0, target - now);
-      set("[data-d]", Math.floor(ms / 864e5));
-      set("[data-h]", Math.floor(ms / 36e5) % 24);
-      set("[data-m]", Math.floor(ms / 6e4) % 60);
-      set("[data-s]", Math.floor(ms / 1e3) % 60);
-      if (now >= end) clearInterval(timer);
-    };
-    const timer = setInterval(tick, 1000);
-    tick();
+  // Short countdown line in the red box: "Starts in 54 days".
+  const el = document.querySelector("[data-countdown]");
+  if (el) {
+    const start = Date.parse(el.dataset.countdown);
+    const end = Date.parse(el.dataset.end);
+    const now = Date.now();
+    const days = Math.ceil((start - now) / 864e5);
+    el.textContent = now < start ? `Starts in ${days} day${days === 1 ? "" : "s"}` : now < end ? "Happening now" : "See you at the next one";
   }
 </script>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 15" shape-rendering="crispEdges" role="img" aria-label="Claude mascot">
+  <!-- Pixel Claude mascot. Swap for the official asset from the Claude Builder Club kit if you have it. -->
+  <g fill="#d97757">
+    <rect x="3" y="0" width="16" height="10"/>
+    <rect x="0" y="4" width="3" height="3"/>
+    <rect x="19" y="4" width="3" height="3"/>
+    <rect x="4" y="10" width="2" height="4"/>
+    <rect x="7" y="10" width="2" height="4"/>
+    <rect x="13" y="10" width="2" height="4"/>
+    <rect x="16" y="10" width="2" height="4"/>
+  </g>
+  <g fill="#1f1e1d">
+    <rect x="6" y="3" width="2" height="3"/>
+    <rect x="14" y="3" width="2" height="3"/>
+  </g>
+</svg>

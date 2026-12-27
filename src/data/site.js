@@ -32,7 +32,6 @@ export const links = {
   aiDataScience: "https://involvementcenter.unlv.edu/organization/aidatascience",
   rebelhacks: "https://rebelhacks.com/",
   rebelhacksRegister: "https://portal.rebelhacks.com/",
-  rebelhacksDonate: "https://impact.unlv.edu/campaign/861116/donate",
   rebelhacksLinkedin: "https://www.linkedin.com/company/rebelhacks/",
 };
 
@@ -65,7 +64,7 @@ export const footerLinks = [
 export const faqs = [
   { q: "Do I need to be a computer science major?", a: "No. Anyone at UNLV can join. Members come from engineering, math, business, art and more." },
   { q: "Do I need coding experience?", a: "No. Workshops start from zero, and project teams pair new members with someone who has done it before." },
-  { q: "Does it cost anything?", a: "No. Membership, workshops and RebelHacks are free for UNLV students." },
+  { q: "Can I join if I am not a computer science major?", a: "Yes. Members come from every major. If you want to build software, you belong here." },
   { q: "How do I officially join?", a: "Join SEC on the UNLV Involvement Center and say hi on Discord. That’s it." },
   { q: "How much time does it take?", a: "Come when you can. Most members spend two to four hours a week between meetings and project work." },
   { q: "Are the AI and Data Science club and the Claude Builder Club separate?", a: "They are their own clubs with their own meetings, and both are part of the SEC family. Join one, two or all three." },

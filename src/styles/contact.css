@@ -1,0 +1,95 @@
+/* contact.css: Contact's blue form panel, radio tiles and pale social cards.
+   Edit page layout and cut sizes here; topics and card text live in contact.astro.
+   Shared colours and shape drawing stay in tokens.css and kit.css. */
+
+.contact-page .page-head .head-main { --edge-x: 12px; padding: 48px 56px; }
+.contact-page .page-head .head-side { padding: 36px 48px 36px 146px; }
+.contact-page .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  margin-top: 48px;
+}
+.contact-page .contact-form {
+  --fill: var(--light-blue); --r: 18px; --tl: 100px; --tls: 24px;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 96px 40px 64px;
+  color: var(--ink);
+}
+.contact-page .contact-form > .rb { --w: 20px; --side: 160px; --end: 300px; }
+.contact-page .contact-form h2 { font: 700 44px/48px var(--font); letter-spacing: -.01em; color: var(--dark-blue); }
+.contact-page .contact-form legend { color: var(--ink); font-size: 16px; line-height: 24px; }
+.contact-page .contact-form .lbl, .contact-page .count { color: var(--ink); }
+.contact-page .contact-form .err, .contact-page .contact-form .form-note.bad { color: var(--ink); }
+.contact-page .topics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.contact-page .topic { min-width: 0; }
+.contact-page .topic input { width: 1px; height: 1px; }
+/* Two clipped layers keep the border following the tile's cut corner. */
+.contact-page .topic span {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 16px 20px;
+  min-height: 82px;
+}
+.contact-page .topic span::before, .contact-page .topic span::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+  border-radius: 14px 14px 0 14px;
+}
+.contact-page .topic span::before { inset: 0; background: var(--silver); }
+.contact-page .topic span::after { inset: 2px; background: var(--white); }
+.contact-page .topic b { font-size: 16px; line-height: 22px; }
+.contact-page .topic small { color: var(--ink); }
+.contact-page .topic input:checked + span { background: none; }
+.contact-page .topic input:checked + span::before,
+.contact-page .topic input:checked + span::after { background: var(--dark-blue); }
+.contact-page .contact-recipient { font-weight: 700; }
+.contact-page .contact-reach { display: grid; gap: 12px; min-width: 0; }
+.contact-page .contact-card {
+  --fill: var(--pale); --r: 14px; --tr: 56px; --trs: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ink);
+}
+.contact-page .contact-card h3 { font: 700 28px/32px var(--font); color: var(--dark-blue); }
+.contact-page .contact-card p { font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+.contact-page .contact-card .btn { padding: 12px 20px; font-size: 14px; max-width: 100%; }
+
+@media (max-width: 1039px) {
+  .contact-page .page-head { margin-top: 24px; }
+  .contact-page .page-head .head-main { --edge-x: 0px; min-height: 0; padding: 36px 32px; }
+  .contact-page .page-head .head-side {
+    --tl: 8px; --tls: 6px;
+    --tr: 8px; --trs: 6px; --br: 36px; --brs: 12px;
+    margin-top: 0;
+    padding: 28px 32px;
+  }
+  .contact-page .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact-page .contact-form { --tl: 60px; --tls: 18px; padding: 64px 32px 32px; }
+  .contact-page .contact-form > .rb { --w: 12px; --side: 96px; --end: 160px; }
+  .contact-page .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .contact-page .page-head .head-main { --tl: 36px; --tls: 12px; --br: 36px; --brs: 12px; padding: 36px 24px; }
+  .contact-page .page-head .head-side { padding: 28px 24px; }
+  .contact-page .contact-layout { margin-top: 36px; }
+  .contact-page .contact-form { padding: 56px 20px 28px; gap: 20px; }
+  .contact-page .contact-form h2 { font-size: 32px; line-height: 36px; }
+  .contact-page .topics { gap: 12px; }
+  .contact-page .topic span { padding: 12px; min-height: 100px; }
+  .contact-page .topic b { font-size: 14px; line-height: 20px; }
+  .contact-page .topic small { font-size: 12px; line-height: 18px; }
+  .contact-page .contact-card { padding: 36px 28px; min-height: 220px; }
+  .contact-page .contact-card h3 { font-size: 24px; line-height: 28px; }
+}

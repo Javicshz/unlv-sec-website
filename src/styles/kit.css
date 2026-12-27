@@ -22,6 +22,9 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; font: 400 16px/24px var(--font); color: var(--ink); background: var(--white); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
+/* Anything with the hidden attribute stays hidden, even if a class gives
+   it display: flex or grid (filters, list/calendar switch, dialogs). */
+[hidden] { display: none !important; }
 a { color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -48,7 +51,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Cut-corner shapes ---------- */
 /* Default: all four corners rounded (a round corner = a small cut whose
    two soft joints meet, drawing a quarter circle of radius --r). */
-.box, .clip {
+.box, .clip, .input > input, .input > select, .input > textarea {
   --r: 15px;
   --tl: calc(var(--r) * .586); --tls: calc(var(--r) * .414);
   --tr: calc(var(--r) * .586); --trs: calc(var(--r) * .414);
@@ -63,7 +66,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* The outline itself, drawn with CSS shape(): straight lines for the
    cuts, small curves for the soft joints. */
-.box::before, .box::after, .rb, .clip {
+.box::before, .box::after, .rb, .clip, .input > input, .input > select, .input > textarea {
   clip-path: shape(
     from calc(var(--tl) + var(--tls)) 0,
     line to calc(100% - var(--tr) - var(--trs)) 0,
@@ -86,7 +89,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 /* Older browsers without shape(): same cuts, sharp joints. */
 @supports not (clip-path: shape(from 0 0, line to 10px 0)) {
-  .box::before, .box::after, .rb, .clip {
+  .box::before, .box::after, .rb, .clip, .input > input, .input > select, .input > textarea {
     clip-path: polygon(var(--tl) 0, calc(100% - var(--tr)) 0, 100% var(--tr), 100% calc(100% - var(--br)),
       calc(100% - var(--br)) 100%, var(--bl) 100%, 0 calc(100% - var(--bl)), 0 var(--tl));
   }
@@ -220,7 +223,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Header search with live results (scripts/site.js) */
 .search { position: relative; flex: none; width: 260px; }
 .search .input { --br: 11.4px; display: flex; }
-.search input { min-height: 40px; padding: 8px 12px; flex: 1; min-width: 0; border-radius: 7px 0 0 7px; }
+.search input { min-height: 40px; padding: 8px 12px; flex: 1; min-width: 0; --tr: 0px; --trs: 0px; --br: 0px; --brs: 0px; }
 .search button { --tl: 0px; --tls: 0px; --bl: 0px; --bls: 0px; --tr: 5.3px; --trs: 3.7px; --br: 11.4px; --brs: 4.5px;
   flex: none; width: 44px; margin: -2px -2px -2px 0; border: 0; cursor: pointer; background: var(--dark-blue) url("/images/search.svg") center / 20px no-repeat; }
 .search .results { position: absolute; top: calc(100% + 8px); right: 0; width: 380px; max-height: 420px; overflow: auto; padding: 8px; background: #fff; border: 2px solid var(--dark-blue); border-radius: 10px; box-shadow: 6px 6px 0 var(--pale); display: none; }

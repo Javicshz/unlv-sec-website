@@ -19,7 +19,7 @@ const faqLd = {
       <div class="box head-main">
         <h1 class="t-h1">About SEC</h1>
         <p class="t-lead">The Software Engineering Club is a student-run community at UNLV for anyone who wants to build software. We learn together in weekly workshops, ship real projects in small teams and run RebelHacks, UNLV’s student hackathon.</p>
-        <p>Members come from computer science, engineering, math, business and art. No experience is needed, and everything we do is free for UNLV students.</p>
+        <p>Members come from computer science, engineering, math, business and art. No experience is needed: come to a meeting and pick something to build.</p>
         <div class="head-actions">
           <a class="btn clip" href={links.involvement} rel="noopener" target="_blank">Join on Involvement Center</a>
           <a class="btn btn-navy clip" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
@@ -30,7 +30,7 @@ const faqLd = {
         <div class="stats">
           <div><b>3</b><span>clubs in the SEC family</span></div>
           <div><b>{board.length}</b><span>students on the board</span></div>
-          <div><b>$0</b><span>to join, ever</span></div>
+          <div><b>24</b><span>hours of RebelHacks each year</span></div>
         </div>
         <a class="blink" href="/board/">Meet the board</a>
       </div>
@@ -40,21 +40,25 @@ const faqLd = {
       <div class="section-title"><h2 id="what">What we do</h2></div>
       <div class="pillars">
         <article class="box col">
+          <i class="rb rb-br rb-blue"></i>
           <h2>Learn</h2>
           <div class="body"><p>Hands-on workshops most Wednesdays: Git, web development, APIs, testing, cloud and AI tools. Slides and code are shared after.</p></div>
           <div class="foot"><a class="blink" href="/resources/">Resource hub</a></div>
         </article>
         <article class="box col c-navy">
+          <i class="rb rb-br rb-red"></i>
           <h2>Build</h2>
           <div class="body"><p>Small project teams with a lead, weekly check-ins and code review. Pitch your own idea or join one that is recruiting.</p></div>
           <div class="foot"><a class="blink" href="/projects/">Projects</a></div>
         </article>
         <article class="box col c-orange">
+          <i class="rb rb-br rb-blue"></i>
           <h2>Compete</h2>
-          <div class="body"><p>RebelHacks brings students together for 24 hours of building, with mentors, judges and prizes.</p></div>
+          <div class="body"><p>RebelHacks brings students together for 24 hours of building, with mentors and judges from local companies.</p></div>
           <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
         </article>
         <article class="box col">
+          <i class="rb rb-br rb-blue"></i>
           <h2>Grow</h2>
           <div class="body"><p>Resume reviews, mock interviews and talks from engineers in Las Vegas and beyond.</p></div>
           <div class="foot"><a class="blink" href="/events/">Career events</a></div>
@@ -80,6 +84,7 @@ const faqLd = {
           <a class="blink" href="/clubs/#ai-data-science">Learn more</a>
         </div>
         <div class="box wide-card claude">
+          <i class="rb rb-tr rb-orange"></i>
           <h3>Claude Builder Club</h3>
           <p>Build with Claude and AI tools. Run by Ignacio.</p>
           <a class="blink" href="/clubs/#claude-builder-club">Learn more</a>
@@ -89,6 +94,7 @@ const faqLd = {
 
     <section class="section grid-2" aria-label="Board and questions">
       <div class="box panel silver">
+        <i class="rb rb-tr rb-blue"></i>
         <h2 class="t-h2">Who runs SEC</h2>
         <p style="margin-top:12px">A board of {board.length} students plans the events, leads the teams and keeps the club running. {board[0].name} is President and {board[1].name} is Vice President.</p>
         <div class="head-actions"><a class="btn btn-navy clip" href="/board/">Meet the board</a></div>

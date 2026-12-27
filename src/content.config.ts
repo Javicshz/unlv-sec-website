@@ -70,7 +70,7 @@ export const collections = {
   resources: defineCollection({
     loader: yaml("resources"),
     schema: z.object({
-      group: z.enum(["youtube", "books", "github", "docs"]),
+      group: z.enum(["youtube", "courses", "books", "github", "docs"]),
       order: z.number().default(100),
       name: z.string().min(1),
       // A web link, or an uploaded file (CMS "Upload a file" field). One is required.

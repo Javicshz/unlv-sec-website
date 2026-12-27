@@ -11,7 +11,7 @@ const pages = [
   { title: "Projects", url: "/projects/", text: "Student project teams and how to join one.", tags: "teams build" },
   { title: "Resources", url: "/resources/", text: "YouTube, books, GitHub repos and guides we recommend.", tags: "learn study videos" },
   { title: "Clubs", url: "/clubs/", text: "The AI and Data Science club and the Claude Builder Club.", tags: "ai data science claude machine learning" },
-  { title: "RebelHacks", url: "/rebelhacks/", text: "UNLV’s 24-hour student hackathon.", tags: "hackathon prizes" },
+  { title: "RebelHacks", url: "/rebelhacks/", text: "UNLV’s 24-hour student hackathon.", tags: "hackathon rebelhacks teams" },
   { title: "Contact", url: "/contact/", text: "Message the board, sponsor SEC or partner with us.", tags: "email sponsor" },
 ];
 

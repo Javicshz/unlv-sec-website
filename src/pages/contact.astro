@@ -5,6 +5,7 @@
    the API keeps the same list, so add new ones in both places.
    Links like /contact/?topic=sponsor or /contact/?to=richies pre-fill it. */
 import Base from "../layouts/Base.astro";
+import "../styles/contact.css";
 import Turnstile from "../components/Turnstile.astro";
 import { safeJson } from "../lib/json.js";
 import { links, site } from "../data/site.js";
@@ -13,32 +14,34 @@ const board = await getBoard();
 
 // value must match TOPICS in api/src/validate.ts
 const topics = [
-  { value: "general", title: "General question", text: "Anything about SEC" },
-  { value: "join", title: "Joining SEC", text: "Membership and getting started" },
-  { value: "sponsor", title: "Sponsor or partner", text: "Companies, clubs and organizations" },
+  { value: "general", title: "A question", text: "Anything about the club" },
+  { value: "project", title: "Projects", text: "Join or pitch a team" },
+  { value: "workshop", title: "Teach", text: "Run a workshop" },
+  { value: "join", title: "Joining SEC", text: "Meet the club" },
+  { value: "sponsor", title: "Sponsorship", text: "Partner with SEC" },
   { value: "rebelhacks", title: "RebelHacks", text: "Hackers, mentors and judges" },
-  { value: "workshop", title: "Host a workshop", text: "Teach a tool or give a talk" },
-  { value: "project", title: "Project idea", text: "Pitch something to build" },
 ];
 ---
 <Base title="Contact" description="Contact the UNLV Software Engineering Club: questions about joining, sponsoring SEC or RebelHacks, hosting a workshop at UNLV or pitching a student software project.">
-  <div class="wrap">
-    <section class="page-head">
-      <div class="box head-main">
-        <h1 class="t-h1">Contact</h1>
-        <p>Pick a topic and send a message. A board member usually replies within a few days. For quick questions, Discord is fastest.</p>
+  <div class="wrap contact-page">
+    <section class="page-head" aria-labelledby="contact-title">
+      <div class="box head-main edge">
+        <h1 class="t-h1" id="contact-title">Contact</h1>
+        <p>Questions, sponsorships, workshop ideas or a project you want help with. We reply within a few days.</p>
       </div>
       <div class="box head-side red">
-        <h2>Faster on Discord</h2>
-        <p>Most members and every officer are on the SEC Discord.</p>
-        <a class="blink" href={links.discord} rel="noopener" target="_blank">Join the Discord</a>
+        <h2>Fastest answer</h2>
+        <p>For quick questions, Discord beats email. The board checks it every day.</p>
+        <a class="blink" href={links.discord} rel="noopener" target="_blank">Open Discord</a>
       </div>
     </section>
 
-    <section class="section split">
-      <form class="contact-form" data-api-form="contact" data-contact>
+    <section class="contact-layout" aria-label="Contact the club">
+      <form class="box contact-form" data-api-form="contact" data-contact aria-labelledby="contact-form-title">
+        <i class="rb rb-tl rb-red" aria-hidden="true"></i>
+        <h2 id="contact-form-title">Contact us</h2>
         <fieldset>
-          <legend>What is this about?</legend>
+          <legend>What’s this about?</legend>
           <div class="topics">
             {topics.map((t, i) => (
               <label class="topic">
@@ -50,18 +53,18 @@ const topics = [
         </fieldset>
 
         <!-- Shown when someone clicks "Message <name>" on a bio page -->
-        <p class="form-note" data-to-note hidden></p>
+        <p class="contact-recipient" data-to-note hidden></p>
         <input type="hidden" name="to" value="" data-to />
 
         <div class="row">
           <label class="field">
             <span class="lbl">Name *</span>
-            <span class="input clip"><input name="name" required maxlength="80" autocomplete="name" /></span>
+            <span class="input clip"><input name="name" placeholder="Your name" required maxlength="80" autocomplete="name" /></span>
             <span class="err" aria-live="polite"></span>
           </label>
           <label class="field">
             <span class="lbl">Email *</span>
-            <span class="input clip"><input name="email" type="email" required maxlength="254" autocomplete="email" /></span>
+            <span class="input clip"><input name="email" type="email" placeholder="name@example.com" required maxlength="254" autocomplete="email" /></span>
             <span class="err" aria-live="polite"></span>
           </label>
         </div>
@@ -72,7 +75,7 @@ const topics = [
         </label>
         <label class="field">
           <span class="lbl">Message *</span>
-          <span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" data-count></textarea></span>
+          <span class="input clip"><textarea name="message" placeholder="What can we help with?" required minlength="10" maxlength="4000" data-count></textarea></span>
           <span class="count" aria-live="polite"><span data-count-out>0</span> / 4000</span>
           <span class="err" aria-live="polite"></span>
         </label>
@@ -82,25 +85,26 @@ const topics = [
         <p class="form-note" role="status" aria-live="polite"></p>
       </form>
 
-      <aside class="reach">
-        <div class="box wide-card navy">
-          <i class="rb rb-tr rb-red"></i>
-          <h3>Find us</h3>
-          <p>University of Nevada, Las Vegas. Meetings are on campus, usually Wednesday evenings. Rooms are posted on the Events page and Discord.</p>
+      <aside class="contact-reach" aria-label="Other ways to reach us">
+        <div class="box contact-card">
+          <h3>Discord</h3>
+          <p>Chat, help and reminders. Join the server.</p>
+          <a class="btn btn-navy clip" href={links.discord} rel="noopener" target="_blank">Join the server</a>
         </div>
-        <div class="box wide-card">
-          <i class="rb rb-tr rb-blue"></i>
-          <h3>Elsewhere</h3>
-          <a class="blink" href={links.instagram} rel="noopener" target="_blank">Instagram @unlv_sec</a>
-          <a class="blink" href={links.linkedin} rel="noopener" target="_blank">LinkedIn</a>
-          <a class="blink" href={links.involvement} rel="noopener" target="_blank">UNLV Involvement Center</a>
-          <a class="blink" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="box contact-card">
+          <h3>Instagram</h3>
+          <p>Photos and event recaps.<br />@unlv_sec</p>
+          <a class="btn btn-navy clip" href={links.instagram} rel="noopener" target="_blank">Follow @unlv_sec</a>
         </div>
-        <div class="box wide-card orange">
-          <i class="rb rb-tr rb-blue"></i>
-          <h3>Sponsoring RebelHacks?</h3>
-          <p>Pick “Sponsor or partner” or email the RebelHacks team directly.</p>
-          <a class="blink" href="/rebelhacks/#sponsor">Sponsor details</a>
+        <div class="box contact-card">
+          <h3>Involvement Center</h3>
+          <p>Make your membership official. Join SEC.</p>
+          <a class="btn btn-navy clip" href={links.involvement} rel="noopener" target="_blank">Join SEC</a>
+        </div>
+        <div class="box contact-card">
+          <h3>Email</h3>
+          <p>For sponsors and staff.<br />{site.email}</p>
+          <a class="btn btn-navy clip" href={`mailto:${site.email}`}>Email us</a>
         </div>
       </aside>
     </section>
@@ -115,12 +119,21 @@ const topics = [
   const form = document.querySelector("[data-contact]");
   const params = new URLSearchParams(location.search);
   const topic = params.get("topic");
-  if (topic) form.querySelector(`input[name=topic][value="${CSS.escape(topic)}"]`)?.click();
+  const topicInput = topic && form.querySelector(`input[name=topic][value="${CSS.escape(topic)}"]`);
+  if (topicInput) {
+    // Keep address-bar defaults after the shared handler resets a sent form.
+    form.querySelectorAll("input[name=topic]").forEach((input) => {
+      input.defaultChecked = input === topicInput;
+    });
+    topicInput.checked = true;
+  }
 
   const names = JSON.parse(document.getElementById("board-names").textContent);
   const to = params.get("to");
   if (to && Object.hasOwn(names, to)) {
-    form.querySelector("[data-to]").value = to;
+    const recipient = form.querySelector("[data-to]");
+    recipient.defaultValue = to;
+    recipient.value = to;
     const note = form.querySelector("[data-to-note]");
     note.textContent = `Your message will be passed to ${names[to]}.`;
     note.hidden = false;
@@ -128,5 +141,11 @@ const topics = [
 
   const area = form.querySelector("[data-count]");
   const out = form.querySelector("[data-count-out]");
-  area.addEventListener("input", () => (out.textContent = String(area.value.length)));
+  const updateCount = () => (out.textContent = String(area.value.length));
+  area.addEventListener("input", updateCount);
+  // The shared form handler resets fields after a successful submission.
+  form.addEventListener("reset", () => {
+    out.textContent = "0";
+  });
+  updateCount();
 </script>

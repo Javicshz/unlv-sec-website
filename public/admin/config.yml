@@ -109,6 +109,7 @@ collections:
         widget: select
         options:
           - { label: "YouTube video, channel or playlist", value: youtube }
+          - { label: "Online course", value: courses }
           - { label: Book, value: books }
           - { label: GitHub repo, value: github }
           - { label: "Guide, document or course", value: docs }

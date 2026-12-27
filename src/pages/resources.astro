@@ -4,74 +4,91 @@
    Filter behaviour lives in src/scripts/resources.js. */
 import Base from "../layouts/Base.astro";
 import Turnstile from "../components/Turnstile.astro";
-import { topics } from "../data/resources.js";
+import "../styles/resources.css";
+import { links } from "../data/site.js";
 import { getResourceGroups } from "../lib/content.js";
 const resourceGroups = await getResourceGroups();
-
-const typeLabels = { youtube: "YouTube", books: "Books", github: "GitHub", docs: "Guides" };
 ---
 <Base title="Resources" description="Find software engineering and computer science resources for UNLV students: videos, books, GitHub repos and career guides curated by Misli and SEC.">
-  <div class="wrap">
+  <div class="wrap resources-page">
     <section class="page-head" aria-labelledby="resources-title">
-      <div class="box head-main">
+      <div class="box head-main edge">
         <h1 class="t-h1" id="resources-title">Resources</h1>
-        <p>Led by Misli, our Technical Officer, this hub collects documents, YouTube videos and playlists, books and GitHub repos to help UNLV students get ahead in their education and careers.</p>
+        <p>Led by Misli, our Technical Officer, this hub collects documents, YouTube videos and playlists, courses, books and GitHub repos to help UNLV students get ahead in their education and careers.</p>
       </div>
-      <div class="box head-side orange">
-        <h2>Share what helps</h2>
-        <p>Found something useful for a class, a project or your next interview? Send it our way.</p>
-        <a class="blink" href="#suggest">Suggest a resource</a>
+      <div class="box head-side">
+        <h2>Stuck on something?</h2>
+        <p>Post in #help on Discord with what you tried and the error you got. Someone usually answers the same day.</p>
+        <a class="blink" href={links.discord} rel="noopener" target="_blank">Ask on Discord</a>
       </div>
     </section>
 
-    <div class="section" data-resource-hub>
-      <div class="res-tools">
-        <div class="field">
-          <span class="lbl" id="resource-type-label">Resource type</span>
-          <div class="chips" role="group" aria-labelledby="resource-type-label" data-resource-types>
-            <button type="button" class="chip clip" data-type="all" aria-pressed="true">All</button>
-            {resourceGroups.map((g) => <button type="button" class="chip clip" data-type={g.id} aria-pressed="false">{typeLabels[g.id] || g.title}</button>)}
-          </div>
-        </div>
-        <label class="field">
-          <span class="lbl">Topic</span>
+    <!-- All panels stay readable without JavaScript; resources.js enables tabs and search. -->
+    <section class="resource-hub" data-resource-hub aria-labelledby="browse-title">
+      <div class="resource-tools">
+        <h2 class="t-h2" id="browse-title">Browse by type</h2>
+        <form class="resource-search" role="search" aria-label="Resources" data-resource-search-form hidden>
+          <label class="sr-only" for="resource-search">Search resources</label>
           <span class="input clip">
-            <select data-resource-topic>
-              <option value="all">All topics</option>
-              {topics.map((topic) => <option value={topic}>{topic}</option>)}
-            </select>
+            <input id="resource-search" type="search" data-resource-search placeholder="Search" aria-controls="resource-panels" />
+            <button class="clip" type="submit" aria-label="Search resources"></button>
           </span>
-          <span class="err" aria-live="polite"></span>
-        </label>
-        <label class="field">
-          <span class="lbl">Search resources</span>
-          <span class="input clip"><input type="search" data-resource-search placeholder="Title, author or keyword" /></span>
-          <span class="err" aria-live="polite"></span>
-        </label>
+        </form>
       </div>
 
-      {resourceGroups.map((g) => (
-        <section class="res-group" id={g.id} aria-labelledby={`${g.id}-title`}>
-          <h2 id={`${g.id}-title`}>{g.title}</h2>
-          <p>{g.intro}</p>
-          <div class="res-grid">
-            {g.items.map((item) => (
-              <article class="box res-card" data-topic={item.topic} data-type={g.id}>
-                <div class="top">
-                  <span class="tag">{item.topic}</span>
-                  {item.free && <span class="tag tag-orange">Free</span>}
-                </div>
-                <h3><a href={item.url} rel="noopener" target="_blank">{item.name}</a></h3>
-                <p>{item.note}</p>
-                {item.by && <p class="by">{item.by}</p>}
-              </article>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p class="empty" data-resource-empty hidden>No resources match. Try another type, topic or search.</p>
-      <p class="sr-only" role="status" aria-live="polite" data-resource-count></p>
-    </div>
+      <div class="resource-browser">
+        <div class="resource-tabs chips" role="tablist" aria-label="Resource types" aria-orientation="vertical" data-resource-tabs>
+          {resourceGroups.map((g, i) => (
+            <button type="button" class="chip clip" id={`${g.id}-tab`} role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={g.id} data-type={g.id}>{g.title}</button>
+          ))}
+        </div>
+        <div class="resource-panels" id="resource-panels">
+          {resourceGroups.map((g) => (
+            <section class="box resource-panel" id={g.id} role="tabpanel" aria-labelledby={`${g.id}-tab`} tabindex="0" data-resource-panel>
+              <i class="rb rb-tr rb-blue" aria-hidden="true"></i>
+              <h3>{g.long}</h3>
+              <p class="resource-intro">{g.intro}</p>
+              <ul class="resource-list">
+                {g.items.map((item) => (
+                  <li>
+                    <a class="resource-link" href={item.url} rel="noopener" target="_blank" data-resource-row data-topic={item.topic}>
+                      <span class="resource-copy">
+                        <strong>{item.name}</strong>
+                        <span class="resource-note">{item.note}</span>
+                        {item.by && <small class="resource-by">by {item.by}</small>}
+                      </span>
+                      <span class="resource-arrow" aria-hidden="true"></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section class="box resource-panel" aria-labelledby="resource-results-title" data-resource-results hidden>
+            <i class="rb rb-tr rb-blue" aria-hidden="true"></i>
+            <h3 id="resource-results-title">Search results</h3>
+            <ul class="resource-list" data-resource-results-list></ul>
+            <p class="resource-empty" data-resource-empty hidden>No resources match. Try another title, author or topic.</p>
+          </section>
+        </div>
+      </div>
+      <p class="sr-only" role="status" data-resource-count></p>
+    </section>
+
+    <section class="resource-actions" aria-label="Learn together">
+      <div class="box wide-card orange">
+        <i class="rb rb-tr rb-blue" aria-hidden="true"></i>
+        <h2>Teach what you know</h2>
+        <p>Found a guide that finally made something click? Run a workshop on it and we’ll add your slides here.</p>
+        <a class="btn btn-navy clip" href="/contact/?topic=workshop">Offer a workshop</a>
+      </div>
+      <div class="box wide-card navy">
+        <i class="rb rb-tr rb-red" aria-hidden="true"></i>
+        <h2>Resume review</h2>
+        <p>Want another pair of eyes on your resume? Send us a message to ask for feedback from an upperclassman.</p>
+        <a class="btn clip" href="/contact/?topic=general">Request a review</a>
+      </div>
+    </section>
 
     <section class="section" id="suggest" aria-labelledby="suggest-title">
       <div class="box newsletter">
@@ -105,9 +122,10 @@ const typeLabels = { youtube: "YouTube", books: "Books", github: "GitHub", docs:
             <span class="input clip">
               <select name="type">
                 <option>YouTube</option>
+                <option>Course</option>
                 <option>Book</option>
                 <option>GitHub repo</option>
-                <option>Guide or course</option>
+                <option>Guide or doc</option>
                 <option>Other</option>
               </select>
             </span>

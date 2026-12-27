@@ -1,0 +1,128 @@
+/* resources.css: the Resources page's tabbed list, search and contribution cards.
+   Edit spacing and cut sizes here; shared shapes and colours come from kit.css
+   and tokens.css. All rules are scoped to .resources-page. */
+
+.resources-page .page-head .head-main {
+  --edge-x: 12px;
+  padding: 48px 56px;
+}
+.resources-page .page-head .head-side { padding: 36px 48px 36px 146px; }
+
+/* The search mirrors the header control without inheriting its mobile hiding. */
+.resources-page .resource-hub { margin-top: 40px; }
+.resources-page .resource-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.resources-page .resource-search { width: 320px; max-width: 100%; }
+.resources-page .resource-search .input { display: flex; }
+.resources-page .resource-search input {
+  --tr: 0px; --trs: 0px; --br: 0px; --brs: 0px;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.resources-page .resource-search button {
+  --tl: 0px; --tls: 0px; --bl: 0px; --bls: 0px;
+  --tr: 5.3px; --trs: 3.7px; --br: 11.4px; --brs: 4.5px;
+  flex: none;
+  width: 44px;
+  margin: -2px -2px -2px 0;
+  border: 0;
+  cursor: pointer;
+  background: var(--dark-blue) url("/images/search.svg") center / 20px no-repeat;
+}
+.resources-page .resource-search button:focus-visible { outline-offset: -5px; }
+.resources-page .resource-browser {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.resources-page .resource-tabs { display: flex; flex-direction: column; gap: 10px; }
+.resources-page .resource-tabs .chip {
+  --r: 14px; --br: 18px; --brs: 6px;
+  padding: 16px 18px;
+  text-align: left;
+}
+.resources-page .resource-tabs .chip[aria-selected="true"] {
+  background: var(--dark-blue);
+  color: var(--white);
+}
+.resources-page .resource-panels { min-width: 0; }
+.resources-page .resource-panel {
+  --fill: var(--pale); --r: 16px; --br: 36px; --brs: 16px;
+  padding: 28px 28px 24px;
+  scroll-margin-top: 24px;
+}
+.resources-page .resource-panel + .resource-panel { margin-top: 32px; }
+/* Hidden source panels must not add spacing above the active panel. */
+.resources-page .resource-panel[hidden] + .resource-panel { margin-top: 0; }
+.resources-page .resource-panel .rb { --w: 8px; --side: 64px; --end: 96px; }
+.resources-page .resource-panel h3 { font: 700 20px/26px var(--font); color: var(--dark-blue); }
+.resources-page .resource-intro { margin-top: 8px; }
+.resources-page .resource-list { margin-top: 8px; }
+.resources-page .resource-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid var(--silver-light);
+  text-decoration: none;
+}
+.resources-page .resource-copy { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.resources-page .resource-copy strong { color: var(--dark-blue); }
+.resources-page .resource-note { color: var(--ink); }
+.resources-page .resource-by { color: var(--silver-deep); font-size: 13px; line-height: 18px; }
+.resources-page .resource-link:hover strong { color: var(--blue-fold); text-decoration: underline; }
+.resources-page .resource-link:focus-visible { outline-offset: -3px; }
+.resources-page .resource-arrow {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--orange) url("/images/chevron-right.svg") center / 24px no-repeat;
+}
+.resources-page .resource-empty { margin-top: 24px; }
+.resources-page .resource-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+.resources-page .resource-actions .wide-card { padding: 36px; }
+.resources-page .resource-actions .btn { margin-top: auto; }
+.resources-page .newsletter form { justify-items: stretch; }
+.resources-page .newsletter .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.resources-page .newsletter button { justify-self: start; }
+
+@media (max-width: 1039px) {
+  .resources-page .page-head { margin-top: 24px; }
+  .resources-page .page-head .head-main { padding: 36px 32px; --edge-x: 0px; }
+  .resources-page .page-head .head-side {
+    --tl: 8px; --tls: 6px;
+    --tr: 8px; --trs: 6px; --br: 36px; --brs: 12px;
+    margin-top: 0;
+    padding: 28px 32px;
+  }
+  .resources-page .resource-hub { margin-top: 24px; }
+  .resources-page .resource-tools { align-items: flex-start; flex-direction: column; gap: 20px; margin-bottom: 20px; }
+  .resources-page .resource-search { width: 100%; }
+  .resources-page .resource-browser { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .resources-page .resource-tabs { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .resources-page .resource-tabs .chip { padding: 8px 16px; font-size: 14px; }
+  .resources-page .resource-actions { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; }
+}
+@media (max-width: 640px) {
+  .resources-page .page-head .head-main { min-height: 0; padding: 36px 24px; --tl: 36px; --tls: 12px; --br: 36px; --brs: 12px; }
+  .resources-page .page-head .head-side { padding: 28px 24px; }
+  .resources-page .resource-panel { padding: 24px 16px; }
+  .resources-page .resource-link { padding: 20px 12px; gap: 12px; }
+  .resources-page .resource-actions .wide-card { padding: 36px 24px; }
+  .resources-page .newsletter .row { grid-template-columns: minmax(0, 1fr); }
+}

@@ -21,7 +21,7 @@ const today = new Date().toISOString().slice(0, 10);
 let next = upcoming(events, today).slice(0, 4);
 if (next.length < 4) next = events.slice(-4); // off-season: show the last four
 ---
-<Base description="UNLV Software Engineering Club (SEC): free workshops, student project teams, career nights and RebelHacks, UNLV’s student hackathon in Las Vegas. Join us on Discord.">
+<Base description="UNLV Software Engineering Club (SEC): coding workshops, student project teams, career nights and RebelHacks, UNLV’s student hackathon in Las Vegas. Join us on Discord.">
   <div class="wrap">
     <section class="stage" aria-label="Welcome">
       <div class="box stage-main">
@@ -56,44 +56,37 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
       </aside>
     </section>
 
+    <!-- The four category boxes. The picture in each box is a link to that
+         section; swap the pattern placeholder for a photo with
+         <img src="/images/..." alt="..."> inside the <a class="promo">. -->
     <section class="cols" aria-label="What we do">
       <article class="box col">
         <i class="rb rb-br rb-blue"></i>
         <h2>Learn</h2>
-        <div class="promo clip pat pat-halftone"><span>Weekly workshops</span></div>
+        <a class="promo clip pat pat-octagon" href="/events/"><span>Weekly workshops</span></a>
         <div class="body"><p>Workshops on Git, React, APIs, testing and AI tools. Beginners welcome.</p></div>
         <div class="foot"><a class="blink" href="/events/">See workshops</a></div>
       </article>
       <article class="box col c-navy">
         <i class="rb rb-br rb-red"></i>
         <h2>Build</h2>
-        <div class="promo clip pat pat-chevron"><span>Teams recruiting now</span></div>
+        <a class="promo clip pat pat-chevron" href="/projects/"><span>Teams recruiting now</span></a>
         <div class="body"><p>Join a small team and ship a real app by the end of the semester.</p></div>
         <div class="foot"><a class="blink" href="/projects/">See projects</a></div>
       </article>
       <article class="box col c-orange">
         <i class="rb rb-br rb-blue"></i>
         <h2>Compete</h2>
-        <div class="promo clip pat pat-octagon"><span>RebelHacks · Feb 20 to 21</span></div>
-        <div class="body"><p>Our 24-hour hackathon. Build something with friends and win prizes.</p></div>
-        <div class="foot"><a class="blink" href="/rebelhacks/">RebelHacks</a></div>
+        <a class="promo clip pat pat-octagon" href="/rebelhacks/"><span>RebelHacks · Feb 20 to 21</span></a>
+        <div class="body"><p>Our 24-hour hackathon. Team up, build something new and demo it to the judges.</p></div>
+        <div class="foot"><a class="blink" href="/rebelhacks/">About RebelHacks</a></div>
       </article>
-      <article class="box col col-wide">
+      <article class="box col c-blue">
         <i class="rb rb-br rb-red"></i>
         <h2>Connect</h2>
-        <div class="body">
-          <div class="chevs">
-            <a href={links.discord} rel="noopener" target="_blank">Chat on Discord</a>
-            <a href={links.instagram} rel="noopener" target="_blank">Follow @unlv_sec</a>
-            <a href={links.involvement} rel="noopener" target="_blank">Join on Involvement Center</a>
-            <a href="/clubs/">Our sister clubs</a>
-          </div>
-          <div>
-            <div class="promo clip pat pat-halftone"><span>Resource hub</span></div>
-            <p style="margin-top:10px">Videos, books and repos picked by members.</p>
-          </div>
-        </div>
-        <div class="foot"><a class="blink" href="/contact/">Contact the board</a></div>
+        <a class="promo clip pat pat-chevron" href="/contact/"><span>Discord · Instagram · Email</span></a>
+        <div class="body"><p>Chat on Discord, follow @unlv_sec and meet our sister clubs.</p></div>
+        <div class="foot"><a class="blink" href="/contact/">Get in touch</a></div>
       </article>
     </section>
 
@@ -104,6 +97,20 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
       </div>
       <div class="ev-row">
         {next.map((e) => <EventCard event={e} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rh-home">
+      <div class="box wide-card red rh-band">
+        <i class="rb rb-tr rb-blue"></i>
+        <div>
+          <h2 id="rh-home">RebelHacks</h2>
+          <p>UNLV’s student hackathon, run by SEC with partner clubs. Students of every major and skill level form teams, build a project in 24 hours and present it to judges. The next one is February 20 to 21, 2027, with a second hackathon coming in the fall.</p>
+        </div>
+        <div class="rh-band-cta">
+          <a class="btn btn-white clip" href="/rebelhacks/">About RebelHacks</a>
+          <a class="btn btn-navy clip" href={links.rebelhacks} rel="noopener" target="_blank">Visit rebelhacks.com</a>
+        </div>
       </div>
     </section>
 
@@ -126,6 +133,7 @@ if (next.length < 4) next = events.slice(-4); // off-season: show the last four
           <a class="blink" href="/clubs/#ai-data-science">Learn more</a>
         </div>
         <div class="box wide-card claude">
+          <i class="rb rb-tr rb-orange"></i>
           <h3>Claude Builder Club</h3>
           <p>Build real projects with Claude and AI tools. Led by Ignacio.</p>
           <a class="blink" href="/clubs/#claude-builder-club">Learn more</a>

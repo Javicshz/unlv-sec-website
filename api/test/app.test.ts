@@ -148,3 +148,16 @@ test("guestbook rejects fake, wrong-type and oversized pictures", async () => {
   const huge = "data:image/png;base64," + "A".repeat(2_300_000);
   assert.equal((await post(app, "guestbook", { name: "Ada", message: "Hi", image: huge })).status, 413);
 });
+
+// ---------- Rebel REPO resume ----------
+const PDF = "data:application/pdf;base64," + Buffer.from("%PDF-1.4\n" + "x".repeat(200)).toString("base64");
+const repoStudent = { topic: "rebelrepo", audience: "student", name: "Ada", email: "ada@example.com", organization: "CS, junior", message: "I would love to join a team." };
+
+test("Rebel REPO students must attach a real PDF resume", async () => {
+  const app = makeApp();
+  assert.equal((await post(app, "rebelrepo", repoStudent)).status, 400);
+  assert.equal((await post(app, "rebelrepo", { ...repoStudent, resume: PDF })).status, 200);
+  const fake = "data:application/pdf;base64," + Buffer.from("<html>not a pdf</html>".repeat(5)).toString("base64");
+  assert.equal((await post(app, "rebelrepo", { ...repoStudent, resume: fake })).status, 400);
+  assert.equal((await post(app, "rebelrepo", { ...repoStudent, audience: "client" })).status, 200);
+});

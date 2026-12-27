@@ -6,6 +6,7 @@
 //   POST /api/contact      contact form and Rebel REPO interest form
 //   POST /api/newsletter   newsletter sign-up
 //   POST /api/suggest      resource suggestion
+//   POST /api/rebelrepo    Rebel REPO enquiry (students attach a PDF resume)
 //   POST /api/guestbook    guestbook entry (sent to the board for review;
 //                          nothing is published until a manager adds it
 //                          in the CMS)
@@ -23,7 +24,7 @@ import { secureHeaders } from "hono/secure-headers";
 import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 import type { z } from "zod";
-import { contactSchema, newsletterSchema, suggestSchema, guestbookSchema, readImage, type Contact, type Newsletter, type Suggest, type Guestbook } from "./validate.ts";
+import { contactSchema, newsletterSchema, suggestSchema, guestbookSchema, repoSchema, readImage, readResume, type Contact, type Newsletter, type Suggest, type Guestbook, type Repo } from "./validate.ts";
 import { readConfig, inboxFor, type Config } from "./config.ts";
 import { sendMail, notifyDiscord } from "./mail.ts";
 import { createLimiter } from "./rate-limit.ts";
@@ -46,11 +47,13 @@ export function createApp({ clientIp = () => undefined }: Options = {}) {
   app.use("*", secureHeaders({ contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } }));
   // CORS only matters when the API lives on a different domain than the site.
   app.use("*", (c, next) => cors({ origin: cfgOf(c).allowedOrigins, allowMethods: ["GET", "POST"], allowHeaders: ["Content-Type"], maxAge: 600 })(c, next));
-  // Guestbook posts may carry a small picture; every other form is text only.
+  // Guestbook posts may carry a small picture and Rebel REPO forms a PDF
+  // resume; every other form is text only.
   const tooBig = (c: Context<Env>) => c.json({ error: "That message is too long." }, 413);
   const smallBody = bodyLimit({ maxSize: 16 * 1024, onError: tooBig });
   const pictureBody = bodyLimit({ maxSize: 2 * 1024 * 1024, onError: (c) => c.json({ error: "That picture is too large. Use one under 1.5 MB." }, 413) });
-  app.use("*", (c, next) => (c.req.path.endsWith("/guestbook") ? pictureBody : smallBody)(c, next));
+  const resumeBody = bodyLimit({ maxSize: 3 * 1024 * 1024, onError: (c) => c.json({ error: "That file is too large. Use a PDF under 2 MB." }, 413) });
+  app.use("*", (c, next) => (c.req.path.endsWith("/guestbook") ? pictureBody : c.req.path.endsWith("/rebelrepo") ? resumeBody : smallBody)(c, next));
 
   app.get("/health", (c) => c.json({ ok: true }));
 
@@ -114,6 +117,21 @@ export function createApp({ clientIp = () => undefined }: Options = {}) {
       });
       await notifyDiscord(cfg, `New website message (${d.topic}${d.audience ? `, ${d.audience}` : ""}) from ${d.name}. Check the board inbox.`);
     }, "Thanks! Your message is on its way to the board."),
+  );
+
+  app.post("/rebelrepo", (c) =>
+    handle(c, "rebelrepo", repoSchema, async (cfg, d: Repo) => {
+      const resume = d.resume ? readResume(d.resume) : null;
+      const who = d.audience === "client" ? "Business" : "Student";
+      await sendMail(cfg, {
+        to: inboxFor(cfg, "rebelrepo"),
+        subject: `[Rebel REPO] ${who}: ${d.name}`,
+        replyTo: d.email,
+        text: `Writing as: ${who}\nName: ${d.name}\nEmail: ${d.email}\n${who === "Student" ? "Major and year" : "Business"}: ${d.organization || "-"}\n${d.role ? `${who === "Student" ? "Role wanted" : "Project type"}: ${d.role}\n` : ""}${d.link ? `Link: ${d.link}\n` : ""}Resume: ${resume ? `attached (${Math.round(resume.bytes / 1024)} KB)` : "none"}\n\n${d.message}\n`,
+        attachments: resume ? [{ filename: `resume-${d.name.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 40)}.pdf`, content: resume.base64 }] : undefined,
+      });
+      await notifyDiscord(cfg, `New Rebel REPO ${who.toLowerCase()} enquiry from ${d.name}. Check the inbox.`);
+    }, "Thanks! The Rebel REPO team will reply by email."),
   );
 
   app.post("/newsletter", (c) =>

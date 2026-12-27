@@ -7,10 +7,10 @@
    Anyone with the link can open it. Share the link directly.
    The program is in its pilot stage; wording follows the SEC and SBDC
    partnership proposal (Nov 2026) and the draft staff structure.
-   Has its own look (red, logo in public/images/rebel-repo*.svg, made by
+   Has its own look (UNLV Scarlet, Big Shoulders and Archivo, logo in public/images/rebel-repo*.svg, made by
    scripts/make-logo.mjs). Styles: src/styles/rebel-repo.css.
-   The form posts to /api/contact with topic "rebelrepo" and
-   audience "student" or "client". */
+   The form posts to /api/rebelrepo with audience "student" or
+   "client"; students attach a PDF resume (src/scripts/rebel-repo.js). */
 import Base from "../layouts/Base.astro";
 import Turnstile from "../components/Turnstile.astro";
 import "../styles/rebel-repo.css";
@@ -51,9 +51,8 @@ const faqs = [
   <div class="wrap repo">
     <section class="repo-hero" aria-labelledby="repo-title">
       <div>
-        <img class="repo-logo" src="/images/rebel-repo.svg" alt="" width="560" height="100" />
+        <img class="repo-logo" src="/images/rebel-repo.svg" alt="" width="491" height="200" />
         <h1 id="repo-title" class="sr-only">Rebel REPO</h1>
-        <p class="repo-kicker"><span class="repo-dot" aria-hidden="true"></span> Pilot program · SEC × UNLV SBDC</p>
         <p class="repo-headline">Build real software for real clients, before you graduate.</p>
         <p class="repo-lead">Rebel REPO puts SEC student teams on projects for Las Vegas small businesses. Students get the team experience employers look for. Businesses get a working application they fully own.</p>
         <div class="repo-ctas">
@@ -62,10 +61,6 @@ const faqs = [
         </div>
       </div>
       <div class="repo-card" aria-label="Program at a glance">
-        <pre class="repo-term" aria-hidden="true"><span class="g">$</span> git checkout -b your-first-client
-<span class="m">Switched to a new branch 'your-first-client'</span>
-<span class="g">$</span> git commit -m "ship it"
-<span class="m">[your-first-client 1a2b3c] ship it</span></pre>
         <ul class="repo-facts">
           <li><b>Who</b><span>UNLV students in tech majors</span></li>
           <li><b>What</b><span>Software for small businesses</span></li>
@@ -78,7 +73,6 @@ const faqs = [
     <section class="repo-section" aria-labelledby="for-students">
       <div class="repo-head">
         <h2 id="for-students">For students</h2>
-        <p>The experience internships ask for, on a project you can talk about in every interview.</p>
       </div>
       <div class="repo-grid">
         {studentPerks.map((p) => <article class="repo-tile"><h3>{p.t}</h3><p>{p.d}</p></article>)}
@@ -91,7 +85,6 @@ const faqs = [
     <section class="repo-section" aria-labelledby="for-business">
       <div class="repo-head">
         <h2 id="for-business">For businesses</h2>
-        <p>A motivated student team, organised like a small software studio.</p>
       </div>
       <div class="repo-grid">
         {clientGets.map((p) => <article class="repo-tile dark"><h3>{p.t}</h3><p>{p.d}</p></article>)}
@@ -104,7 +97,6 @@ const faqs = [
     <section class="repo-section" aria-labelledby="teams">
       <div class="repo-head">
         <h2 id="teams">How a team works</h2>
-        <p>Every project gets the same small, focused team.</p>
       </div>
       <div class="repo-roles">
         {roles.map((r) => <article><h3>{r.t}</h3><p>{r.d}</p></article>)}
@@ -134,7 +126,7 @@ const faqs = [
           <li><b>Businesses:</b> we will set up a short call to talk about your project and whether it fits.</li>
         </ul>
       </div>
-      <form class="contact-form repo-form" data-api-form="contact" data-repo-form>
+      <form class="contact-form repo-form" data-api-form="rebelrepo" data-repo-form>
         <input type="hidden" name="topic" value="rebelrepo" />
         <fieldset class="repo-who">
           <legend>I am a…</legend>
@@ -160,6 +152,12 @@ const faqs = [
           </label>
         </div>
         <label class="field"><span class="lbl" data-for-student>GitHub or portfolio link</span><span class="lbl" data-for-client hidden>Business website</span><span class="input clip"><input name="link" type="url" maxlength="500" placeholder="https://" /></span><span class="err" aria-live="polite"></span></label>
+        <div class="field" data-for-student>
+          <label class="lbl" for="repo-resume">Resume (PDF, up to 2 MB) *</label>
+          <span class="input clip"><input id="repo-resume" type="file" accept="application/pdf,.pdf" required data-resume /></span>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <input type="hidden" name="resume" value="" data-resume-data />
         <label class="field"><span class="lbl">Message *</span><span class="input clip"><textarea name="message" required minlength="10" maxlength="4000" rows="6" data-msg placeholder="What would you like to build or learn? Any experience you want to mention?"></textarea></span><span class="err" aria-live="polite"></span></label>
         <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
         <Turnstile />

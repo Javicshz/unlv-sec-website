@@ -8,7 +8,8 @@
 // top-left corner cut like the site's boxes). Club name in Bebas Neue.
 // Letters are converted to outlines, so the SVGs need no fonts installed.
 // Change colours in K or sizes in lockup(), then re-run.
-// Fonts: Archivo Black and Bebas Neue (SIL Open Font License) via @fontsource.
+// Fonts: Archivo Black, Bebas Neue and Big Shoulders Display (Rebel REPO),
+// all SIL Open Font License, via @fontsource.
 
 import opentype from "opentype.js";
 import { decompress } from "wawoff2";
@@ -148,32 +149,31 @@ for (const [file, id, opts, tagFill] of [["logo-full.svg", "f", ON_LIGHT, K.navy
 }
 
 // 6. Rebel REPO (Real Experience, Projects & Opportunities): its own mark.
-// A red cut-corner tile with a white git branch (work branches off and
-// merges back, like a client project), then REBEL REPO in Archivo Black.
+// A navy cut-corner tile with code braces. Inside, a student line and a
+// business line start apart and merge into one scarlet line that keeps
+// growing: the two sides work together and students grow. The graph has a
+// light-blue offset shadow and a navy knockout outline, like the SEC logo.
+// Wordmark: REBEL / REPO stacked in Big Shoulders Display.
 {
-  const RED = "#c8202f";
-  const icon = (x, y, s) => {
-    const u = s / 100, P = (px, py) => `${(x + px * u).toFixed(2)},${(y + py * u).toFixed(2)}`;
-    return `<path d="M${P(22, 0)}L${P(100, 0)}L${P(100, 100)}L${P(0, 100)}L${P(0, 22)}Z" fill="${RED}"/>` +
-      `<g fill="none" stroke="#fff" stroke-width="${8 * u}" stroke-linecap="round">` +
-      `<path d="M${P(36, 26)}L${P(36, 76)}"/>` +
-      `<path d="M${P(68, 34)}C${P(68, 58)} ${P(36, 50)} ${P(36, 68)}"/></g>` +
-      `<g fill="#fff"><circle cx="${x + 36 * u}" cy="${y + 26 * u}" r="${9 * u}"/><circle cx="${x + 68 * u}" cy="${y + 30 * u}" r="${9 * u}"/><circle cx="${x + 36 * u}" cy="${y + 76 * u}" r="${9 * u}"/></g>`;
-  };
-  const size = 64, cap = (SEC_FONT.charToGlyph("E").getBoundingBox().y2 * size) / SEC_FONT.unitsPerEm;
-  const tx = 112, base = 14 + cap;
-  const rebel = text(SEC_FONT, "REBEL", tx, base, size, 1);
-  const repo = text(SEC_FONT, "REPO", tx + rebel.w + 18, base, size, 1);
-  const W = tx + rebel.w + 18 + repo.w;
-  const tag = "REAL EXPERIENCE · PROJECTS · OPPORTUNITIES", tagSize = 22;
-  const tagBare = text(TAG_FONT, tag, 0, 0, tagSize).w;
-  const tagD = text(TAG_FONT, tag, tx, base + 34, tagSize, (W - tx - tagBare) / (tag.length - 1)).d;
-  for (const [file, ink, tagFill] of [["rebel-repo.svg", K.navy, K.navy], ["rebel-repo-white.svg", K.white, "#f6c9cd"]]) {
-    writeFileSync(OUT + file, svg(W + 6, 100, icon(0, 0, 100) +
-      `<path d="${rebel.d}" fill="${ink}"/><path d="${repo.d}" fill="${file.includes("white") ? K.white : RED}"/>` +
-      `<path d="${tagD}" fill="${tagFill}"/>`, "Rebel REPO"));
+  const SCARLET = "#b10202", BRIGHT = "#ff4d4d", LB = "#619cde";
+  const cutTile = (c) => `M${c} 0H200V${200 - c}L${200 - c} 200H0V${c}Z`;
+  const braces = `<g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 36c-14 0-16 8-16 20v22c0 10-6 22-16 22 10 0 16 12 16 22v22c0 12 2 20 16 20"/><path d="M150 36c14 0 16 8 16 20v22c0 10 6 22 16 22-10 0-16 12-16 22v22c0 12-2 20-16 20"/></g>`;
+  const lines = [["M70 160C70 128 100 124 100 100", "#fff"], ["M130 160C130 128 100 124 100 100", "#fff"], ["M100 100V52", BRIGHT]];
+  const nodes = [[70, 160, 12, "#fff"], [130, 160, 12, "#fff"], [100, 100, 12, BRIGHT], [100, 48, 16, BRIGHT]];
+  const pass = (col, add, dx = 0, dy = 0) => `<g transform="translate(${dx} ${dy})">` +
+    lines.map(([d, c]) => `<path d="${d}" stroke="${col || c}" stroke-width="${11 + add}" fill="none" stroke-linecap="round"/>`).join("") +
+    nodes.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r + add / 2}" fill="${col || c}"/>`).join("") + "</g>";
+  const icon = `<path d="${cutTile(34)}" fill="${K.navy}"/>${braces}${pass(LB, 0, 6, 6)}${pass(K.navy, 8)}${pass(null, 0)}`;
+  writeFileSync(OUT + "rebel-repo-icon.svg", svg(200, 200, icon, "Rebel REPO"));
+
+  const BS = await font("big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2");
+  const size = 112, cap = (BS.charToGlyph("E").getBoundingBox().y2 * size) / BS.unitsPerEm;
+  const gap = (200 - 2 * cap) / 3, tx = 236;
+  const rebel = text(BS, "REBEL", tx, gap + cap, size, 2), repo = text(BS, "REPO", tx, 2 * gap + 2 * cap, size, 2);
+  const W = Math.ceil(tx + Math.max(rebel.w, repo.w) + 4);
+  for (const [file, top, bottom] of [["rebel-repo.svg", K.navy, SCARLET], ["rebel-repo-white.svg", K.white, BRIGHT]]) {
+    writeFileSync(OUT + file, svg(W, 200, icon + `<path d="${rebel.d}" fill="${top}"/><path d="${repo.d}" fill="${bottom}"/>`, "Rebel REPO"));
   }
-  writeFileSync(OUT + "rebel-repo-icon.svg", svg(100, 100, icon(0, 0, 100), "Rebel REPO"));
 }
 
 // PNG copies for places that need a bitmap (search engines, social cards, CMS).

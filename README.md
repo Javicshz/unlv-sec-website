@@ -54,7 +54,7 @@ Node 22.18 or newer is required. The API's TypeScript runs directly in Node, wit
 | Links (Discord, Instagram…), menu, FAQs, SEO keywords | `src/data/site.js` |
 | RebelHacks facts, partners, fall hackathon | `src/data/rebelhacks.js` |
 | RebelHacks page look (honeycomb hero, asterisk title animation) | `src/styles/rebelhacks.css`, `src/scripts/rh-wordmark.js`; logo in `public/images/rebelhacks-logo.webp` |
-| Rebel REPO page look and its Student/Business form | `src/styles/rebel-repo.css`, `src/scripts/rebel-repo.js`; logos `public/images/rebel-repo*.svg` (made by `scripts/make-logo.mjs`) |
+| Rebel REPO page look and its Student/Business form | `src/styles/rebel-repo.css`, `src/scripts/rebel-repo.js`; logos `public/images/rebel-repo*.svg` (made by `scripts/make-logo.mjs`: a student line and a business line merge into one growing branch, between code braces) |
 | Guestbook (VS Code style editor) | `src/components/Guestbook.astro`, `src/scripts/guestbook.js`, the "Guestbook" block in `src/styles/components.css` |
 | Colours, fonts, page width | `src/styles/tokens.css` |
 | Cut-corner boxes, buttons, header, footer | `src/styles/kit.css` |
@@ -73,7 +73,7 @@ Every file starts with a comment that explains it. Content files are checked whe
 
 **Guestbook moderation:** visitors sign the guestbook on the About page. Nothing is published automatically. Each entry is emailed to `MAIL_TO_GUESTBOOK` (or the default inbox) with any picture attached, and Discord gets a ping. To approve one, open the CMS, add a "Guestbook" entry, copy the name and message, and upload the attached picture. Ignore the email to reject it. Pictures are shrunk in the browser to 1200 px and the API refuses anything that is not a real JPEG, PNG or WebP under 1.5 MB.
 
-**Hidden:** `/rebel-repo/` is not in the menu, the sitemap or search results, and it carries `noindex`. Share the link directly. Anyone who has the link can open it. Its form asks whether the visitor is a student or a business, and the email to `MAIL_TO_REBELREPO` says which.
+**Hidden:** `/rebel-repo/` is not in the menu, the sitemap or search results, and it carries `noindex`. Share the link directly. Anyone who has the link can open it. Its form posts to `/api/rebelrepo`. It asks whether the visitor is a student or a business, and the email to `MAIL_TO_REBELREPO` says which. Students must attach a PDF resume (up to 2 MB, checked by the API), which arrives as an email attachment. The page has its own look: UNLV Scarlet, Big Shoulders Display headings and Archivo body text.
 
 ### Cut-corner boxes in 30 seconds
 
@@ -99,9 +99,9 @@ You can reshape any box inline: `style="--fill: var(--red); --tl: 60px; --br: 60
 
 ## Forms and email (API)
 
-The forms post to `/api/contact`, `/api/newsletter`, `/api/suggest` and `/api/guestbook`. The API checks each submission in this order:
+The forms post to `/api/contact`, `/api/newsletter`, `/api/suggest`, `/api/guestbook` and `/api/rebelrepo`. The API checks each submission in this order:
 
-1. Size limit (16 KB; 2 MB for the guestbook, which can carry one picture)
+1. Size limit (16 KB; 2 MB for the guestbook, which can carry one picture; 3 MB for Rebel REPO, which can carry a PDF resume)
 2. Allowed origin
 3. Rate limit per IP
 4. Honeypot
@@ -114,7 +114,7 @@ It then emails the inbox set for that topic and can post a short alert to a priv
 - **Routing**: `MAIL_TO_DEFAULT`, `MAIL_TO_SPONSOR`, `MAIL_TO_REBELHACKS`, `MAIL_TO_RESOURCES`, `MAIL_TO_NEWSLETTER`, `MAIL_TO_REBELREPO`, `MAIL_TO_GUESTBOOK`.
 - **Spam check**: create a Turnstile widget in Cloudflare (free, works on any host). Set `PUBLIC_TURNSTILE_SITE_KEY` for the site build and `TURNSTILE_SECRET_KEY` for the API.
 - **Newsletter**: sign-ups are forwarded to an inbox for now. Move them to a mailing list service (Resend Audiences, Buttondown) when the list grows.
-- Run `npm run api:test` to check the security rules (19 tests).
+- Run `npm run api:test` to check the security rules (20 tests).
 
 ## Deploying
 

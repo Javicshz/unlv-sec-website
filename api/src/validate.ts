@@ -62,6 +62,25 @@ export function readImage(dataUrl: string): GuestImage | null {
   return IMAGE_TYPES[type](head) ? { type, base64, bytes } : null;
 }
 
+// Rebel REPO resumes: PDF only, up to 2 MB, checked by the file's first
+// bytes ("%PDF-"), not by the name the browser sends.
+export const RESUME_MAX_BYTES = 2 * 1024 * 1024;
+export type Resume = { base64: string; bytes: number };
+export function readResume(dataUrl: string): Resume | null {
+  const m = /^data:application\/pdf;base64,([A-Za-z0-9+/]+={0,2})$/.exec(dataUrl);
+  if (!m) return null;
+  const base64 = m[1];
+  const bytes = Math.floor((base64.length * 3) / 4) - (base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0);
+  if (bytes > RESUME_MAX_BYTES || bytes < 64) return null;
+  return atob(base64.slice(0, 8)).startsWith("%PDF-") ? { base64, bytes } : null;
+}
+
+// The Rebel REPO form: the contact fields plus a resume, which students
+// must send (businesses do not).
+export const repoSchema = contactSchema
+  .extend({ resume: optional(z.string().max(2_900_000).refine((s) => readResume(s) !== null, "Attach your resume as a PDF under 2 MB")) })
+  .refine((d) => d.audience !== "student" || !!d.resume, { message: "Students need to attach a resume", path: ["resume"] });
+
 export const guestbookSchema = z.object({
   ...common,
   name: line(40).pipe(z.string().min(1)),
@@ -89,3 +108,4 @@ export type Contact = z.infer<typeof contactSchema>;
 export type Newsletter = z.infer<typeof newsletterSchema>;
 export type Suggest = z.infer<typeof suggestSchema>;
 export type Guestbook = z.infer<typeof guestbookSchema>;
+export type Repo = z.infer<typeof repoSchema>;

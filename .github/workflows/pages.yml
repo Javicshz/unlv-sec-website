@@ -1,0 +1,56 @@
+# pages.yml: publishes a preview of the site to GitHub Pages on every push
+# to main: https://javicshz.github.io/unlv-sec-website/
+#
+# Pages serves the site from a subfolder, but every link in src/ starts at
+# the domain root ("/about/"). The "Move links" step adds the subfolder to
+# the built files, so the source stays ready for the real domain. When a
+# custom domain is connected to Pages, delete that step and set SITE_URL.
+#
+# The forms do not send from this preview: GitHub Pages cannot run the API.
+name: GitHub Pages preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://javicshz.github.io
+      - name: Move links into the subfolder and keep the preview out of search engines
+        run: |
+          export BASE=/unlv-sec-website
+          find dist -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.xml' -o -name '*.txt' -o -name '*.ics' \) -exec perl -pi -e '
+            s{https://javicshz\.github\.io(?=[/"<&]|$)}{$&$ENV{BASE}}g;
+            s{((?:href|src)="|url\(["\x27]?|&quot;)/(?!/)}{$1$ENV{BASE}/}g;
+            s{(["\x27`])/search\.json}{$1$ENV{BASE}/search.json}g;
+            s{("url":")/}{$1$ENV{BASE}/}g if $ARGV =~ /search\.json$/;
+            s{<head>}{<head><meta name="robots" content="noindex">} if $ARGV =~ /\.html$/;
+          ' {} +
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

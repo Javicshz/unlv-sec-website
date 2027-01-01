@@ -15,12 +15,12 @@ import Turnstile from "./Turnstile.astro";
         <span class="input clip"><input id="newsletter-email" aria-describedby="newsletter-email-error" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com" /></span>
         <span id="newsletter-email-error" class="err" aria-live="polite"></span>
       </div>
-      <button class="btn clip" type="submit">Subscribe</button>
     </div>
     <div class="field">
       <label class="check"><input id="newsletter-consent" type="checkbox" name="consent" value="yes" required aria-describedby="newsletter-consent-error" /> I agree to receive SEC emails. Unsubscribe anytime.</label>
       <span class="err" id="newsletter-consent-error" aria-live="polite"></span>
     </div>
+    <button class="btn clip" type="submit">Subscribe</button>
     <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
     <Turnstile />
     <p class="form-note" role="status" aria-live="polite"></p>

@@ -1,20 +1,19 @@
 /* =====================================================================
    ai-club.css: the AI and Data Science section on /clubs/, styled
    after the club's own site (aiclub.cs.unlv.edu): a cream top bar,
-   a silver-grey gradient, heavy tight headlines and UNLV red.
+   a flat silver-grey panel, heavy tight headlines and UNLV red.
    Colours are copied from that site's CSS:
      primary #b71f31 (UNLV red), secondary #f1e9de (cream).
    Contrast: ink on silver 12+, white on red 6.4, red on cream 5.9.
    ===================================================================== */
 .aids {
   --aids-red: #b71f31;
-  --aids-red-2: #e0101f;
   --aids-cream: #f1e9de;
   --aids-ink: #0a0a0a;
   --aids-slate: #374151;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(180deg, #eceef1 0%, #c9ced7 55%, #e9ebef 100%);
+  background: #e6e9ee;
   color: var(--aids-ink);
   scroll-margin-top: 24px;
 }
@@ -25,10 +24,10 @@
 .aids-links a:hover { text-decoration: underline; }
 .aids-hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding: 64px 80px 32px; }
 .aids h2 { font-size: 56px; line-height: 1.02; font-weight: 800; letter-spacing: -.045em; color: var(--aids-ink); }
-.aids h2 span { background: linear-gradient(90deg, var(--aids-red), var(--aids-red-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.aids h2 span { color: var(--aids-red); }
 .aids-lead { margin-top: 22px; max-width: 560px; font-size: 18px; line-height: 28px; color: var(--aids-slate); }
 .aids-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-.aids-btn { display: inline-flex; align-items: center; padding: 11px 28px; border-radius: 10px; background: linear-gradient(90deg, var(--aids-red), var(--aids-red-2)); color: #fff; font-weight: 600; text-decoration: none; transition: filter .15s; }
+.aids-btn { display: inline-flex; align-items: center; padding: 11px 28px; border-radius: 10px; background: var(--aids-red); color: #fff; font-weight: 600; text-decoration: none; transition: filter .15s; }
 .aids-btn:hover { filter: brightness(1.08); }
 .aids-btn.ghost { background: transparent; color: var(--aids-ink); box-shadow: inset 0 0 0 1.5px var(--aids-ink); }
 .aids-stats { margin: 32px 0 0; display: flex; gap: 0; }

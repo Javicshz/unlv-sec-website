@@ -22,7 +22,7 @@ const isExternal = (url) => /^https?:\/\//i.test(url);
         </div>
       </div>
       <div class="box head-side">
-        <h2>{recruiting} Recruiting teams</h2>
+        <h2>{recruiting} {recruiting === 1 ? "team" : "teams"} recruiting</h2>
         <p>Find a place to learn, contribute and ship something together.</p>
         <a class="blink" href="#project-list" data-recruiting>See recruiting teams</a>
       </div>
